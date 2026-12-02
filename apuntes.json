@@ -1,0 +1,1603 @@
+{
+ "1": {
+  "title": "Usabilidad, accesibilidad y estándares",
+  "paragraphs": [
+   {
+    "text": "Dos ideas distintas. La usabilidad es que una aplicación sea fácil, eficiente y agradable de usar para quien la usa. La accesibilidad es que la pueda usar cualquier persona, también con una discapacidad: quien no ve bien la pantalla, quien no puede usar el ratón, quien no distingue algunos colores. Son cosas distintas: una aplicación puede ser muy cómoda con el ratón y, a la vez, imposible de usar solo con el teclado. Sería usable para unos y nada accesible para otros.",
+    "code": false
+   },
+   {
+    "text": "La usabilidad según la ISO 9241. Esta norma la divide en tres partes. En un formulario para dar de alta un registro:",
+    "code": false
+   },
+   {
+    "text": "Parte · Qué significa · En el formulario",
+    "code": false
+   },
+   {
+    "text": "Eficacia · Conseguir el objetivo · El registro queda guardado, con sus datos bien",
+    "code": false
+   },
+   {
+    "text": "Eficiencia · Conseguirlo con poco esfuerzo y tiempo · Pocos pasos, atajos, controles que no dejan escribir mal",
+    "code": false
+   },
+   {
+    "text": "Satisfacción · Que usarla no frustre · Mensajes claros, nada que confunda",
+    "code": false
+   },
+   {
+    "text": "Por qué seguir estándares. Lo que ya se conoce de otras aplicaciones funciona igual, y no hay que aprenderlo otra vez; hay menos errores; y en accesibilidad, a veces es obligatorio, por ejemplo en el sector público.",
+    "code": false
+   },
+   {
+    "text": "WCAG: las pautas de accesibilidad del W3C, que también se usan como referencia en aplicaciones. Se organizan en cuatro principios: perceptible (se puede ver u oír), operable (se puede manejar, también con el teclado), comprensible y robusto. Tienen tres niveles: A, AA y AAA. El que se suele exigir es el AA.",
+    "code": false
+   },
+   {
+    "text": "EN 301 549: la norma europea a través de la cual se exigen las WCAG. En España se exigen a las webs y aplicaciones del sector público, con el Real Decreto 1112/2018. ISO 9241: norma de ergonomía, con la definición de usabilidad de la tabla.",
+    "code": false
+   },
+   {
+    "text": "El contraste. Es una de las comprobaciones más habituales del principio perceptible. Se mide como una relación entre el color del texto y el del fondo: cuanto mayor, más se distinguen. El nivel AA pide al menos 4,5:1 para el texto normal. El poco contraste lo sufren las personas con baja visión, pero también cualquiera que mire la pantalla con mucha luz, por ejemplo al sol: por eso el mínimo vale para todos los textos.",
+    "code": false
+   },
+   {
+    "text": "Texto blanco sobre… · Contraste · ¿Cumple el AA?",
+    "code": false
+   },
+   {
+    "text": "azul · 4,85:1 · Sí",
+    "code": false
+   },
+   {
+    "text": "rojo · 4,0:1 · No: hay que oscurecer el rojo",
+    "code": false
+   },
+   {
+    "text": "No depender solo del color. Si un botón activado y desactivado solo se distinguen por el tono, quien no distingue bien los colores no sabe si se puede pulsar. Conviene que cambie algo más: el color del texto, el borde, un icono.",
+    "code": false
+   }
+  ]
+ },
+ "2": {
+  "title": "Heurísticas de Nielsen y cómo se evalúa una interfaz",
+  "paragraphs": [
+   {
+    "text": "Qué son. Las heurísticas de Nielsen son diez principios generales para diseñar interfaces fáciles de usar. No son reglas exactas, sino preguntas para revisar una interfaz: «¿sabe la persona qué está pasando?», «¿puede deshacer?». Las que más se usan en este módulo, con un ejemplo de cada una:",
+    "code": false
+   },
+   {
+    "text": "Heurística · Qué pide · Ejemplo",
+    "code": false
+   },
+   {
+    "text": "Visibilidad del estado del · Que la aplicación diga qué está · Al añadir un registro, la barra de estado lo confirma sistema · pasando",
+    "code": false
+   },
+   {
+    "text": "Relación con el mundo · Hablar el idioma de quien la usa, no · «La nota tiene que estar entre 1 y 5», no «CHECK real · el del programa · constraint failed»",
+    "code": false
+   },
+   {
+    "text": "Control y libertad · Poder salir o deshacer sin · Todos los diálogos tienen «Cancelar» consecuencias",
+    "code": false
+   },
+   {
+    "text": "Coherencia y estándares · Que lo habitual funcione como · Ctrl+N es «Nuevo», Ctrl+S guarda y Supr elimina, siempre · como en cualquier programa",
+    "code": false
+   },
+   {
+    "text": "Prevención de errores · Evitar el error mejor que avisar · «Eliminar» desactivado si no hay nada seleccionado después",
+    "code": false
+   },
+   {
+    "text": "Reconocer mejor que · Que las opciones estén a la vista · Elegir de una lista desplegable en lugar de escribir recordar · el valor de memoria",
+    "code": false
+   },
+   {
+    "text": "Flexibilidad y eficiencia de · Atajos para quien tiene práctica · Intro en el campo de texto hace lo mismo que el uso · botón",
+    "code": false
+   },
+   {
+    "text": "Ayudar a reconocer y · Mensajes que digan qué pasa y qué · «Escribe un título: es obligatorio» corregir errores · hacer",
+    "code": false
+   },
+   {
+    "text": "Un ejemplo con varias a la vez. Ctrl+S añade un registro si no hay ninguno seleccionado y modifica el seleccionado si lo hay, y nada lo indica. Quien selecciona un registro para crear otro parecido lo modifica sin saberlo. Incumple la visibilidad del estado del sistema (no sabe en qué modo está) y el control y libertad (no puede deshacer). Se arregla mostrando el modo («Editando…») o separando las acciones de añadir y modificar.",
+    "code": false
+   },
+   {
+    "text": "Las convenciones también cuentan. Los puntos suspensivos de una opción de menú, como «Pesos…», avisan de que abre un diálogo antes de hacer nada. Quien usa otras aplicaciones ya lo sabe: es coherencia.",
+    "code": false
+   },
+   {
+    "text": "Dos formas de evaluar una interfaz.",
+    "code": false
+   },
+   {
+    "text": "La evaluación heurística la hace quien conoce las heurísticas: recorre la interfaz y, para cada problema, apunta qué heurística incumple y cómo se arreglaría. La prueba de usabilidad se hace con personas que no conocen la aplicación. Hacen tareas concretas sin ayuda («añade un registro y elimínalo») mientras piensan en voz alta, y se apunta si lo consiguen, cuánto tardan y dónde dudan. Descubre problemas que quien diseñó la aplicación no ve.",
+    "code": false
+   }
+  ]
+ },
+ "3": {
+  "title": "Usar una aplicación con el teclado y el lector de pantalla",
+  "paragraphs": [
+   {
+    "text": "Por qué importa. Hay personas que no pueden usar el ratón y personas que no ven la pantalla y usan un lector de pantalla, un programa que lee en voz alta lo que hay. Además, el teclado es más rápido para quien tiene práctica. Una aplicación accesible se tiene que poder usar entera con el teclado.",
+    "code": false
+   },
+   {
+    "text": "Atajos con & y el buddy.",
+    "code": false
+   },
+   {
+    "text": "formulario.addRow(\"&Título:\", self.txtTitulo)\nformulario.addRow(\"T&ipo:\", self.cmbTipo)",
+    "code": true
+   },
+   {
+    "text": "La & delante de una letra crea un atajo: Alt más esa letra. La letra sale subrayada. El buddy es el campo asociado a la etiqueta ( addRow los une): el atajo lleva el foco a ese campo. Cada etiqueta necesita una letra distinta. Si las dos fueran &Título y &Tipo , las dos usarían Alt+T y el atajo no llevaría a un único campo; por eso la segunda usa la I.",
+    "code": false
+   },
+   {
+    "text": "El foco y Tab. El foco indica qué control recibe las teclas. Tab lo pasa al siguiente control, en un orden que sigue el de los controles en la ventana. Dos detalles:",
+    "code": false
+   },
+   {
+    "text": "El control con el foco tiene que verse (un marco, un color): si no, quien usa el teclado no sabe dónde está. En un QTextEdit , Tab escribe un tabulador en el texto en lugar de pasar al siguiente control: quien usa solo el teclado no podría salir del campo. setTabChangesFocus(True) hace que Tab pase al siguiente.",
+    "code": false
+   },
+   {
+    "text": "Componentes con piezas. Un selector de cinco estrellas está hecho de cinco botones. Si cada estrella pudiera recibir el foco, una ventana con tres selectores tendría 15 paradas de Tab en lugar de 3. Por eso las estrellas llevan setFocusPolicy(Qt.NoFocus) y el componente entero, Qt.StrongFocus : para el teclado y para el lector de pantalla es una sola pieza, que se maneja con las flechas.",
+    "code": false
+   },
+   {
+    "text": "Nombres para el lector de pantalla. Un botón que solo muestra un icono, como una papelera, no tiene texto que leer. Le hace falta un nombre accesible, setAccessibleName(\"Eliminar registro\") , para que el lector diga qué hace. Un tooltip, setToolTip(\"Eliminar (Supr)\") , ayuda además a quien usa el ratón y no reconoce el icono.",
+    "code": false
+   },
+   {
+    "text": "Cómo se comprueba. Usar la aplicación solo con el teclado (llegar a todo, en un orden lógico, viendo siempre el foco), probarla con un lector de pantalla y revisar el contraste de los textos.",
+    "code": false
+   }
+  ]
+ },
+ "4": {
+  "title": "Qt, PySide6 y el entorno virtual",
+  "paragraphs": [
+   {
+    "text": "Qt y PySide6. Qt es un framework, escrito en C++, para crear interfaces gráficas multiplataforma: el mismo programa funciona en Windows, Linux y macOS. Desde Python se usa a través de una librería que da acceso a sus clases:",
+    "code": false
+   },
+   {
+    "text": "PySide6, la versión oficial, de The Qt Company, con licencia LGPL;",
+    "code": false
+   },
+   {
+    "text": "PyQt6, de otra empresa, con licencia GPL o comercial.",
+    "code": false
+   },
+   {
+    "text": "Las dos tienen las mismas clases de Qt; lo que más las distingue es la licencia. Tkinter viene ya con Python y es más sencilla, pero no tiene un editor visual oficial como Qt Designer.",
+    "code": false
+   },
+   {
+    "text": "El entorno virtual. Es una carpeta del proyecto, normalmente .venv , con su propio Python y sus propias librerías. Sirve para que cada proyecto tenga las versiones que necesita sin mezclarse con los demás. Se crea una vez y se activa en cada terminal que se abre; se nota porque el indicador de la terminal empieza por (.venv) .",
+    "code": false
+   },
+   {
+    "text": "Un caso típico: ayer se instaló PySide6 y la aplicación funcionaba. Hoy, en una terminal nueva, python main.py dice que no encuentra el módulo PySide6 . No se ha borrado nada: la terminal nueva no tiene el entorno activado, y python es el del sistema, que no tiene PySide6. Se activa el entorno y vuelve a funcionar.",
+    "code": false
+   },
+   {
+    "text": "requirements.txt lista las librerías del proyecto. Con pip install -r requirements.txt , otro equipo reproduce el mismo entorno.",
+    "code": false
+   },
+   {
+    "text": "Repartir la aplicación. Para usarla en otro equipo, se puede llevar el código con su requirements.txt , pero entonces hace falta Python. Con PyInstaller se crea un ejecutable: pyinstaller --windowed main.py deja una carpeta con el .exe , y con --onefile , un solo .exe . Lleva dentro el código, las librerías que usa (PySide6 y Qt) y una copia del intérprete de Python, así que funciona en un equipo sin Python instalado. --windowed evita que se abra una consola detrás de la ventana.",
+    "code": false
+   }
+  ]
+ },
+ "5": {
+  "title": "Cómo arranca una aplicación con ventanas y por qué una ventana puede desaparecer",
+  "paragraphs": [
+   {
+    "text": "La idea. Un programa normal de Python se ejecuta de arriba abajo y termina. Una aplicación con ventanas no puede hacer eso: tiene que quedarse esperando a que alguien haga clic o escriba. Esa espera la hace el bucle de eventos.",
+    "code": false
+   },
+   {
+    "text": "app = QApplication()\nventana = Ventana()\nventana.show()\napp.exec()\nprint(\"Después\")",
+    "code": true
+   },
+   {
+    "text": "Qué hace cada línea:",
+    "code": false
+   },
+   {
+    "text": "1. QApplication() crea el objeto que conecta el programa con el sistema: la pantalla, el ratón y el teclado. Solo hay uno, y tiene que existir antes que cualquier ventana. Si se crea una ventana antes, el programa se detiene con un error.",
+    "code": false
+   },
+   {
+    "text": "2. Ventana() crea la ventana en memoria, pero todavía no se ve.",
+    "code": false
+   },
+   {
+    "text": "3. show() la hace visible.",
+    "code": false
+   },
+   {
+    "text": "4. app.exec() arranca el bucle de eventos. A partir de aquí, el programa se queda dentro de esa línea: espera un evento (un clic, una tecla, el aviso de un temporizador), ejecuta el código que corresponde y vuelve a esperar. Solo sale cuando se cierra la última ventana.",
+    "code": false
+   },
+   {
+    "text": "5. Por eso print(\"Después\") no se escribe hasta que se cierra la ventana.",
+    "code": false
+   },
+   {
+    "text": "Sin app.exec() no hay bucle: el programa llega al final y termina, y la ventana desaparece nada más mostrarse.",
+    "code": false
+   },
+   {
+    "text": "Mientras se ejecuta un slot, el bucle está parado. El bucle atiende los eventos de uno en uno. Mientras se ejecuta el código de un clic, no puede atender otro clic ni volver a dibujar la ventana. Si ese código tarda mucho, la ventana se queda congelada. Un while True que lee la cámara no termina nunca, así que la ventana deja de responder para siempre. La solución es un QTimer : cada pocos milisegundos emite una señal, su slot lee una sola imagen y termina, y entre una lectura y la siguiente el bucle sigue atendiendo la ventana.",
+    "code": false
+   },
+   {
+    "text": "Guardar en self o en una variable local. Lo que se crea en el __init__ en una variable normal, local, solo existe mientras se ejecuta el __init__ . Lo que se guarda en self queda guardado en la ventana y se puede usar desde sus otros métodos:",
+    "code": false
+   },
+   {
+    "text": "def __init__(self):\nsuper().__init__()\nself.boton = QPushButton(\"Añadir\")\ndistribucion = QVBoxLayout(self)\ndistribucion.addWidget(self.boton)",
+    "code": true
+   },
+   {
+    "text": "def bloquear(self):\nself.boton.setEnabled(False)",
+    "code": true
+   },
+   {
+    "text": "El botón va en self.boton porque otro método, bloquear , lo usa para desactivarlo. La distribución solo se usa dentro del __init__ , así que basta una variable local. Si el botón se guardara en boton , sin self , bloquear no lo encontraría y daría un NameError .",
+    "code": false
+   },
+   {
+    "text": "En una clase hija, super().__init__() va lo primero. Una ventana propia hereda de QWidget o de otra ventana. super().__init__() ejecuta el constructor de la clase madre, que es quien crea de verdad el objeto de Qt y, en una ventana hecha con Qt Designer, self.ui con todos sus controles. Antes de esa línea, el objeto está a medio hacer: no se puede usar como padre de otro objeto (da un RuntimeError ) y self.ui todavía no existe.",
+    "code": false
+   }
+  ]
+ },
+ "6": {
+  "title": "Señales, slots y eventos",
+  "paragraphs": [
+   {
+    "text": "La idea. Una señal es como un timbre, y un slot, lo que se hace al oírlo. El botón no sabe qué va a hacer la aplicación: solo avisa de que lo han pulsado. Es la ventana la que decide qué hacer, conectando ese aviso con uno de sus métodos. Así, el mismo botón sirve en cualquier aplicación: es el desacoplamiento.",
+    "code": false
+   },
+   {
+    "text": "self.boton.clicked.connect(self.anadir_fila)",
+    "code": true
+   },
+   {
+    "text": "Se lee así: «cuando el botón emita clicked , ejecuta anadir_fila ».",
+    "code": false
+   },
+   {
+    "text": "Sin paréntesis. connect necesita la función misma, para guardarla y llamarla más tarde, en cada clic. self.anadir_fila es la función; self.anadir_fila() es llamarla ahora y quedarse con lo que devuelve. Con paréntesis pasa esto:",
+    "code": false
+   },
+   {
+    "text": "1. anadir_fila se ejecuta una vez, en ese momento, sin que nadie haya pulsado nada.",
+    "code": false
+   },
+   {
+    "text": "2. Devuelve None , porque no tiene return .",
+    "code": false
+   },
+   {
+    "text": "3. connect recibe None , que no es una función, y da un TypeError . Como esto pasa en el __init__ , la ventana ni siquiera llega a abrirse.",
+    "code": false
+   },
+   {
+    "text": "Una señal, varios slots. Una señal se puede conectar con varios slots, y al emitirse los ejecuta uno detrás de otro, en el orden en que se conectaron. En un buscador:",
+    "code": false
+   },
+   {
+    "text": "self.buscador.busquedaCambiada.connect(self.proxy.setFilterFixedString)\nself.buscador.busquedaCambiada.connect(self.mostrar_resultados)",
+    "code": true
+   },
+   {
+    "text": "Al escribir, primero se filtra la tabla y después mostrar_resultados cuenta las filas que quedan. Si se conectaran al revés, se contarían antes de filtrar, con el filtro anterior, y el número no coincidiría con lo que se ve. Por lo mismo, si un slot se conecta dos veces, se ejecuta dos veces en cada clic.",
+    "code": false
+   },
+   {
+    "text": "Los eventos no se conectan. Algunas cosas no llegan como señal, sino como evento: pulsar una tecla o cerrar la ventana. Qt llama directamente a un método del widget con un nombre fijo: keyPressEvent para las teclas y closeEvent para el cierre. Para cambiar lo que hacen, se escribe ese método en la clase (se sobrescribe); no hay nada que conectar.",
+    "code": false
+   },
+   {
+    "text": "def keyPressEvent(self, evento):\nif evento.key() == Qt.Key_Right:\nself.subir_nota()\nelse:\nsuper().keyPressEvent(evento)",
+    "code": true
+   },
+   {
+    "text": "Las teclas que el widget no usa se pasan a super().keyPressEvent(evento) . La clase madre no las usa y las deja pasar, y Qt las manda al widget padre, por ejemplo a la ventana. Así, Intro puede llegar a la ventana y guardar aunque el foco esté en un componente. Sin esa línea, el componente se quedaría con todas las teclas, también las que no usa.",
+    "code": false
+   }
+  ]
+ },
+ "7": {
+  "title": "Lambdas en un bucle y el argumento checked",
+  "paragraphs": [
+   {
+    "text": "Qué es una lambda. Es una función pequeña, sin nombre, escrita en una línea. Estas dos formas hacen lo mismo:",
+    "code": false
+   },
+   {
+    "text": "def mostrar():\nself.etiqueta.setText(\"Baja\")",
+    "code": true
+   },
+   {
+    "text": "lambda: self.etiqueta.setText(\"Baja\")",
+    "code": true
+   },
+   {
+    "text": "En connect se usa para envolver una llamada que lleva un dato. connect(self.etiqueta.setText(\"Baja\")) no sirve, porque ejecutaría setText en ese momento (apunte 6). La lambda envuelve la llamada para que espere al clic.",
+    "code": false
+   },
+   {
+    "text": "El problema del bucle.",
+    "code": false
+   },
+   {
+    "text": "for nombre in [\"Baja\", \"Media\", \"Alta\"]:\nboton = QPushButton(nombre)\nboton.clicked.connect(lambda: self.etiqueta.setText(nombre))",
+    "code": true
+   },
+   {
+    "text": "Se esperaría que cada botón mostrara su texto, pero los tres muestran «Alta». La lambda no copia el valor de nombre al crearse: guarda la variable y la lee al ejecutarse, es decir, al pulsar el botón.",
+    "code": false
+   },
+   {
+    "text": "Vuelta 1: se crea la lambda del botón «Baja»; nombre vale «Baja».",
+    "code": false
+   },
+   {
+    "text": "Vuelta 2: se crea la lambda de «Media»; la misma variable nombre vale ahora «Media».",
+    "code": false
+   },
+   {
+    "text": "Vuelta 3: se crea la lambda de «Alta»; nombre vale «Alta».",
+    "code": false
+   },
+   {
+    "text": "El bucle termina y nombre se queda con «Alta».",
+    "code": false
+   },
+   {
+    "text": "Al pulsar cualquier botón, su lambda lee nombre en ese momento, y vale «Alta». Es como si las tres lambdas miraran la misma caja, y en la caja quedó lo último que se metió.",
+    "code": false
+   },
+   {
+    "text": "Primer arreglo: un valor por defecto. En Python, el valor por defecto de un parámetro se calcula una sola vez, al crear la función, no al llamarla:",
+    "code": false
+   },
+   {
+    "text": "lambda texto=nombre: self.etiqueta.setText(texto)",
+    "code": true
+   },
+   {
+    "text": "Ahora cada lambda tiene su propio texto , que guarda el valor que tenía nombre en su vuelta: «Baja», «Media» o «Alta». Ya no depende de la variable del bucle.",
+    "code": false
+   },
+   {
+    "text": "Pero aparece otro problema: checked . La señal clicked envía un dato al emitirse: checked , que dice si el botón está marcado. Sirve para los botones que se quedan pulsados, como un interruptor; en un botón normal siempre vale False . PySide6 pasa a la lambda tantos datos de la señal como esta pueda recibir, empezando por el primer parámetro. Esta lambda tiene un parámetro, texto , así que checked entra ahí y pisa el valor por defecto: texto vale False , y setText(False) da un error, porque espera un texto.",
+    "code": false
+   },
+   {
+    "text": "Arreglo completo: dos parámetros.",
+    "code": false
+   },
+   {
+    "text": "lambda _=False, texto=nombre: self.etiqueta.setText(texto)",
+    "code": true
+   },
+   {
+    "text": "El primer parámetro recoge checked ; se llama _ porque en Python ese nombre indica «aquí llega algo que no se va a usar». El segundo, texto , no recibe nada y conserva su valor por defecto.",
+    "code": false
+   },
+   {
+    "text": "Lambda · Al pulsar «Baja»",
+    "code": false
+   },
+   {
+    "text": "Muestra «Alta»: lee nombre al pulsar",
+    "code": false
+   },
+   {
+    "text": "lambda: self.etiqueta.setText(nombre)",
+    "code": true
+   },
+   {
+    "text": "checked pisa texto : error",
+    "code": false
+   },
+   {
+    "text": "lambda texto=nombre: self.etiqueta.setText(texto)",
+    "code": true
+   },
+   {
+    "text": "Muestra «Baja»",
+    "code": false
+   },
+   {
+    "text": "lambda _=False, texto=nombre: self.etiqueta.setText(texto)",
+    "code": true
+   }
+  ]
+ },
+ "8": {
+  "title": "Construir la interfaz: controles, layouts, Qt Designer y hojas de estilo",
+  "paragraphs": [
+   {
+    "text": "Elegir el control según el dato. Un buen control impide escribir un valor imposible, y así casi no hace falta validar: es prevención de errores.",
+    "code": false
+   },
+   {
+    "text": "Dato · Control",
+    "code": false
+   },
+   {
+    "text": "Uno de varios valores fijos (un aula de seis) · QComboBox , lista desplegable",
+    "code": false
+   },
+   {
+    "text": "Una fecha",
+    "code": false
+   },
+   {
+    "text": "QDateEdit",
+    "code": true
+   },
+   {
+    "text": "Un número con límites (de 1 a 30) · QSpinBox con setRange(1, 30)",
+    "code": false
+   },
+   {
+    "text": "Sí o no",
+    "code": false
+   },
+   {
+    "text": "QCheckBox",
+    "code": true
+   },
+   {
+    "text": "Un texto corto",
+    "code": false
+   },
+   {
+    "text": "QLineEdit",
+    "code": true
+   },
+   {
+    "text": "Un texto largo",
+    "code": false
+   },
+   {
+    "text": "QTextEdit",
+    "code": true
+   },
+   {
+    "text": "Layouts. Un layout coloca los controles solo y los recoloca al cambiar el tamaño de la ventana.",
+    "code": false
+   },
+   {
+    "text": "QVBoxLayout : uno debajo de otro.",
+    "code": false
+   },
+   {
+    "text": "QHBoxLayout : uno al lado de otro.",
+    "code": false
+   },
+   {
+    "text": "QFormLayout : parejas de etiqueta y campo; addRow crea la etiqueta y la une al campo.",
+    "code": false
+   },
+   {
+    "text": "Un layout puede ir dentro de otro con addLayout .",
+    "code": false
+   },
+   {
+    "text": "addStretch() añade un espacio elástico que ocupa lo que sobra. Delante de dos botones en un QHBoxLayout , los empuja a la derecha.",
+    "code": false
+   },
+   {
+    "text": "botones = QHBoxLayout()\nbotones.addStretch()\nbotones.addWidget(self.btnAceptar)\nbotones.addWidget(self.btnCancelar)",
+    "code": true
+   },
+   {
+    "text": "Qt Designer y el código generado. Qt Designer permite dibujar la ventana en lugar de escribirla:",
+    "code": false
+   },
+   {
+    "text": "1. El diseño se guarda en un archivo .ui .",
+    "code": false
+   },
+   {
+    "text": "2. pyside6-uic lo convierte en código Python: pyside6-uic ventana.ui -o ui_ventana.py .",
+    "code": false
+   },
+   {
+    "text": "3. La clase propia de la ventana llama a setupUi(self) , que crea los controles en self.ui .",
+    "code": false
+   },
+   {
+    "text": "Cada vez que se cambia el diseño, pyside6-uic regenera el archivo entero: lo que se hubiera escrito a mano en ui_ventana.py se pierde. Por eso los controles se añaden en Qt Designer y la lógica (los connect y los métodos) va en la clase propia, que no se regenera.",
+    "code": false
+   },
+   {
+    "text": "Hojas de estilo (QSS). Dicen el aspecto de los controles con reglas parecidas al CSS de las páginas web. Se aplican con setStyleSheet ; en la ventana, valen para ella y para todo lo que contiene. Conviene tenerlas en un archivo aparte, separadas de la lógica.",
+    "code": false
+   },
+   {
+    "text": "QPushButton { padding: 6px; }\n#boton_eliminar { background-color: red; color: white; }\n#boton_eliminar:disabled { background-color: lightcoral; }",
+    "code": true
+   },
+   {
+    "text": "QPushButton se aplica a todos los botones.",
+    "code": false
+   },
+   {
+    "text": "#boton_eliminar se aplica solo al control cuyo objectName es boton_eliminar . Ese nombre se le da con setObjectName(\"boton_eliminar\") .",
+    "code": false
+   },
+   {
+    "text": ":disabled es un estado: la regla solo vale cuando el control está desactivado.",
+    "code": false
+   }
+  ]
+ },
+ "9": {
+  "title": "Diálogos y validación",
+  "paragraphs": [
+   {
+    "text": "Diálogos modales. Un diálogo modal bloquea la ventana principal hasta que se cierra: no se puede tocar nada más.",
+    "code": false
+   },
+   {
+    "text": "dialogo = Dialogo(self)\nif not dialogo.exec():\nreturn\nbd.insertar(*dialogo.datos())",
+    "code": true
+   },
+   {
+    "text": "exec() muestra el diálogo y espera a que se cierre. Devuelve verdadero si se acepta y falso si se cancela.",
+    "code": false
+   },
+   {
+    "text": "Cerrar el diálogo lo oculta, no lo destruye. El objeto sigue existiendo mientras la variable dialogo lo guarde, con sus campos y lo que se escribió en ellos. Por eso dialogo.datos() funciona después de cerrarlo. datos() devuelve una tupla con los valores. El * la desempaqueta: pasa cada valor como un argumento separado, en orden. insertar(*(\"Hola\", \"Alta\")) es lo mismo que insertar(\"Hola\", \"Alta\") .",
+    "code": false
+   },
+   {
+    "text": "strip() antes de comprobar. Lo que se escribe en un campo puede llevar espacios al principio o al final sin que se vean. strip() los quita:",
+    "code": false
+   },
+   {
+    "text": "Tras strip() · Se escribe · Longitud",
+    "code": false
+   },
+   {
+    "text": "0",
+    "code": false
+   },
+   {
+    "text": "\" \"\n\"\"",
+    "code": true
+   },
+   {
+    "text": "4",
+    "code": false
+   },
+   {
+    "text": "\" hola \"\n\"hola\"",
+    "code": true
+   },
+   {
+    "text": "dos espacios, 99 letras y dos espacios · las 99 letras · 99",
+    "code": false
+   },
+   {
+    "text": "Por eso se aplica antes de comprobar si el campo está vacío o es demasiado largo: si no, un título de solo espacios pasaría por bueno, y uno con espacios de más se rechazaría por largo.",
+    "code": false
+   },
+   {
+    "text": "Un texto vacío no es NULL . NULL significa «no hay ningún dato». \"\" es un dato: un texto que no tiene letras. Una columna NOT NULL frena el primero, pero no el segundo. Si un título de solo espacios llega a la base de datos, tras strip() es \"\" , el NOT NULL no protesta y se guarda un registro sin título. Por eso los datos se validan en el código, antes de guardarlos.",
+    "code": false
+   },
+   {
+    "text": "Validar en un diálogo. «Aceptar» no se conecta directamente con accept() , que cerraría el diálogo siempre, sino con un método validar :",
+    "code": false
+   },
+   {
+    "text": "def validar(self):\ntitulo = self.txtTitulo.text().strip()\nif not titulo:\nQMessageBox.warning(self, \"Falta el título\", \"Escribe un título: es obligatorio.\")\nreturn\nself.accept()",
+    "code": true
+   },
+   {
+    "text": "Si falta algo, avisa y hace return , sin accept() : el diálogo sigue abierto con lo escrito, para corregirlo. Solo cuando todo está bien llama a accept() , que lo cierra como aceptado.",
+    "code": false
+   }
+  ]
+ },
+ "10": {
+  "title": "SQLite paso a paso",
+  "paragraphs": [
+   {
+    "text": "La idea. Trabajar con una base de datos se parece a trabajar con un documento: se abre, se hacen cambios, se guarda y se cierra. Esta función hace esos pasos para cualquier consulta:",
+    "code": false
+   },
+   {
+    "text": "def ejecutar_sql(sql, valores=()):\nconexion = sqlite3.connect(RUTA)\ncursor = conexion.execute(sql, valores)\nfilas = cursor.fetchall()\nconexion.commit()\nconexion.close()\nreturn filas",
+    "code": true
+   },
+   {
+    "text": "1. connect abre la base de datos, que es un archivo. Si el archivo no existe, lo crea vacío.",
+    "code": false
+   },
+   {
+    "text": "2. execute ejecuta la consulta y devuelve un cursor. El cursor es como un marcador que señala los resultados, pero todavía no los ha leído. 3. fetchall() lee todos los resultados y los devuelve como una lista de tuplas, una por fila. Los lee a través de la conexión, así que tiene que ir antes de cerrarla. Si se pone después de close() , da un error con cualquier consulta, también con un INSERT .",
+    "code": false
+   },
+   {
+    "text": "4. commit() confirma los cambios: es el «guardar» del documento. Sin él, al cerrar la conexión los cambios se descartan, como al cerrar un documento sin guardar. La aplicación parece funcionar, pero al volver a abrirla no hay nada.",
+    "code": false
+   },
+   {
+    "text": "5. close() cierra la conexión.",
+    "code": false
+   },
+   {
+    "text": "Como todas las consultas pasan por esta función, esos pasos se escriben una sola vez.",
+    "code": false
+   },
+   {
+    "text": "CREATE TABLE IF NOT EXISTS . La tabla se crea al arrancar la aplicación. Sin IF NOT EXISTS , la segunda vez daría un error, porque la tabla ya existe. Con él, solo se crea la primera vez. Pero ojo: si la tabla ya existe, no hace nada, aunque su definición haya cambiado. Si se añade una columna en el CREATE TABLE , en un equipo nuevo funciona, pero en uno que ya tenía la base de datos la columna no existe y las consultas que la usan fallan. Una tabla existente se cambia con ALTER TABLE … ADD COLUMN .",
+    "code": false
+   },
+   {
+    "text": "AUTOINCREMENT . Con id INTEGER PRIMARY KEY , la base de datos pone sola el id de cada fila nueva: el siguiente al mayor que existe. Con AUTOINCREMENT , además, nunca reutiliza un id borrado. Con los registros 1, 2 y 3, si se borra el 3:",
+    "code": false
+   },
+   {
+    "text": "con AUTOINCREMENT , el siguiente es el 4;",
+    "code": false
+   },
+   {
+    "text": "sin él, el siguiente es otra vez el 3.",
+    "code": false
+   },
+   {
+    "text": "Importa porque, si algo guardaba todavía el id 3 (una lista sin recargar, otro programa), con el 3 reutilizado apuntaría a un registro distinto.",
+    "code": false
+   },
+   {
+    "text": "Rutas relativas. Con RUTA = \"datos.db\" , el archivo se busca en la carpeta desde la que se lanza el programa, no en la carpeta del código. Si se lanza desde la carpeta del proyecto, encuentra los datos. Si se lanza desde otra carpeta, no encuentra el archivo, connect crea uno nuevo y vacío, y parece que los datos se han perdido. Path(__file__).with_name(\"datos.db\") usa la ruta del propio archivo de código ( __file__ ) y pone la base de datos siempre a su lado.",
+    "code": false
+   },
+   {
+    "text": "Contar por grupos. GROUP BY junta las filas que tienen el mismo valor en una columna y permite calcular algo de cada grupo:",
+    "code": false
+   },
+   {
+    "text": "SELECT prioridad, COUNT(*) AS total\nFROM registros\nWHERE estado = 'Pendiente'\nGROUP BY prioridad\nORDER BY total DESC",
+    "code": true
+   },
+   {
+    "text": "1. WHERE se queda con las filas pendientes, antes de agrupar.",
+    "code": false
+   },
+   {
+    "text": "2. GROUP BY prioridad hace un grupo por cada prioridad.",
+    "code": false
+   },
+   {
+    "text": "3. COUNT(*) cuenta las filas de cada grupo, y AS total da nombre a esa columna.",
+    "code": false
+   },
+   {
+    "text": "4. ORDER BY total DESC ordena de más a menos.",
+    "code": false
+   },
+   {
+    "text": "Con las filas (Alta, Pendiente), (Media, Pendiente), (Baja, En proceso), (Media, Pendiente), el resultado es Media 2 y Alta 1. Baja no sale: no tiene ninguna pendiente.",
+    "code": false
+   }
+  ]
+ },
+ "11": {
+  "title": "Los valores de una consulta y la inyección SQL",
+  "paragraphs": [
+   {
+    "text": "La idea. Una consulta tiene dos partes: la orden (el SQL) y los datos (lo que escribe quien usa la aplicación). Mientras vayan separados, no hay problema. Si se mezclan, los datos pueden convertirse en órdenes.",
+    "code": false
+   },
+   {
+    "text": "Los ? y la tupla. Cada ? es un hueco que se rellena con un valor de la tupla, por orden: el primer ? con el primer valor, el segundo con el segundo, y así.",
+    "code": false
+   },
+   {
+    "text": "conexion.execute(\n\"UPDATE registros SET titulo = ?, estado = ? WHERE id = ?\",\n(titulo, estado, id_registro)\n)",
+    "code": true
+   },
+   {
+    "text": "Si se pone el id el primero, (id_registro, titulo, estado) , todo se desplaza: el título recibe el id , el estado recibe el título y el WHERE busca id = estado . SQLite no da ningún error al comparar un número con un texto: simplemente ninguna fila cumple la condición y no se cambia nada, en silencio.",
+    "code": false
+   },
+   {
+    "text": "Los valores van siempre en una tupla, aunque sea uno solo. (id_registro,) , con la coma, es una tupla de un elemento. (texto) , sin coma, no es una tupla: los paréntesis solo agrupan y queda el texto tal cual. sqlite3 lo tomaría como una secuencia de letras, un valor por letra, y daría un error porque hay más valores que huecos.",
+    "code": false
+   },
+   {
+    "text": "La inyección SQL. Aparece cuando lo que se escribe se pega dentro del SQL:",
+    "code": false
+   },
+   {
+    "text": "conexion.executescript(\"INSERT INTO registros (texto) VALUES ('\" + texto + \"')\")",
+    "code": true
+   },
+   {
+    "text": "Con un texto normal, como Comprar pan , queda INSERT INTO registros (texto) VALUES ('Comprar pan') , y funciona. Pero si alguien escribe x'); DELETE FROM registros; -- , queda:",
+    "code": false
+   },
+   {
+    "text": "INSERT INTO registros (texto) VALUES ('x'); DELETE FROM registros; --')",
+    "code": true
+   },
+   {
+    "text": "1. 'x' y ); cierran el INSERT : se guarda un registro con el texto «x».",
+    "code": false
+   },
+   {
+    "text": "2. DELETE FROM registros; es una orden nueva, que borra todos los registros. La tabla sigue existiendo, vacía; DROP TABLE la borraría.",
+    "code": false
+   },
+   {
+    "text": "3. -- empieza un comentario: el ') que añadía el programa detrás deja de contar y no da error.",
+    "code": false
+   },
+   {
+    "text": "executescript ejecuta varias sentencias seguidas. execute solo admite una, pero el comentario basta para hacer daño. Un formulario de acceso que pega el nombre:",
+    "code": false
+   },
+   {
+    "text": "SELECT * FROM usuarios WHERE nombre = 'admin' --' AND clave = '…'",
+    "code": true
+   },
+   {
+    "text": "Con el nombre admin' -- , el ' cierra el nombre y todo lo que va detrás de -- , incluida la comprobación de la clave, es un comentario. Se entra como admin con cualquier contraseña.",
+    "code": false
+   },
+   {
+    "text": "No hace falta mala intención para que falle: un nombre con apóstrofo, como O'Brien , cierra la comilla antes de tiempo y la consulta da un error de sintaxis.",
+    "code": false
+   },
+   {
+    "text": "La solución: una consulta parametrizada.",
+    "code": false
+   },
+   {
+    "text": "conexion.execute(\"INSERT INTO registros (texto) VALUES (?)\", (texto,))",
+    "code": true
+   },
+   {
+    "text": "La orden y el dato viajan por separado: sqlite3 recibe el SQL con su hueco y, aparte, el valor. El valor se guarda tal cual, como texto, aunque contenga comillas, punto y coma o guiones: nunca se ejecuta como SQL. El formulario de acceso buscaría a alguien llamado literalmente admin' -- , y no lo hay.",
+    "code": false
+   }
+  ]
+ },
+ "12": {
+  "title": "Organizar la aplicación: capas, lista recargada y dataclass",
+  "paragraphs": [
+   {
+    "text": "Cada archivo, una responsabilidad. Una aplicación sencilla se reparte así:",
+    "code": false
+   },
+   {
+    "text": "Archivo · Responsabilidad · Qué no hace",
+    "code": false
+   },
+   {
+    "text": "El arranque: crea la aplicación y la ventana · —",
+    "code": false
+   },
+   {
+    "text": "main.py",
+    "code": true
+   },
+   {
+    "text": "La interfaz: controles, señales y lo que se ve · No escribe SQL",
+    "code": false
+   },
+   {
+    "text": "ventana.py",
+    "code": true
+   },
+   {
+    "text": "Los datos: guardar y leer · No sabe nada de widgets",
+    "code": false
+   },
+   {
+    "text": "bd.py",
+    "code": true
+   },
+   {
+    "text": "Es la separación de responsabilidades. La ventana pide los datos a funciones de bd.py y no sabe dónde se guardan. Si mañana se guardaran en un servidor, solo cambiaría bd.py . Escribir SQL en la ventana rompe esta separación.",
+    "code": false
+   },
+   {
+    "text": "El flujo al pulsar «Añadir».",
+    "code": false
+   },
+   {
+    "text": "self.boton_anadir.clicked.connect(self.anadir_fila)",
+    "code": true
+   },
+   {
+    "text": "def anadir_fila(self):\ntexto = self.campo.text().strip()\nif texto:\nbd.insertar(texto)\nself.cargar_filas()\nself.campo.clear()",
+    "code": true
+   },
+   {
+    "text": "1. El botón emite clicked y se ejecuta el slot anadir_fila .",
+    "code": false
+   },
+   {
+    "text": "2. Lee el texto y lo valida: si está vacío, no hace nada.",
+    "code": false
+   },
+   {
+    "text": "3. Pide a bd.py que lo guarde.",
+    "code": false
+   },
+   {
+    "text": "4. Recarga la lista entera desde la base de datos y vacía el campo.",
+    "code": false
+   },
+   {
+    "text": "Por qué se recarga la lista. El id de cada registro lo pone la base de datos al guardarlo. Recargando, la fila nueva aparece con su id , y la lista muestra siempre lo que de verdad hay guardado.",
+    "code": false
+   },
+   {
+    "text": "def cargar_filas(self):\nself.lista.clear()\nfor id_registro, texto in bd.obtener_registros():\nelemento = QListWidgetItem(texto)\nelemento.setData(Qt.ItemDataRole.UserRole, id_registro)\nself.lista.addItem(elemento)",
+    "code": true
+   },
+   {
+    "text": "clear() vacía la lista antes de volver a llenarla. Sin él, las filas que ya estaban seguirían y debajo se cargarían todas otra vez: se verían repetidas, aunque en la base de datos no hay nada repetido. La repetición estaría solo en la vista. Cada fila guarda su id con setData en un rol que no se ve, UserRole ; el texto va en el rol que se ve. Para eliminar, se recupera con data(UserRole) . El texto no sirve, porque puede haber dos registros con el mismo texto: hace falta el identificador único, la clave primaria.",
+    "code": false
+   },
+   {
+    "text": "Sin selección, lista vacía. selectedItems() devuelve la lista de filas seleccionadas. Si no hay ninguna, es una lista vacía, y selectedItems()[0] da un IndexError : una lista vacía no tiene elemento 0. Por eso el botón «Eliminar» se desactiva mientras no haya selección (prevención de errores). Para que se active y se desactive solo, la señal itemSelectionChanged de la lista, que se emite cada vez que cambia la selección, se conecta con un método que hace self.boton_eliminar.setEnabled(len(self.lista.selectedItems()) > 0) .",
+    "code": false
+   },
+   {
+    "text": "Un modelo para los cálculos. Si la aplicación calcula algo (medias, notas ponderadas), esos cálculos van en una capa aparte, sin widgets ni SQL. Así se pueden probar sin abrir ninguna ventana (apunte 17).",
+    "code": false
+   },
+   {
+    "text": "@dataclass . Escribe por nosotros, a partir de los atributos declarados, el __init__ , el __repr__ y el __eq__ de una clase de datos. Con frozen=True , el objeto es inmutable: después de crearlo, cambiar un atributo da un error.",
+    "code": false
+   },
+   {
+    "text": "@dataclass(frozen=True)\nclass Registro:\nnota: int",
+    "code": true
+   },
+   {
+    "text": "r = Registro(4)\nr.nota = 5",
+    "code": true
+   },
+   {
+    "text": "La última línea da un error.",
+    "code": false
+   }
+  ]
+ },
+ "13": {
+  "title": "Proxy, filtros y mapToSource",
+  "paragraphs": [
+   {
+    "text": "La idea. En Model/View, los datos y lo que se ve están separados en piezas:",
+    "code": false
+   },
+   {
+    "text": "modelo  ──►  proxy  ──►  vista (la tabla)\n(datos)     (filtra y    (dibuja lo que\nordena)      le da el proxy)",
+    "code": true
+   },
+   {
+    "text": "El modelo guarda todos los datos. La vista solo dibuja filas y gestiona la selección. No guarda datos.",
+    "code": false
+   },
+   {
+    "text": "El proxy se pone en medio. La vista no mira el modelo, sino el proxy, y el proxy le enseña una versión filtrada u ordenada del modelo, sin cambiarlo. Es como unas gafas: los datos son los mismos y lo que cambia es cómo se ven.",
+    "code": false
+   },
+   {
+    "text": "proxy = QSortFilterProxyModel()\nproxy.setSourceModel(modelo)\ntabla.setModel(proxy)",
+    "code": true
+   },
+   {
+    "text": "Filtrar. Cada vez que cambia el texto del filtro, el proxy recorre las filas del modelo y deja pasar solo las que lo contienen. Las demás no se borran: siguen en el modelo, pero la vista no las recibe. De ahí salen dos consecuencias:",
+    "code": false
+   },
+   {
+    "text": "Si la vista oculta una columna, por ejemplo el ID, la columna sigue en el modelo y el proxy sigue buscando en ella. Al buscar «4», aparece la fila con ID 4, aunque no se vea ningún 4.",
+    "code": false
+   },
+   {
+    "text": "Si un dato no está en el modelo, sino solo en la base de datos, como una descripción larga, el proxy no puede encontrarlo.",
+    "code": false
+   },
+   {
+    "text": "setFilterKeyColumn dice en qué columna del modelo se busca: -1 , en todas; 1 , solo en la columna 1. Lo que oculte la vista no cambia nada.",
+    "code": false
+   },
+   {
+    "text": "Ordenar. Al pulsar la cabecera de una columna, el proxy reordena lo que enseña. El modelo sigue en el orden en que se cargó.",
+    "code": false
+   },
+   {
+    "text": "Dos numeraciones de filas. Como el proxy filtra y reordena, la vista y el modelo numeran sus filas por separado. Con cinco registros cargados por orden de id , filtrados por «Pendiente» y ordenados por título:",
+    "code": false
+   },
+   {
+    "text": "Fila del modelo · Título · Estado",
+    "code": false
+   },
+   {
+    "text": "id",
+    "code": true
+   },
+   {
+    "text": "0 · 1 · Botón no responde · Pendiente",
+    "code": false
+   },
+   {
+    "text": "Fila del modelo · Título · Estado",
+    "code": false
+   },
+   {
+    "text": "id",
+    "code": true
+   },
+   {
+    "text": "1 · 2 · Exportar a CSV · Pendiente",
+    "code": false
+   },
+   {
+    "text": "2 · 3 · Mejorar contraste · En proceso",
+    "code": false
+   },
+   {
+    "text": "3 · 4 · Fallo al abrir · Resuelta",
+    "code": false
+   },
+   {
+    "text": "4 · 5 · Ordenar por fecha · Pendiente",
+    "code": false
+   },
+   {
+    "text": "Fila de la vista · Título · Fila del modelo",
+    "code": false
+   },
+   {
+    "text": "id",
+    "code": true
+   },
+   {
+    "text": "0 · 1 · Botón no responde · 0",
+    "code": false
+   },
+   {
+    "text": "1 · 2 · Exportar a CSV · 1",
+    "code": false
+   },
+   {
+    "text": "2 · 5 · Ordenar por fecha · 4",
+    "code": false
+   },
+   {
+    "text": "Se elige «Ordenar por fecha» y se pulsa «Eliminar». La selección dice «fila 2», pero es la fila 2 de la vista. Si se lee la fila 2 del modelo, se obtiene el id 3, y se borra «Mejorar contraste», que ni siquiera se ve, sin ningún error. Hay que traducir la fila con mapToSource :",
+    "code": false
+   },
+   {
+    "text": "indice_vista = tabla.selectionModel().selectedRows()[0]\nfila = proxy.mapToSource(indice_vista).row()",
+    "code": true
+   },
+   {
+    "text": "El proxy sabe qué fila del modelo hay detrás de cada fila que enseña, y mapToSource se lo pregunta: aquí devuelve la 4, el id 5.",
+    "code": false
+   },
+   {
+    "text": "Por qué el fallo no se ve al probar. Sin filtro y sin ordenar, las dos numeraciones coinciden (0 con 0, 1 con 1…), y el código sin mapToSource funciona por casualidad. El fallo solo aparece al filtrar u ordenar. Por eso conviene probar así: buscar algo, ordenar por una columna y entonces eliminar.",
+    "code": false
+   }
+  ]
+ },
+ "14": {
+  "title": "Restaurar el estado al final",
+  "paragraphs": [
+   {
+    "text": "La situación. Una ventana guarda con QSettings , al cerrarse, la última búsqueda: «Error», que coincide con 2 de sus 5 registros. Al abrirse, restaurar_estado() vuelve a escribir «Error» en el buscador, que emite busquedaCambiada . Esa señal está conectada, por este orden, con el filtro del proxy y con mostrar_resultados , que escribe en la barra de estado cuántas filas hay (apunte 6).",
+    "code": false
+   },
+   {
+    "text": "Si se restaura antes de cargar los datos:",
+    "code": false
+   },
+   {
+    "text": "self.restaurar_estado()\nself.cargar_registros()",
+    "code": true
+   },
+   {
+    "text": "1. restaurar_estado() escribe «Error» y se emite busquedaCambiada .",
+    "code": false
+   },
+   {
+    "text": "2. El proxy guarda el filtro «Error». El modelo todavía está vacío, así que no hay nada que filtrar.",
+    "code": false
+   },
+   {
+    "text": "3. mostrar_resultados pregunta al proxy cuántas filas hay: 0. La barra dice «0 registros con «Error»».",
+    "code": false
+   },
+   {
+    "text": "4. cargar_registros() mete los 5 registros en el modelo.",
+    "code": false
+   },
+   {
+    "text": "5. El proxy sigue teniendo el filtro y lo aplica a las filas que llegan: deja pasar 2. La tabla muestra 2.",
+    "code": false
+   },
+   {
+    "text": "6. Nadie vuelve a contar: la señal del buscador ya se emitió en el paso 1, y cargar datos no la emite.",
+    "code": false
+   },
+   {
+    "text": "El resultado es contradictorio: la tabla muestra 2 filas y la barra dice 0. La diferencia está en que el filtro es un estado que el proxy conserva y aplica siempre, también a lo que llega después, mientras que el recuento es una foto tomada en un momento, el paso 3, cuando aún no había nada.",
+    "code": false
+   },
+   {
+    "text": "Si se restaura al final:",
+    "code": false
+   },
+   {
+    "text": "self.cargar_registros()\nself.restaurar_estado()",
+    "code": true
+   },
+   {
+    "text": "Primero se cargan los 5 registros; después se escribe «Error», el proxy filtra y quedan 2, y mostrar_resultados cuenta 2. La tabla y la barra coinciden. Por eso el estado guardado se restaura al final de __init__ : con la ventana montada y los datos cargados, todo lo que reacciona a la restauración ve la aplicación completa.",
+    "code": false
+   }
+  ]
+ },
+ "15": {
+  "title": "Componentes: API pública, propiedades y señales propias",
+  "paragraphs": [
+   {
+    "text": "La idea. Un componente reutilizable, como un selector de estrellas o un buscador, se usa como una caja con mandos, sin mirar dentro. Esos mandos son su API pública:",
+    "code": false
+   },
+   {
+    "text": "propiedades: valores que se leen y se cambian, como la nota ( selector.nota );",
+    "code": false
+   },
+   {
+    "text": "señales: avisos de que algo ha cambiado, como notaCambiada ;",
+    "code": false
+   },
+   {
+    "text": "métodos: acciones, como limpiar() .",
+    "code": false
+   },
+   {
+    "text": "Lo de dentro, con nombres que empiezan por _ , es interno: quien usa el componente no debe tocarlo, porque puede cambiar en otra versión.",
+    "code": false
+   },
+   {
+    "text": "Herencia o composición. Un componente se crea de dos formas, que a menudo se combinan:",
+    "code": false
+   },
+   {
+    "text": "por herencia, cuando un widget de Qt ya hace casi lo que hace falta y se le añaden cosas: el selector es un QFrame , y aprovecha su marco;",
+    "code": false
+   },
+   {
+    "text": "por composición, cuando se juntan varios widgets en uno: el buscador junta una etiqueta, una caja de texto y un botón; el selector, cinco botones de estrella y una etiqueta.",
+    "code": false
+   },
+   {
+    "text": "Los widgets internos se guardan con _ delante, porque no forman parte de la API.",
+    "code": false
+   },
+   {
+    "text": "class Selector(QFrame):\nnotaCambiada = Signal(int)",
+    "code": true
+   },
+   {
+    "text": "def _get_nota(self):\nreturn self._nota",
+    "code": true
+   },
+   {
+    "text": "def _set_nota(self, valor):\nvalor = max(0, min(5, valor))\nif valor == self._nota:\nreturn\nself._nota = valor\nself._dibujar()\nself.notaCambiada.emit(valor)",
+    "code": true
+   },
+   {
+    "text": "nota = Property(int, _get_nota, _set_nota, notify=notaCambiada)",
+    "code": true
+   },
+   {
+    "text": "La señal se declara en el cuerpo de la clase. notaCambiada = Signal(int) va fuera de los métodos. Al crear la clase, Qt la convierte en una señal de verdad de cada objeto, con connect y emit . Si se escribiera dentro de __init__ ( self.notaCambiada = Signal(int) ), sería un atributo normal, sin connect , y conectarla daría un AttributeError .",
+    "code": false
+   },
+   {
+    "text": "Una propiedad parece un atributo, pero ejecuta código. selector.nota = 9 no guarda el 9 directamente: ejecuta el setter, _set_nota(9) , y leer selector.nota ejecuta el getter. Así el componente controla cada cambio. Paso a paso, empezando con la nota a 0:",
+    "code": false
+   },
+   {
+    "text": "Se escribe · Qué hace el setter · Se emite",
+    "code": false
+   },
+   {
+    "text": "Recorta: min(5, 9) da 5. Cambia, redibuja y avisa · 5",
+    "code": false
+   },
+   {
+    "text": "selector.nota = 9",
+    "code": true
+   },
+   {
+    "text": "Está entre 0 y 5. Cambia, redibuja y avisa · 3",
+    "code": false
+   },
+   {
+    "text": "selector.nota = 3",
+    "code": true
+   },
+   {
+    "text": "Ya valía 3: termina con return antes de avisar · nada",
+    "code": false
+   },
+   {
+    "text": "selector.nota = 3",
+    "code": true
+   },
+   {
+    "text": "Solo se avisa cuando cambia, para no disparar trabajo inútil en quien escucha.",
+    "code": false
+   },
+   {
+    "text": "Usar la API, no lo interno. selector._nota = 0 cambia el dato interno sin pasar por el setter: no se redibujan las estrellas ni se emite la señal, y la ventana no se entera. selector.limpiar() , que hace self.nota = 0 , sí pasa por el setter, y todo queda coherente.",
+    "code": false
+   },
+   {
+    "text": "Una cadena de señales. Un buscador tiene dentro una caja de texto, _caja , y reenvía sus cambios con su propia señal:",
+    "code": false
+   },
+   {
+    "text": "self._caja.textChanged.connect(self._al_cambiar_texto)",
+    "code": true
+   },
+   {
+    "text": "def _al_cambiar_texto(self, texto):\nself.busquedaCambiada.emit(texto)",
+    "code": true
+   },
+   {
+    "text": "def _set_texto(self, valor):\nself._caja.setText(valor)",
+    "code": true
+   },
+   {
+    "text": "buscador.texto = \"Error\" no llama a emit , pero la señal llega igual, en cadena: el setter hace setText en la caja, la caja emite textChanged porque su texto ha cambiado, y _al_cambiar_texto emite busquedaCambiada . De ahí salen dos consecuencias:",
+    "code": false
+   },
+   {
+    "text": "Si el texto no cambia (la caja ya estaba vacía y se escribe \"\" ), la caja no emite nada y no llega ninguna señal.",
+    "code": false
+   },
+   {
+    "text": "Teclear «Error» tecla a tecla, como hace una persona o qtbot.keyClicks , cambia el texto cinco veces: «E», «Er», «Err», «Erro» y «Error». Son cinco señales.",
+    "code": false
+   },
+   {
+    "text": "El orden de los parámetros. Qt Designer crea los componentes colocados con Promote to pasándoles el padre como primer argumento: Buscador(self.centralwidget) . Por eso parent tiene que ser el primer parámetro del constructor. Si fuera otro, el padre llegaría donde no toca, sin ningún error, y el componente se vería mal.",
+    "code": false
+   }
+  ]
+ },
+ "16": {
+  "title": "Documentar y empaquetar un componente",
+  "paragraphs": [
+   {
+    "text": "Documentar. El docstring, el texto entre \"\"\" justo debajo de class , explica qué hace el componente, su API y un ejemplo de uso. Es lo que muestra help(Buscador) . Va dirigido a quien programa; el manual de usuario, en cambio, es para quien usa la aplicación, sin código.",
+    "code": false
+   },
+   {
+    "text": "Empaquetar. Para usar un componente en otros proyectos sin copiar el archivo a mano, se convierte en un paquete:",
+    "code": false
+   },
+   {
+    "text": "[project]\nname = \"buscador-dam\"\nversion = \"0.1.0\"\ndependencies = [\"PySide6-Essentials\"]",
+    "code": true
+   },
+   {
+    "text": "[tool.setuptools]\npy-modules = [\"buscador\"]",
+    "code": true
+   },
+   {
+    "text": "1. pyproject.toml describe el paquete: el nombre, la versión, las dependencias y qué módulos lleva.",
+    "code": false
+   },
+   {
+    "text": "2. python -m build crea el paquete, un archivo .whl , en la carpeta dist/ .",
+    "code": false
+   },
+   {
+    "text": "3. En otro proyecto, pip install con la ruta del .whl lo instala, y además instala sus dependencias.",
+    "code": false
+   },
+   {
+    "text": "No hay que confundirlo con requirements.txt , que lista las librerías de una aplicación para reproducir su entorno.",
+    "code": false
+   },
+   {
+    "text": "Solo entra lo que se dice. En el paquete va únicamente lo que indica py-modules , aquí buscador . Si buscador.py hiciera import bd para usar el bd.py de la aplicación, en otro proyecto daría un error: ese módulo no va en el paquete. Un componente reutilizable no depende de la aplicación. Si la aplicación quiere guardar algo del componente, conecta su señal o lee su propiedad.",
+    "code": false
+   }
+  ]
+ },
+ "17": {
+  "title": "Pruebas que no engañan",
+  "paragraphs": [
+   {
+    "text": "La idea. Una prueba es un ejemplo de uso con su resultado esperado: «con estos datos, la media tiene que dar 3». El assert lo comprueba, y si no se cumple, la prueba falla. Pero que una prueba pase no demuestra que el código esté bien: solo que funciona con esos datos.",
+    "code": false
+   },
+   {
+    "text": "Variar los datos. Una función media divide por error entre 3, en lugar de entre el número de datos:",
+    "code": false
+   },
+   {
+    "text": "def media(notas):\nreturn sum(notas) / 3",
+    "code": true
+   },
+   {
+    "text": "Si todas las pruebas usan tres notas, dividir entre 3 o entre len(notas) da lo mismo, y todas pasan. Con dos notas, 4 y 2, la media es 3,0, pero la función da 2,0. Hay que probar con datos distintos: uno, dos, ninguno, los valores límite.",
+    "code": false
+   },
+   {
+    "text": "Cada prueba, aislada. Una prueba tiene que dar lo mismo cada vez que se repite, sin depender de lo que dejaron otras. Si las pruebas usan la base de datos real, una prueba que guarda dos registros y comprueba que hay dos pasa la primera vez y falla la segunda, porque ya están los de la vez anterior y hay cuatro. Además, mezcla datos de prueba con los de verdad. Una fixture con tmp_path da a cada prueba una base de datos nueva, en una carpeta temporal que se borra al terminar.",
+    "code": false
+   },
+   {
+    "text": "Comparar decimales. El ordenador guarda los decimales en binario, y muchos no se pueden guardar exactos: 0.1 + 0.2 da 0.30000000000000004 . Por eso == 0.3 fallaría aunque la cuenta esté bien. pytest.approx(0.3) compara admitiendo un margen muy pequeño.",
+    "code": false
+   },
+   {
+    "text": "Comprobar que algo se rechaza. A veces lo correcto es que el código dé un error, como al guardar una nota de 6 en una columna con CHECK (nota BETWEEN 1 AND 5) . with pytest.raises(sqlite3.IntegrityError): da la prueba por buena solo si el código de dentro lanza ese error; si no lo lanza, la prueba falla.",
+    "code": false
+   },
+   {
+    "text": "Cómo encuentra pytest las pruebas. Ejecuta las funciones cuyo nombre empieza por test_ , en los archivos que se llaman test_*.py .",
+    "code": false
+   },
+   {
+    "text": "Probar widgets con qtbot . pytest-qt añade qtbot , que maneja los widgets como una persona: qtbot.keyClicks escribe tecla a tecla, qtbot.keyClick pulsa una tecla y qtbot.waitSignal espera a que llegue una señal; si no llega a tiempo, la prueba falla.",
+    "code": false
+   },
+   {
+    "text": "Sacar las reglas de la interfaz. Una validación dentro de un diálogo es difícil de probar: si falla, abre un QMessageBox que espera un clic. Si la regla se saca a una función sin widgets, como error_titulo(titulo) , que devuelve el mensaje de error o un texto vacío, se prueba en un instante y el diálogo solo la usa. Es la separación de responsabilidades.",
+    "code": false
+   },
+   {
+    "text": "Tipos de prueba.",
+    "code": false
+   },
+   {
+    "text": "Prueba · Qué comprueba · Ejemplo",
+    "code": false
+   },
+   {
+    "text": "Unitaria · Una pieza sola · La función de la media, sin ventana ni base de datos",
+    "code": false
+   },
+   {
+    "text": "De · Varias piezas juntas · Pulsar teclas en la ventana y comprobar que el dato llega integración · a la base de datos",
+    "code": false
+   },
+   {
+    "text": "De regresión · Que lo que funcionaba sigue funcionando · Volver a pasar todas las pruebas tras cambiar un tras un cambio · componente",
+    "code": false
+   },
+   {
+    "text": "De humo · Lo mínimo, rápido: ¿arranca y abre la · Abrir la aplicación y ver la tabla ventana?",
+    "code": false
+   },
+   {
+    "text": "De · Que hace lo que pidió quien la encargó · Recorrer con esa persona sus tareas reales aceptación",
+    "code": false
+   },
+   {
+    "text": "De usabilidad · Que las personas consiguen usarla · Personas que no la conocen hacen tareas (apunte 2)",
+    "code": false
+   }
+  ]
+ },
+ "18": {
+  "title": "Interfaces naturales: reconocer, decidir dónde y diseñar bien",
+  "paragraphs": [
+   {
+    "text": "Qué son. Una interfaz natural usa formas de comunicarse propias de las personas, en lugar del teclado y el ratón: la voz, los gestos, el tacto, la mirada, el cuerpo. Ventajas: manos libres, accesibilidad para quien no puede usar teclado o ratón, rapidez en algunas tareas. Límites: el reconocimiento se equivoca, depende del ruido o de la luz, cansa y plantea problemas de privacidad, porque usa la cámara o el micrófono.",
+    "code": false
+   },
+   {
+    "text": "Cada tecnología, lo suyo.",
+    "code": false
+   },
+   {
+    "text": "Tecnología · Qué hace",
+    "code": false
+   },
+   {
+    "text": "Reconocimiento de voz · Convierte lo que se dice en texto: para dictar o para dar órdenes (unas pocas frases fijas)",
+    "code": false
+   },
+   {
+    "text": "Síntesis de voz · Convierte un texto en voz; es la base de los lectores de pantalla",
+    "code": false
+   },
+   {
+    "text": "Reconocimiento de gestos · Identifica la forma de la mano en la imagen de la cámara",
+    "code": false
+   },
+   {
+    "text": "Modelo de postura · Localiza puntos del cuerpo, como la cadera, la rodilla y el tobillo",
+    "code": false
+   },
+   {
+    "text": "Realidad aumentada · Superpone información sobre la imagen real, en el sitio correcto",
+    "code": false
+   },
+   {
+    "text": "Con los puntos del cuerpo se pueden calcular ángulos: el de la rodilla dice si alguien está de pie o agachado, y contar «bajar y volver a subir» cuenta sentadillas. En realidad aumentada, los marcadores (códigos impresos que la cámara reconoce) indican dónde dibujar y hacen el resultado más fiable.",
+    "code": false
+   },
+   {
+    "text": "Un modelo ya entrenado o uno propio. Un modelo ya entrenado solo reconoce lo que decidió quien lo entrenó: un modelo de gestos generales no conoce los signos de una lengua de signos. Para eso hay que entrenar uno propio, por ejemplo con Teachable Machine: se graban ejemplos de cada clase con la cámara o el micrófono, y la web entrena el modelo, que después se exporta para usarlo en una aplicación.",
+    "code": false
+   },
+   {
+    "text": "En el equipo o en la nube. El reconocimiento puede hacerse en el propio ordenador o en un servidor de Internet. En la nube suele acertar más, pero envía los datos fuera. En el equipo, la voz o la imagen no salen del ordenador y funciona sin conexión. Con datos sensibles, como los de salud, pesa más la privacidad.",
+    "code": false
+   },
+   {
+    "text": "Criterios de diseño.",
+    "code": false
+   },
+   {
+    "text": "Para quién y para qué: un gesto o una orden de voz se añade cuando ayuda a alguien en una situación concreta (manos ocupadas, manos sucias), no por ser moderno.",
+    "code": false
+   },
+   {
+    "text": "Alternativa: nunca es la única forma de usar la aplicación. Todo tiene que poder hacerse también con el teclado, porque el reconocimiento falla y no todo el mundo puede hacer gestos o hablar. Pocas órdenes, distintas y cómodas: con ruido, órdenes de voz cortas y que no se parezcan; gestos que no cansen (horas con el brazo levantado agotan). Retroalimentación: decir qué se ha entendido (en la barra de estado o en voz alta), para que la persona sepa si ha llegado bien. Confirmación antes de algo irreversible: «¿Eliminar el registro \"Exportar a CSV\"? Di sí o no». Si no se entiende la respuesta, no se hace nada.",
+    "code": false
+   },
+   {
+    "text": "Privacidad: la cámara o el micrófono se encienden solo cuando se pide, y con aviso de que están activos.",
+    "code": false
+   }
+  ]
+ },
+ "19": {
+  "title": "Reconocer gestos: confianza, umbral y confirmación",
+  "paragraphs": [
+   {
+    "text": "La idea. El modelo que reconoce gestos no está seguro de nada: para cada imagen estima cuál es el gesto más probable y da una confianza, un número de 0 a 1 que dice lo seguro que está. La aplicación decide qué hacer con esa estimación.",
+    "code": false
+   },
+   {
+    "text": "El umbral. La aplicación solo acepta el gesto si la confianza supera un umbral, por ejemplo 0,6:",
+    "code": false
+   },
+   {
+    "text": "gesto = None\nif mejor.category_name != \"None\" and mejor.score > 0.6:\ngesto = mejor.category_name",
+    "code": true
+   },
+   {
+    "text": "Thumb_Up con 0,55 no supera 0,6: no cuenta.",
+    "code": false
+   },
+   {
+    "text": "\"None\" es la clase del modelo para una mano sin ningún gesto conocido. Se descarta siempre, aunque venga con 0,9: el modelo está muy seguro de que no hay gesto.",
+    "code": false
+   },
+   {
+    "text": "Elegir el umbral es un equilibrio. Un umbral alto acepta solo lo muy seguro: hay menos falsos positivos (gestos que nadie ha hecho), pero más gestos reales sin reconocer, sobre todo con poca luz. Un umbral bajo hace lo contrario.",
+    "code": false
+   },
+   {
+    "text": "La confirmación. Al pasar de un gesto a otro, la mano pasa por posiciones intermedias, y el modelo puede ver un instante un gesto que nadie ha hecho. Por eso un gesto solo cuenta si se repite CONFIRMAR imágenes seguidas:",
+    "code": false
+   },
+   {
+    "text": "def _procesar(self, gesto):\nif gesto == self._candidato:\nself._repeticiones += 1\nelse:\nself._candidato, self._repeticiones = gesto, 1\nif self._repeticiones == self.CONFIRMAR:\nif gesto is not None and gesto != self._ultimo:\nself.gestoDetectado.emit(gesto)\nself._ultimo = gesto",
+    "code": true
+   },
+   {
+    "text": "_candidato es el gesto que se está contando, y _repeticiones , cuántas imágenes seguidas lleva. Si llega uno distinto, la cuenta vuelve a empezar desde 1.",
+    "code": false
+   },
+   {
+    "text": "Al llegar a CONFIRMAR , el gesto queda confirmado. Se emite solo si es un gesto (no None ) y distinto del último confirmado, _ultimo . Así, mantener el pulgar arriba no dispara la acción una y otra vez.",
+    "code": false
+   },
+   {
+    "text": "«Sin gesto» ( None ) también se confirma: cambia _ultimo a None , aunque no se emite nada. Así, bajar la mano un rato permite repetir el mismo gesto.",
+    "code": false
+   },
+   {
+    "text": "Con CONFIRMAR = 5 (U es pulgar arriba; V, victoria; «–», sin gesto):",
+    "code": false
+   },
+   {
+    "text": "Secuencia · Qué pasa · Emisiones",
+    "code": false
+   },
+   {
+    "text": "5 U, 2 «–», 5 · Los 5 U se confirman y se emiten. Las 2 «–» no llegan a 5, así que _ultimo sigue siendo U, y · 1 U · el segundo pulgar, igual que el último, no se emite",
+    "code": false
+   },
+   {
+    "text": "5 U, 5 «–», 5 · Las 5 «–» confirman «sin gesto» y _ultimo pasa a None : el segundo pulgar es distinto del · 2 U · último y se emite",
+    "code": false
+   },
+   {
+    "text": "4 U, 1 V, 4 U · La V corta la cuenta del pulgar y los 4 U siguientes empiezan desde 1: ningún gesto llega a 5 · 0",
+    "code": false
+   },
+   {
+    "text": "El tiempo mínimo que hay que mantener un gesto depende de CONFIRMAR y del intervalo del temporizador que lee la cámara: con 5 imágenes, una cada 66 ms, entre la primera y la quinta hay 4 intervalos, unos 0,26 s. Un CONFIRMAR mayor da menos falsos positivos, pero la aplicación responde más lenta.",
+    "code": false
+   }
+  ]
+ },
+ "20": {
+  "title": "La ventana con gestos: detector, herencia, acción marcable y tabla",
+  "paragraphs": [
+   {
+    "text": "Un detector que no se ve. El detector de gestos lee la cámara con un QTimer (apunte 5) y avisa con señales: gestoDetectado(str) y error(str) . No es un widget, porque no se ve: hereda de QObject , que basta para tener señales propias y un temporizador. Se crea con la ventana como padre, DetectorGestos(self) , así que se destruye con ella. La cámara no es de Qt, y hay que soltarla a mano al cerrar la ventana, en closeEvent .",
+    "code": false
+   },
+   {
+    "text": "Reutilizable porque solo avisa. El detector no sabe nada de la ventana: detecta el gesto y emite la señal. El significado lo pone cada aplicación en el slot que conecta: en una, el pulgar arriba pasa a la fila siguiente de una tabla; en otra, suma una estrella. Es desacoplamiento (apunte 6). Y conviene que cada gesto haga lo mismo que una tecla que ya existía, como una flecha: es coherencia.",
+    "code": false
+   },
+   {
+    "text": "La ventana con gestos hereda de la ventana normal.",
+    "code": false
+   },
+   {
+    "text": "class VentanaConGestos(VentanaPrincipal):\ndef __init__(self):\nsuper().__init__()\nself.detector = gestos.DetectorGestos(self)",
+    "code": true
+   },
+   {
+    "text": "Se reutiliza la ventana entera por herencia y se le añaden los gestos sin tocar la original. super().__init__() va lo primero (apunte 5): crea la ventana, su diseño y sus conexiones. Si fuera al final, el detector usaría como padre una ventana aún no creada y daría un RuntimeError .",
+    "code": false
+   },
+   {
+    "text": "Una opción marcable para encender la cámara. Los gestos se activan con una opción marcable del menú, no están siempre encendidos: por privacidad, la cámara solo se enciende cuando se pide, y los gestos son un atajo opcional.",
+    "code": false
+   },
+   {
+    "text": "Cuando la cámara no se abre: una señal que se vuelve a emitir desde su propio slot. Cuando el código cambia el estado de un control, el control emite la misma señal que si lo hubiera cambiado una persona. Si eso pasa dentro del slot de esa señal, el slot se vuelve a ejecutar.",
+    "code": false
+   },
+   {
+    "text": "Una opción marcable del menú, «Gestos de la mano», tiene su señal toggled conectada con este método, que recibe True al marcarla y False al desmarcarla:",
+    "code": false
+   },
+   {
+    "text": "def activar_gestos(self, activar):\nif not activar:\nself.detector.detener()\nself.ui.statusbar.showMessage(\"Gestos desactivados\", 3000)\nelif self.detector.iniciar():\nself.ui.statusbar.showMessage(\"Gestos activados\", 3000)\nelse:\nself.accion_gestos.setChecked(False)",
+    "code": true
+   },
+   {
+    "text": "Se marca la opción, pero la cámara no se puede abrir:",
+    "code": false
+   },
+   {
+    "text": "1. Al marcarla, toggled se emite con True y empieza la primera ejecución de activar_gestos .",
+    "code": false
+   },
+   {
+    "text": "2. iniciar() intenta abrir la cámara, no puede y devuelve False . Se entra en el else .",
+    "code": false
+   },
+   {
+    "text": "3. setChecked(False) desmarca la opción. Para Qt, la opción ha cambiado, así que emite otra vez toggled , ahora con False .",
+    "code": false
+   },
+   {
+    "text": "4. Empieza la segunda ejecución: activar es False , se entra en el primer if , se apaga el detector y la barra dice «Gestos desactivados».",
+    "code": false
+   },
+   {
+    "text": "Al final, la opción queda sin marcar, de acuerdo con la cámara apagada: el menú no engaña sobre lo que pasa (visibilidad del estado del sistema). Funciona bien, pero hay que tenerlo en cuenta al escribir el slot: tiene que hacer lo correcto en las dos llamadas.",
+    "code": false
+   },
+   {
+    "text": "Moverse por la tabla sin salirse.",
+    "code": false
+   },
+   {
+    "text": "def mover_seleccion(self, paso):\nfilas = self.proxy.rowCount()\nif filas == 0:\nreturn\nactuales = self.ui.tabla.selectionModel().selectedRows()\nfila = actuales[0].row() + paso if actuales else 0\nself.ui.tabla.selectRow(max(0, min(fila, filas - 1)))",
+    "code": true
+   },
+   {
+    "text": "self.proxy.rowCount() cuenta las filas visibles, las que deja pasar el filtro (apunte 13). Si no hay ninguna, no hace nada. Sin selección, empieza por la fila 0, sea cual sea el paso.",
+    "code": false
+   },
+   {
+    "text": "max(0, min(fila, filas - 1)) recorta la fila entre la primera y la última. Con 5 filas (0 a 4) y la 4 seleccionada, un paso de +1 da 5, y min(5, 4) la deja en 4: la selección no se sale de la tabla.",
+    "code": false
+   },
+   {
+    "text": "Recorrer una lista en círculo. Para pasar a la siguiente categoría y, tras la última, volver a la primera, se usa el resto de la división:",
+    "code": false
+   },
+   {
+    "text": "CATEGORIAS = (\"docente\", \"materiales\", \"clases\")\nsiguiente = CATEGORIAS[(CATEGORIAS.index(actual) + 1) % len(CATEGORIAS)]",
+    "code": true
+   },
+   {
+    "text": "Desde «clases», la posición 2: (2 + 1) % 3 da 0, y vuelve a «docente». Tres pasos seguidos desde «docente» vuelven a «docente».",
+    "code": false
+   }
+  ]
+ },
+ "21": {
+  "title": "El cuerpo, la realidad aumentada y el manual de usuario",
+  "paragraphs": [
+   {
+    "text": "El modelo de postura. Localiza 33 puntos del cuerpo: hombros, codos, muñecas, caderas, rodillas, tobillos… Con ellos se comparan posiciones (si la muñeca está por encima del hombro, el brazo está levantado) o se calculan ángulos (el de la rodilla, entre la cadera, la rodilla y el tobillo, dice si alguien está de pie o agachado). El reconocedor de gestos, en cambio, solo mira la mano: sabe qué forma tiene, pero no dónde está respecto al cuerpo.",
+    "code": false
+   },
+   {
+    "text": "Contar repeticiones es contar cambios. Una sentadilla dura muchas imágenes con la rodilla doblada. Si se sumara una por imagen, una sola sentadilla contaría decenas de veces. Se cuenta el cambio de estado: de pie, agachado y otra vez de pie es una repetición. Es la misma idea que _ultimo en el detector de gestos (apunte 19): se actúa cuando cambia el estado confirmado, no mientras dura.",
+    "code": false
+   },
+   {
+    "text": "La realidad aumentada. Dibuja sobre la imagen real, en el sitio correcto. Para saber dónde, necesita una referencia en la imagen: un marcador impreso, o una superficie, una cara o una mano que reconoce. Si la cámara deja de verla, porque la tapa una mano o sale de la imagen, no sabe dónde dibujar. Tiene dos criterios propios:",
+    "code": false
+   },
+   {
+    "text": "lo que se dibuja no debe tapar la información real importante;",
+    "code": false
+   },
+   {
+    "text": "tiene que ser legible sobre cualquier fondo. El fondo es la imagen real y cambia: un texto blanco sin fondo se pierde delante de una pared blanca. Se le pone un fondo o un borde, que es el contraste del apunte 1.",
+    "code": false
+   },
+   {
+    "text": "El manual de usuario y la documentación técnica. Están escritos para personas distintas:",
+    "code": false
+   },
+   {
+    "text": "Manual de usuario · Documentación técnica (docstring, README)",
+    "code": false
+   },
+   {
+    "text": "Para · Quien usa la aplicación · Quien la programa o la mantiene quién",
+    "code": false
+   },
+   {
+    "text": "Qué · Qué hace la aplicación, cómo se instala y se abre, cómo se · La API de los componentes, la estructura de los cuenta · hace cada tarea, paso a paso y con capturas; los atajos; · datos y cómo está organizado el código qué hacer ante los problemas frecuentes",
+    "code": false
+   },
+   {
+    "text": "Ejemplo · «Para buscar un registro, escribe en Buscar (Alt+B)» · « busquedaCambiada(str) se emite cada vez que cambia el texto»",
+    "code": false
+   },
+   {
+    "text": "La información persistente, como la base de datos y los ajustes de QSettings , se documenta con su estructura: qué tablas y campos hay, de qué tipo son y qué valores admiten.",
+    "code": false
+   }
+  ]
+ }
+}
