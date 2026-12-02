@@ -2,8 +2,8 @@
  "id": "desarrollo-interfaces",
  "title": "Desarrollo de Interfaces",
  "shortTitle": "DI",
- "subtitle": "2.º DAM · 1.ª evaluación",
- "description": "Banco oficial de Desarrollo de Interfaces: 105 preguntas de verdadero o falso y de unir pares, con los 21 apuntes del temario.",
+ "subtitle": "Banco de preguntas del temario",
+ "description": "Banco oficial de Desarrollo de Interfaces: 105 preguntas de verdadero o falso y de unir pares.",
  "source": "banco-preguntas-solucion.pdf",
  "topics": [
   {
@@ -12,87 +12,87 @@
   },
   {
    "id": "1",
-   "label": "Apunte 1 · Usabilidad, accesibilidad y estándares"
+   "label": "Usabilidad, accesibilidad y estándares"
   },
   {
    "id": "2",
-   "label": "Apunte 2 · Heurísticas de Nielsen y cómo se evalúa una interfaz"
+   "label": "Heurísticas de Nielsen y cómo se evalúa una interfaz"
   },
   {
    "id": "3",
-   "label": "Apunte 3 · Usar una aplicación con el teclado y el lector de pantalla"
+   "label": "Usar una aplicación con el teclado y el lector de pantalla"
   },
   {
    "id": "4",
-   "label": "Apunte 4 · Qt, PySide6 y el entorno virtual"
+   "label": "Qt, PySide6 y el entorno virtual"
   },
   {
    "id": "5",
-   "label": "Apunte 5 · Cómo arranca una aplicación con ventanas y por qué una ventana puede desaparecer"
+   "label": "Cómo arranca una aplicación con ventanas y por qué una ventana puede desaparecer"
   },
   {
    "id": "6",
-   "label": "Apunte 6 · Señales, slots y eventos"
+   "label": "Señales, slots y eventos"
   },
   {
    "id": "7",
-   "label": "Apunte 7 · Lambdas en un bucle y el argumento checked"
+   "label": "Lambdas en un bucle y el argumento checked"
   },
   {
    "id": "8",
-   "label": "Apunte 8 · Construir la interfaz: controles, layouts, Qt Designer y hojas de estilo"
+   "label": "Construir la interfaz: controles, layouts, Qt Designer y hojas de estilo"
   },
   {
    "id": "9",
-   "label": "Apunte 9 · Diálogos y validación"
+   "label": "Diálogos y validación"
   },
   {
    "id": "10",
-   "label": "Apunte 10 · SQLite paso a paso"
+   "label": "SQLite paso a paso"
   },
   {
    "id": "11",
-   "label": "Apunte 11 · Los valores de una consulta y la inyección SQL"
+   "label": "Los valores de una consulta y la inyección SQL"
   },
   {
    "id": "12",
-   "label": "Apunte 12 · Organizar la aplicación: capas, lista recargada y dataclass"
+   "label": "Organizar la aplicación: capas, lista recargada y dataclass"
   },
   {
    "id": "13",
-   "label": "Apunte 13 · Proxy, filtros y mapToSource"
+   "label": "Proxy, filtros y mapToSource"
   },
   {
    "id": "14",
-   "label": "Apunte 14 · Restaurar el estado al final"
+   "label": "Restaurar el estado al final"
   },
   {
    "id": "15",
-   "label": "Apunte 15 · Componentes: API pública, propiedades y señales propias"
+   "label": "Componentes: API pública, propiedades y señales propias"
   },
   {
    "id": "16",
-   "label": "Apunte 16 · Documentar y empaquetar un componente"
+   "label": "Documentar y empaquetar un componente"
   },
   {
    "id": "17",
-   "label": "Apunte 17 · Pruebas que no engañan"
+   "label": "Pruebas que no engañan"
   },
   {
    "id": "18",
-   "label": "Apunte 18 · Interfaces naturales: reconocer, decidir dónde y diseñar bien"
+   "label": "Interfaces naturales: reconocer, decidir dónde y diseñar bien"
   },
   {
    "id": "19",
-   "label": "Apunte 19 · Reconocer gestos: confianza, umbral y confirmación"
+   "label": "Reconocer gestos: confianza, umbral y confirmación"
   },
   {
    "id": "20",
-   "label": "Apunte 20 · La ventana con gestos: detector, herencia, acción marcable y tabla"
+   "label": "La ventana con gestos: detector, herencia, acción marcable y tabla"
   },
   {
    "id": "21",
-   "label": "Apunte 21 · El cuerpo, la realidad aumentada y el manual de usuario"
+   "label": "El cuerpo, la realidad aumentada y el manual de usuario"
   }
  ],
  "apuntes": {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DI Trivia · Banco de preguntas de la 1.ª evaluación</title>
-<meta name="description" content="Juego de trivia con las 105 preguntas del banco de Desarrollo de Interfaces: verdadero o falso y unir pares.">
+<title>Trivia de repaso</title>
+<meta name="description" content="Juego de trivia para repasar cualquier temario: verdadero o falso y unir pares, con explicación tras cada respuesta.">
 <style>
   :root {
     color-scheme: dark;
@@ -352,8 +352,6 @@
   }
   .topic-row select:hover { border-color: var(--line-strong); }
   .topic-hint { color: var(--muted); font-size: .78rem; }
-  .footnote { margin: 14px 2px 0; color: var(--muted); font-size: .76rem; }
-
   .footer {
     margin-top: 54px; padding: 22px 0 30px;
     border-top: 1px solid var(--line);
@@ -712,83 +710,30 @@
 
   .end-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 
-  .apunte-chip {
-    cursor: pointer;
-    transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+  .celebrate { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+  .celebrate span {
+    position: absolute; left: 50%; top: 44%;
+    width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 2px;
+    animation: celebrate-burst 900ms cubic-bezier(.18, .72, .28, 1) forwards;
   }
-  .apunte-chip:hover {
-    color: var(--text) !important;
-    border-color: color-mix(in srgb, var(--accent) 46%, var(--line));
-    background: color-mix(in srgb, var(--accent) 9%, var(--panel-2));
-    transform: translateY(-1px);
+  .celebrate b {
+    position: absolute; left: 50%; top: 104px;
+    padding: 8px 16px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-2) 26%, var(--panel));
+    border: 1px solid color-mix(in srgb, var(--accent-2) 55%, var(--line));
+    color: var(--text); font-size: .95rem; letter-spacing: .01em;
+    box-shadow: var(--shadow-soft);
+    animation: celebrate-rise 1100ms ease forwards;
   }
-  .apunte-chip svg {
-    width: 12px; height: 12px; flex: none;
-    fill: none; stroke: currentColor; stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
+  @keyframes celebrate-burst {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
   }
-
-  .apunte-dialog {
-    width: min(780px, calc(100% - 32px));
-    max-height: min(86dvh, 820px);
-    margin: auto;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--panel);
-    color: var(--text);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .apunte-dialog[open] { display: flex; flex-direction: column; }
-  .apunte-dialog::backdrop {
-    background: rgba(5, 11, 22, .64);
-    backdrop-filter: blur(5px);
-  }
-  .apunte-sheet { display: flex; flex-direction: column; min-height: 0; }
-  .apunte-head {
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-    padding: 22px 24px 16px;
-    border-bottom: 1px solid var(--line);
-    flex: none;
-  }
-  .apunte-head .eyebrow { margin: 0; }
-  .apunte-head h2 {
-    margin: 5px 0 0;
-    font-size: clamp(1.06rem, 2vw, 1.34rem);
-    line-height: 1.3;
-    letter-spacing: -.015em;
-  }
-  .apunte-close {
-    width: 38px; height: 38px; flex: none;
-    border-radius: 50%;
-    font-size: 1.25rem; line-height: 1;
-  }
-  .apunte-body {
-    overflow-y: auto;
-    padding: 18px 24px 26px;
-    scrollbar-gutter: stable;
-    min-height: 0;
-  }
-  .apunte-body p {
-    margin: 0 0 12px;
-    color: var(--muted);
-    font-size: .92rem;
-    line-height: 1.68;
-  }
-  .apunte-body p:last-child { margin-bottom: 0; }
-  .apunte-body pre {
-    margin: 0 0 14px;
-    padding: 13px 15px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel-2);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: .82rem;
-    line-height: 1.55;
-    overflow: auto;
-    white-space: pre;
+  @keyframes celebrate-rise {
+    0% { opacity: 0; transform: translate(-50%, 10px) scale(.9); }
+    18% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    78% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(1); }
   }
 
   @media (max-width: 900px) {
@@ -817,8 +762,6 @@
     .end-actions .primary, .end-actions .ghost { width: 100%; }
     .topic-row select { min-width: 100%; }
     .float-chip { display: none; }
-    .apunte-head { padding: 18px 18px 14px; }
-    .apunte-body { padding: 16px 18px 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -831,10 +774,10 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <button class="brand" id="brandBtn" type="button" aria-label="Trivia de repaso, volver al inicio">
-      <span class="logo" aria-hidden="true">DAM</span>
+      <span class="logo" id="brandLogo" aria-hidden="true">T</span>
       <span class="brand-text">
         <strong>Trivia de repaso</strong>
-        <small id="brandSub">Bancos de preguntas · 2.º DAM</small>
+        <small id="brandSub">Banco de preguntas</small>
       </span>
     </button>
     <div class="top-actions">
@@ -854,14 +797,13 @@
     <div class="wrap">
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> 1.ª evaluación · <span id="heroTotal">105</span> preguntas</p>
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> <span id="heroKicker">Banco de preguntas</span> · <span id="heroTotal">105</span> preguntas</p>
           <h1 id="home-title" tabindex="-1">Domina <span class="grad" id="heroDeck">Desarrollo de Interfaces</span> a base de trivia.</h1>
           <p class="lede" id="heroLede">Cada tarjeta te lanza una pregunta del banco oficial. Elige la respuesta, lee el porqué y encadena aciertos. Verdadero o falso y unir pares, mezclados.</p>
           <div class="hero-stats" aria-label="Contenido del banco">
             <span><strong id="statTotal">105</strong> preguntas</span>
             <span><strong id="statVf">85</strong> V/F</span>
             <span><strong id="statMatch">20</strong> unir pares</span>
-            <span id="statApuntesWrap"><strong id="statApuntes">21</strong> apuntes</span>
           </div>
         </div>
 
@@ -871,7 +813,7 @@
           <div class="demo-card">
             <div class="demo-top">
               <span class="chip accent">Elige tu partida</span>
-              <span class="demo-num">2.º DAM</span>
+              <span class="demo-num" id="demoNum">Material</span>
             </div>
             <p class="demo-q">¿Cuántas preguntas quieres repasar en esta sesión?</p>
             <div class="demo-opts">
@@ -923,7 +865,6 @@
           <select id="topic"></select>
           <span class="topic-hint" id="topicHint"></span>
         </div>
-        <p class="footnote">Las preguntas de «unir pares» se resuelven emparejando sus cuatro elementos con las cinco opciones; sobra una.</p>
       </section>
     </div>
   </section>
@@ -977,24 +918,6 @@
   </section>
 </main>
 
-<dialog id="apunteDialog" class="apunte-dialog" aria-labelledby="apunteTitle">
-  <div class="apunte-sheet">
-    <header class="apunte-head">
-      <div>
-        <p class="eyebrow" id="apunteEyebrow">Apunte</p>
-        <h2 id="apunteTitle"></h2>
-      </div>
-      <button type="button" class="icon-btn apunte-close" id="apunteClose" aria-label="Cerrar apunte">×</button>
-    </header>
-    <div class="apunte-body" id="apunteBody" tabindex="-1"></div>
-  </div>
-</dialog>
-
-<footer class="footer wrap">
-  <span>Basado en los bancos de preguntas de 2.º DAM · preparados para repasar.</span>
-  <span>Hecho para estudiar · las explicaciones son las de los bancos originales.</span>
-</footer>
-
 <script id="deck-data" type="application/json">__DECKS_JSON__</script>
 <script>
 (() => {
@@ -1007,7 +930,6 @@
   let currentDeck = DECKS[0];
   let QUESTIONS = [];
   let QUESTION_BY_NUMBER = new Map();
-  let APUNTES = {};
   let TOTAL = 0;
   let record = null;
 
@@ -1030,40 +952,31 @@
     return copy;
   };
 
-  const apunteDialog = $('#apunteDialog');
-  const apunteTitle = $('#apunteTitle');
-  const apunteBody = $('#apunteBody');
-  let apunteTrigger = null;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const closeApunte = () => {
-    if (apunteDialog.open) apunteDialog.close();
-  };
-
-  const openApunte = (number, trigger) => {
-    const data = APUNTES[String(number)];
-    if (!data) return;
-    apunteTitle.textContent = `${number}. ${data.title}`;
-    apunteBody.innerHTML = data.paragraphs.map((paragraph) => (
-      paragraph.code
-        ? `<pre>${esc(paragraph.text)}</pre>`
-        : `<p>${esc(paragraph.text)}</p>`
-    )).join('');
-    apunteTrigger = trigger || null;
-    apunteBody.scrollTop = 0;
-    if (!apunteDialog.open) apunteDialog.showModal();
-    apunteBody.focus({ preventScroll: true });
-  };
-
-  $('#apunteClose').addEventListener('click', closeApunte);
-  apunteDialog.addEventListener('click', (event) => {
-    if (event.target === apunteDialog) closeApunte();
-  });
-  apunteDialog.addEventListener('close', () => {
-    if (apunteTrigger) {
-      apunteTrigger.focus({ preventScroll: true });
-      apunteTrigger = null;
+  const celebrateStreak = (streak) => {
+    if (prefersReducedMotion.matches) return;
+    if (!(streak === 3 || (streak >= 5 && streak % 5 === 0))) return;
+    const layer = document.createElement('div');
+    layer.className = 'celebrate';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = `<b>¡Racha de ${streak}!</b>`;
+    const colors = ['var(--accent)', 'var(--accent-2)', 'var(--good)', 'var(--warn)'];
+    const count = Math.min(18 + streak * 2, 48);
+    for (let i = 0; i < count; i += 1) {
+      const particle = document.createElement('span');
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+      const distance = 90 + Math.random() * 180;
+      particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+      particle.style.setProperty('--dy', `${Math.sin(angle) * distance + 40}px`);
+      particle.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
+      particle.style.background = colors[i % colors.length];
+      particle.style.animationDelay = `${Math.random() * 90}ms`;
+      layer.appendChild(particle);
     }
-  });
+    document.body.appendChild(layer);
+    window.setTimeout(() => layer.remove(), 1300);
+  };
 
   const findReferences = (text) => {
     const refs = [];
@@ -1162,16 +1075,16 @@
   const updateHero = () => {
     const vf = QUESTIONS.filter((q) => q.type === 'vf').length;
     const match = QUESTIONS.filter((q) => q.type === 'match').length;
-    const apuntesCount = Object.keys(APUNTES).length;
     $('#heroTotal').textContent = TOTAL;
     $('#heroDeck').textContent = currentDeck.title;
     $('#heroLede').textContent = currentDeck.description || 'Cada tarjeta te lanza una pregunta del banco oficial. Elige la respuesta, lee el porqué y encadena aciertos.';
     $('#statTotal').textContent = TOTAL;
     $('#statVf').textContent = vf;
     $('#statMatch').textContent = match;
-    $('#statApuntes').textContent = apuntesCount;
-    $('#statApuntesWrap').hidden = apuntesCount === 0;
-    $('#brandSub').textContent = currentDeck.subtitle || 'Bancos de preguntas · 2.º DAM';
+    $('#brandSub').textContent = currentDeck.subtitle || 'Banco de preguntas';
+    $('#brandLogo').textContent = currentDeck.shortTitle || 'T';
+    $('#heroKicker').textContent = currentDeck.shortTitle || 'Banco de preguntas';
+    $('#demoNum').textContent = currentDeck.shortTitle || 'Material';
   };
 
   const renderDeckMenu = () => {
@@ -1179,12 +1092,11 @@
     if (!grid) return;
     grid.innerHTML = DECKS.map((deck) => {
       const active = deck.id === state.deckId;
-      const apuntesCount = deck.apuntes ? Object.keys(deck.apuntes).length : 0;
       return `<button type="button" class="deck-card${active ? ' active' : ''}" data-deck="${esc(deck.id)}" aria-pressed="${active}">
         <span class="deck-badge">${esc(deck.shortTitle || 'Temario')}</span>
         <span class="deck-title">${esc(deck.title)}</span>
         <span class="deck-sub">${esc(deck.subtitle || '')}</span>
-        <span class="deck-meta">${deck.questions.length} preguntas${apuntesCount ? ` · ${apuntesCount} apuntes` : ''}</span>
+        <span class="deck-meta">${deck.questions.length} preguntas</span>
       </button>`;
     }).join('');
     $$('.deck-card', grid).forEach((button) => {
@@ -1222,7 +1134,6 @@
         : String(q.topic)
     }));
     QUESTION_BY_NUMBER = new Map(QUESTIONS.map((q) => [q.n, q]));
-    APUNTES = deck.apuntes || {};
     TOTAL = QUESTIONS.length;
     record = loadRecord(deck.id);
     if (persist) {
@@ -1378,17 +1289,10 @@
 
     const meta = [];
     meta.push(`<span class="chip accent">${card.kind === 'vf' ? 'Verdadero o falso' : 'Unir pares'}</span>`);
-    if (q.apunte && APUNTES[String(q.apunte)]) {
-      meta.push(`<button type="button" class="chip apunte-chip" data-apunte="${q.apunte}" aria-haspopup="dialog" aria-controls="apunteDialog" title="Ver el apunte ${q.apunte}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-        Apunte ${q.apunte}
-      </button>`);
-    } else {
-      const topic = (currentDeck.topics || []).find((item) => String(item.id) === String(q.topic));
-      const topicLabel = topic ? topic.label : (String(q.topic) === '0' ? 'General' : `Tema ${q.topic}`);
-      const shortLabel = topicLabel.length > 44 ? `${topicLabel.slice(0, 43)}…` : topicLabel;
-      meta.push(`<span class="chip topic-chip" title="${esc(topicLabel)}">${esc(shortLabel)}</span>`);
-    }
+    const topic = (currentDeck.topics || []).find((item) => String(item.id) === String(q.topic));
+    const topicLabel = topic ? topic.label : (String(q.topic) === '0' ? 'General' : `Tema ${q.topic}`);
+    const shortLabel = topicLabel.length > 44 ? `${topicLabel.slice(0, 43)}…` : topicLabel;
+    meta.push(`<span class="chip topic-chip" title="${esc(topicLabel)}">${esc(shortLabel)}</span>`);
     meta.push(`<span class="chip num">#${q.n}</span>`);
 
     let html = `<div class="q-meta">${meta.join('')}</div>`;
@@ -1467,10 +1371,6 @@
       checkBtn.addEventListener('click', checkMatch);
     }
     $('#nextBtn').addEventListener('click', next);
-    const apunteBtn = $('.apunte-chip', $('#quizCard'));
-    if (apunteBtn) apunteBtn.addEventListener('click', () => {
-      openApunte(Number(apunteBtn.dataset.apunte), apunteBtn);
-    });
     $('#qTitle').focus({ preventScroll: true });
   };
 
@@ -1515,6 +1415,7 @@
     streakEl.setAttribute('aria-label', `Aciertos seguidos: ${state.streak}`);
     pop(scoreEl);
     pop(streakEl);
+    if (isCorrect) celebrateStreak(state.streak);
     setProgress(state.index + 1, state.queue.length);
 
     const fb = $('#feedback');
@@ -1582,6 +1483,7 @@
     streakEl.setAttribute('aria-label', `Aciertos seguidos: ${state.streak}`);
     pop(scoreEl);
     pop(streakEl);
+    if (isCorrect) celebrateStreak(state.streak);
     setProgress(state.index + 1, state.queue.length);
 
     const checkBtn = $('#checkBtn');
@@ -1748,7 +1650,6 @@
 
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (apunteDialog.open) return;
     if (state.screen !== 'game') return;
     const active = document.activeElement;
     const tag = active ? active.tagName : '';

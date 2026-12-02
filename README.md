@@ -8,10 +8,11 @@ Juego de trivia para repasar los bancos de preguntas de **Desarrollo de Interfac
 
 Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo con doble clic. También puedes clonar el repo y ejecutar `abrir-trivia.bat`.
 
-- **105 preguntas** de Desarrollo de Interfaces + 21 apuntes del temario.
+- **105 preguntas** de Desarrollo de Interfaces.
 - **66 preguntas** de Programación Multimedia organizadas por UD.
 - Partidas de 10, 20 o todas las preguntas, con filtro por tema.
 - Preguntas de verdadero/falso y de unir pares, con explicación tras cada respuesta.
+- Animación al encadenar 3 aciertos (y cada 5 después).
 - Teclado: `V`/`F` o `1`/`2` para responder, `Enter`/`Espacio` para continuar.
 
 | Elegir partida | Verdadero o falso |

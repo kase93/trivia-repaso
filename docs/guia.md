@@ -11,7 +11,7 @@ No necesita servidor, instalación ni conexión: todo el HTML, el CSS, el JavaSc
 
 Al abrir el juego, elige el **material** en la portada:
 
-- **Desarrollo de Interfaces:** 105 preguntas y 21 apuntes.
+- **Desarrollo de Interfaces:** 105 preguntas.
 - **Programación Multimedia:** 66 preguntas organizadas por UD.
 
 ### Cómo se juega
@@ -20,7 +20,7 @@ Al abrir el juego, elige el **material** en la portada:
 - **Verdadero/falso:** responde con `V` / `F` o `1` / `2`.
 - **Unir pares:** aparecen los cuatro elementos de la izquierda y las cinco respuestas posibles. Elige una letra para cada elemento y pulsa **Comprobar parejas**.
 - Pulsa `Enter` o `Espacio` para pasar a la siguiente pregunta una vez comprobada.
-- En Desarrollo de Interfaces, pulsa el chip **Apunte N** para abrir el apunte completo de ese tema.
+- Al encadenar 3 aciertos (y cada 5 después) se celebra la racha con una animación breve.
 - Si una pregunta cita otra («pregunta 34», «preguntas 83 y 92»), aparece un bloque **Contexto** con el enunciado y el código de la pregunta citada.
 - Cada respuesta muestra la explicación del banco y, en las de unir pares, las cuatro parejas completas.
 - Puntuación: 10 puntos por pregunta acertada + 2 por cada acierto consecutivo extra (máximo 20 por pregunta). En las de unir pares hay que acertar las cuatro parejas para sumar.
@@ -34,8 +34,8 @@ Al abrir el juego, elige el **material** en la portada:
 | `abrir-trivia.bat` | Lanzador de Windows: abre el juego con el navegador predeterminado. |
 | `trivia.template.html` | Plantilla editable (HTML + CSS + JS) con el hueco `__DECKS_JSON__`. |
 | `questions/` | Un JSON por material; el build los lee todos. |
-| `questions/desarrollo-interfaces.json` | Banco DI: 105 preguntas, 21 apuntes y sus temas. |
-| `questions/programacion-multimedia.json` | Banco PMDM: 66 preguntas y 12 temas (sin apéndice de apuntes). |
+| `questions/desarrollo-interfaces.json` | Banco DI: 105 preguntas y sus temas. |
+| `questions/programacion-multimedia.json` | Banco PMDM: 66 preguntas y 12 temas. |
 | `build_trivia.py` | Inyecta todos los JSON de `questions/` en la plantilla y genera `trivia-DI.html`. |
 | `extract_banco.py` | Reextrae DI desde su PDF y escribe `questions/desarrollo-interfaces.json`. |
 | `extract_pmdm.py` | Reextrae Programación Multimedia desde su PDF y escribe `questions/programacion-multimedia.json`. |
@@ -78,7 +78,7 @@ Crea un archivo en `questions/` con esta forma mínima:
   "id": "mi-temario",
   "title": "Mi temario",
   "shortTitle": "MT",
-  "subtitle": "2.º DAM · 1.ª evaluación",
+  "subtitle": "Banco de preguntas del temario",
   "description": "Descripción que aparece en la portada.",
   "source": "mi-banco.pdf",
   "topics": [
@@ -118,4 +118,4 @@ o de unir pares:
 }
 ```
 
-El campo `apuntes` es opcional; si existe, sus claves deben coincidir con los números de `apunte` de las preguntas y el chip **Apunte N** abrirá su contenido.
+El campo `topic` es opcional: si falta, se usa `apunte` como número de tema. Los campos `title`, `shortTitle`, `subtitle` y `description` de cada temario son libres y se muestran en la interfaz, así que el juego se adapta a cualquier material.
