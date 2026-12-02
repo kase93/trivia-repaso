@@ -4,6 +4,8 @@ Juego de trivia para repasar los bancos de preguntas de **Desarrollo de Interfac
 
 ![Portada](docs/screenshots/01-portada.png)
 
+Todo lo necesario para empezar —material, duración y tema— cabe en la primera pantalla, sin desplazarse.
+
 ## Jugar
 
 Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo con doble clic. También puedes clonar el repo y ejecutar `abrir-trivia.bat`.
@@ -15,13 +17,11 @@ Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo 
 - Animación al encadenar 3 aciertos (y cada 5 después).
 - Teclado: `V`/`F` o `1`/`2` para responder, `Enter`/`Espacio` para continuar.
 
-| Elegir partida | Verdadero o falso |
+| Verdadero o falso | Contexto de preguntas citadas |
 |---|---|
-| ![Elegir partida](docs/screenshots/02-elegir-partida.png) | ![Pregunta V/F](docs/screenshots/03-pregunta-vf.png) |
+| ![Pregunta V/F](docs/screenshots/03-pregunta-vf.png) | ![Contexto](docs/screenshots/04-contexto-codigo.png) |
 
-| Contexto de preguntas citadas | Unir pares |
-|---|---|
-| ![Contexto](docs/screenshots/04-contexto-codigo.png) | ![Unir pares](docs/screenshots/05-unir-pares.png) |
+![Unir pares](docs/screenshots/05-unir-pares.png)
 
 ## Estructura
 
