@@ -12,7 +12,7 @@ No necesita servidor, instalación ni conexión: todo el HTML, el CSS, el JavaSc
 Al abrir el juego, elige el **material** en la portada:
 
 - **Desarrollo de Interfaces:** 105 preguntas.
-- **PMDM AMPLIO:** 188 preguntas en un solo material; unifican el repaso simple, el proyecto «Centro de acogida» y la ampliación del temario y de Flutter.
+- **PMDM AMPLIO:** 187 preguntas en un solo material; unifican el repaso simple, el proyecto «Centro de acogida» y la ampliación del temario y de Flutter.
 
 ### Cómo se juega
 
@@ -35,7 +35,7 @@ Al abrir el juego, elige el **material** en la portada:
 | `trivia.template.html` | Plantilla editable (HTML + CSS + JS) con el hueco `__DECKS_JSON__`. |
 | `questions/` | Un JSON por material; el build los lee todos. |
 | `questions/desarrollo-interfaces.json` | Banco DI: 105 preguntas y sus temas. |
-| `questions/pmdm-amplio.json` | Banco PMDM AMPLIO: 188 preguntas y 17 temas (repaso simple, proyecto y ampliación). |
+| `questions/pmdm-amplio.json` | Banco PMDM AMPLIO: 187 preguntas y 17 temas (repaso simple, proyecto y ampliación). |
 | `build_trivia.py` | Inyecta todos los JSON de `questions/` en la plantilla y genera `trivia-DI.html`. |
 | `extract_banco.py` | Reextrae DI desde su PDF y escribe `questions/desarrollo-interfaces.json`. |
 | `extract_pmdm.py` | Reextrae Programación Multimedia desde su PDF (material antiguo, ya no se usa). |
