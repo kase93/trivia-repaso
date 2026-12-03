@@ -2021,15 +2021,6 @@
   {
    "n": 141,
    "type": "vf",
-   "text": "Si el GPS está desactivado, obtenerUbicacion usa el proveedor de red aunque también esté apagado.",
-   "code": null,
-   "answer": false,
-   "why": "Solo usa el de red si está activado. Si ninguno de los dos lo está, la función devuelve null y la app avisa de que hay que activar la ubicación. No inventa una posición.",
-   "topic": "u4"
-  },
-  {
-   "n": 142,
-   "type": "vf",
    "text": "Un servicio en primer plano tiene que mostrar una notificación visible, porque la persona debe saber que hay algo en marcha aunque no esté mirando la app.",
    "code": null,
    "answer": true,
@@ -2037,7 +2028,7 @@
    "topic": "u4"
   },
   {
-   "n": 143,
+   "n": 142,
    "type": "vf",
    "text": "Al girar la pantalla, la actividad se destruye y se vuelve a crear; lo que esté en el Bundle (onSaveInstanceState o rememberSaveable) se recupera en la nueva.",
    "code": null,
@@ -2046,7 +2037,7 @@
    "topic": "u4"
   },
   {
-   "n": 144,
+   "n": 143,
    "type": "vf",
    "text": "En modo avión, una petición HTTP lanza una excepción de resolución de nombres; si el código la captura, la app puede seguir mostrando los datos que ya tenía y avisar de que no se actualizan.",
    "code": null,
@@ -2055,7 +2046,7 @@
    "topic": "u4"
   },
   {
-   "n": 145,
+   "n": 144,
    "type": "vf",
    "text": "En SQLite los datos se guardan en archivos JSON que la app lee enteros cada vez.",
    "code": null,
@@ -2064,7 +2055,7 @@
    "topic": "u4"
   },
   {
-   "n": 146,
+   "n": 145,
    "type": "vf",
    "text": "Si una app necesita descargar datos cada hora aunque esté cerrada, lo adecuado es WorkManager con una restricción de red, no una corrutina del ViewModel.",
    "code": null,
@@ -2073,7 +2064,7 @@
    "topic": "u4"
   },
   {
-   "n": 147,
+   "n": 146,
    "type": "vf",
    "text": "Una foto se guarda en JPEG (o WebP con pérdida) porque la compresión con pérdida apenas se nota y ocupa mucho menos; un icono con fondo transparente, en PNG o WebP sin pérdida.",
    "code": null,
@@ -2082,7 +2073,7 @@
    "topic": "u5"
   },
   {
-   "n": 148,
+   "n": 147,
    "type": "vf",
    "text": "El códec y el contenedor son lo mismo: un archivo MP4 siempre lleva vídeo H.264.",
    "code": [
@@ -2095,7 +2086,7 @@
    "topic": "u5"
   },
   {
-   "n": 149,
+   "n": 148,
    "type": "vf",
    "text": "SoundPool es para efectos cortos que tienen que sonar al instante, varias veces y a la vez; MediaPlayer (o Media3) para audio largo y vídeo.",
    "code": [
@@ -2107,7 +2098,7 @@
    "topic": "u5"
   },
   {
-   "n": 150,
+   "n": 149,
    "type": "vf",
    "text": "Bitmap.compress con calidad 100 en JPEG guarda la imagen sin ninguna pérdida.",
    "code": null,
@@ -2116,7 +2107,7 @@
    "topic": "u5"
   },
   {
-   "n": 151,
+   "n": 150,
    "type": "vf",
    "text": "rememberInfiniteTransition permite animar un valor sin fin, y con infiniteRepeatable(tween(800), RepeatMode.Reverse) el valor va y vuelve cada 800 ms.",
    "code": [
@@ -2131,7 +2122,7 @@
    "topic": "u5"
   },
   {
-   "n": 152,
+   "n": 151,
    "type": "vf",
    "text": "En DOCUMENTACION.md, «Qué hace» y «Cómo se usa» son para quien usa la app, y «Cómo se compila e instala», «Permisos que pide y para qué» y «Pruebas», para quien la mantiene o la revisa.",
    "code": null,
@@ -2140,7 +2131,7 @@
    "topic": "u5"
   },
   {
-   "n": 153,
+   "n": 152,
    "type": "vf",
    "text": "En Logcat, w y e son el mismo nivel: los dos son errores.",
    "code": [
@@ -2152,7 +2143,7 @@
    "topic": "u5"
   },
   {
-   "n": 154,
+   "n": 153,
    "type": "vf",
    "text": "En Flutter, un widget es cada elemento de la interfaz (texto, botón, fila, pantalla) y se anidan unos dentro de otros formando un árbol.",
    "code": [
@@ -2166,7 +2157,7 @@
    "topic": "u6"
   },
   {
-   "n": 155,
+   "n": 154,
    "type": "vf",
    "text": "setState cambia el estado y Flutter solo redibuja la pantalla cuando se cambia de pantalla.",
    "code": null,
@@ -2175,7 +2166,7 @@
    "topic": "u6"
   },
   {
-   "n": 156,
+   "n": 155,
    "type": "vf",
    "text": "MaterialApp puede declarar las pantallas en routes con su ruta («/», «/nota») y una initialRoute; se navega con Navigator.pushNamed y se vuelve con Navigator.pop.",
    "code": [
@@ -2190,7 +2181,7 @@
    "topic": "u6"
   },
   {
-   "n": 157,
+   "n": 156,
    "type": "vf",
    "text": "FutureBuilder bloquea la interfaz hasta que el Future termina, para no mostrar una pantalla a medias.",
    "code": null,
@@ -2199,7 +2190,7 @@
    "topic": "u6"
   },
   {
-   "n": 158,
+   "n": 157,
    "type": "vf",
    "text": "ListView.builder crea las filas a medida que se ven, a partir del índice, mientras que ListView normal crea todos los hijos de una vez.",
    "code": null,
@@ -2208,7 +2199,7 @@
    "topic": "u6"
   },
   {
-   "n": 159,
+   "n": 158,
    "type": "vf",
    "text": "initState se ejecuta una sola vez, al crear la pantalla, y es el sitio para lanzar la primera descarga; por eso en ValoraFlutter _carga = cargarEvaluaciones() está allí.",
    "code": [
@@ -2223,7 +2214,7 @@
    "topic": "u6"
   },
   {
-   "n": 160,
+   "n": 159,
    "type": "match",
    "text": "Une cada concepto de Flutter con su equivalente en Compose.",
    "left": [
@@ -2271,7 +2262,7 @@
    "topic": "u6"
   },
   {
-   "n": 161,
+   "n": 160,
    "type": "vf",
    "text": "El SDK Manager descarga las versiones de Android y las herramientas de compilación, y el AVD Manager crea los emuladores que usan esas imágenes.",
    "answer": true,
@@ -2279,7 +2270,7 @@
    "topic": "u1b"
   },
   {
-   "n": 162,
+   "n": 161,
    "type": "vf",
    "text": "compileSdk es la API con la que se compila la app, minSdk la versión más antigua donde se puede instalar y targetSdk la que se declara como probada.",
    "answer": true,
@@ -2287,7 +2278,7 @@
    "topic": "u1b"
   },
   {
-   "n": 163,
+   "n": 162,
    "type": "vf",
    "text": "Si minSdk es 24, la app se puede instalar en un móvil con Android 6 (API 23).",
    "answer": false,
@@ -2298,7 +2289,7 @@
    ]
   },
   {
-   "n": 164,
+   "n": 163,
    "type": "vf",
    "text": "El manifiesto está en app/src/main/AndroidManifest.xml y ahí se declaran los permisos, las actividades y el nombre de la app.",
    "answer": true,
@@ -2306,7 +2297,7 @@
    "topic": "u1b"
   },
   {
-   "n": 165,
+   "n": 164,
    "type": "vf",
    "text": "El archivo build.gradle.kts de la app solo sirve para declarar dependencias; la versión de Android y el nombre del paquete van en el manifiesto.",
    "answer": false,
@@ -2321,7 +2312,7 @@
    ]
   },
   {
-   "n": 166,
+   "n": 165,
    "type": "vf",
    "text": "El bloque android { } de app/build.gradle.kts fija el namespace, compileSdk, minSdk, targetSdk y versionCode/versionName.",
    "answer": true,
@@ -2329,7 +2320,7 @@
    "topic": "u1b"
   },
   {
-   "n": 167,
+   "n": 166,
    "type": "vf",
    "text": "El catálogo libs.versions.toml sustituye a build.gradle.kts, así que con él ya no hace falta ese archivo.",
    "answer": false,
@@ -2341,7 +2332,7 @@
    ]
   },
   {
-   "n": 168,
+   "n": 167,
    "type": "vf",
    "text": "El BOM de Compose obliga a escribir la versión en cada biblioteca de Compose.",
    "answer": false,
@@ -2349,7 +2340,7 @@
    "topic": "u1b"
   },
   {
-   "n": 169,
+   "n": 168,
    "type": "vf",
    "text": "El botón Run compila, instala y abre la app; el botón Debug hace lo mismo pero permite parar en los breakpoints.",
    "answer": true,
@@ -2357,7 +2348,7 @@
    "topic": "u1b"
   },
   {
-   "n": 170,
+   "n": 169,
    "type": "vf",
    "text": "La pestaña Build muestra los errores de Gradle y de compilación; la pestaña Logcat, los mensajes de la app ya en ejecución.",
    "answer": true,
@@ -2365,7 +2356,7 @@
    "topic": "u1b"
   },
   {
-   "n": 171,
+   "n": 170,
    "type": "vf",
    "text": "Clean Project borra el código fuente del proyecto para empezar de cero.",
    "answer": false,
@@ -2373,7 +2364,7 @@
    "topic": "u1b"
   },
   {
-   "n": 172,
+   "n": 171,
    "type": "vf",
    "text": "Un composable con @Preview se puede ver en el panel de diseño de Android Studio sin ejecutar la app ni el emulador.",
    "answer": true,
@@ -2386,7 +2377,7 @@
    ]
   },
   {
-   "n": 173,
+   "n": 172,
    "type": "vf",
    "text": "Las @Preview solo funcionan en el emulador, porque necesitan ejecutar la app de verdad.",
    "answer": false,
@@ -2394,7 +2385,7 @@
    "topic": "u1b"
   },
   {
-   "n": 174,
+   "n": 173,
    "type": "vf",
    "text": "local.properties guarda la ruta del SDK en cada ordenador y por eso no se sube al repositorio.",
    "answer": true,
@@ -2402,7 +2393,7 @@
    "topic": "u1b"
   },
   {
-   "n": 175,
+   "n": 174,
    "type": "vf",
    "text": "La carpeta app/build la genera Gradle y no se escribe a mano ni se sube al repositorio.",
    "answer": true,
@@ -2410,7 +2401,7 @@
    "topic": "u1b"
   },
   {
-   "n": 176,
+   "n": 175,
    "type": "vf",
    "text": "El APK que se genera al pulsar Run es un APK de release firmado con la clave de publicación.",
    "answer": false,
@@ -2418,7 +2409,7 @@
    "topic": "u1b"
   },
   {
-   "n": 177,
+   "n": 176,
    "type": "vf",
    "text": "El nombre que se ve debajo del icono se pone en versionName del build.gradle.kts, porque android:label no existe.",
    "answer": false,
@@ -2429,7 +2420,7 @@
    ]
   },
   {
-   "n": 178,
+   "n": 177,
    "type": "vf",
    "text": "Un filtro de Logcat como package:com.example.centroacogida deja solo los mensajes de la app y esconde el ruido del sistema.",
    "answer": true,
@@ -2437,7 +2428,7 @@
    "topic": "u1b"
   },
   {
-   "n": 179,
+   "n": 178,
    "type": "vf",
    "text": "En Compose, Column apila los elementos en vertical, Row en horizontal y Box los superpone.",
    "answer": true,
@@ -2450,7 +2441,7 @@
    ]
   },
   {
-   "n": 180,
+   "n": 179,
    "type": "vf",
    "text": "Modifier.padding() hace que el elemento ocupe todo el ancho disponible de la pantalla.",
    "answer": false,
@@ -2462,7 +2453,7 @@
    ]
   },
   {
-   "n": 181,
+   "n": 180,
    "type": "vf",
    "text": "Un ViewModel sobrevive al giro de la pantalla: la actividad se destruye y se recrea, pero el ViewModel sigue con su estado.",
    "answer": true,
@@ -2473,7 +2464,7 @@
    ]
   },
   {
-   "n": 182,
+   "n": 181,
    "type": "vf",
    "text": "LaunchedEffect(Unit) ejecuta su bloque una sola vez, la primera vez que aparece el composable.",
    "answer": true,
@@ -2485,7 +2476,7 @@
    ]
   },
   {
-   "n": 183,
+   "n": 182,
    "type": "vf",
    "text": "En Navigation Compose, startDestination indica la pantalla a la que se vuelve al pulsar atrás.",
    "answer": false,
@@ -2493,7 +2484,7 @@
    "topic": "u1b"
   },
   {
-   "n": 184,
+   "n": 183,
    "type": "vf",
    "text": "Una función de extensión añade funciones a una clase sin modificarla, así que luna.ficha() funciona aunque Animal no tenga ese método.",
    "answer": true,
@@ -2506,7 +2497,7 @@
    ]
   },
   {
-   "n": 185,
+   "n": 184,
    "type": "vf",
    "text": "lateinit sirve para cualquier propiedad, también para un val que se inicializa más tarde.",
    "answer": false,
@@ -2518,7 +2509,7 @@
    ]
   },
   {
-   "n": 186,
+   "n": 185,
    "type": "vf",
    "text": "Un object es una única instancia (singleton) y un companion object guarda los miembros que en Java serían estáticos.",
    "answer": true,
@@ -2533,7 +2524,7 @@
    ]
   },
   {
-   "n": 187,
+   "n": 186,
    "type": "vf",
    "text": "sortedBy ordena la lista original en su sitio, igual que sortBy.",
    "answer": false,
@@ -2545,7 +2536,7 @@
    ]
   },
   {
-   "n": 188,
+   "n": 187,
    "type": "vf",
    "text": "groupBy devuelve un Map con una lista por cada valor de la clave: animales.groupBy { it.especie } da \"Perro\" -> [Toby, Bruno].",
    "answer": true,
@@ -2557,7 +2548,7 @@
    ]
   },
   {
-   "n": 189,
+   "n": 188,
    "type": "vf",
    "text": "first() devuelve null cuando no encuentra nada, por eso no hace falta firstOrNull().",
    "answer": false,
@@ -2569,7 +2560,7 @@
    ]
   },
   {
-   "n": 190,
+   "n": 189,
    "type": "vf",
    "text": "En una lambda con varias líneas, el valor que devuelve es el de la última expresión.",
    "answer": true,
@@ -2583,7 +2574,7 @@
    ]
   },
   {
-   "n": 191,
+   "n": 190,
    "type": "vf",
    "text": "En Kotlin, == compara referencias y === compara contenido, igual que en Java.",
    "answer": false,
@@ -2597,7 +2588,7 @@
    ]
   },
   {
-   "n": 192,
+   "n": 191,
    "type": "vf",
    "text": "Una función suspend solo se puede llamar desde otra corrutina o desde un builder como launch.",
    "answer": true,
@@ -2605,7 +2596,7 @@
    "topic": "u2"
   },
   {
-   "n": 193,
+   "n": 192,
    "type": "vf",
    "text": "runBlocking es la forma recomendada de llamar a una función suspend desde un composable, porque no bloquea.",
    "answer": false,
@@ -2613,7 +2604,7 @@
    "topic": "u2"
   },
   {
-   "n": 194,
+   "n": 193,
    "type": "vf",
    "text": "Una enum class tiene un número fijo de valores y una sealed class permite que cada subtipo tenga sus propios datos.",
    "answer": true,
@@ -2629,7 +2620,7 @@
    ]
   },
   {
-   "n": 195,
+   "n": 194,
    "type": "vf",
    "text": "En Kotlin las clases y las funciones son abiertas por defecto, así que cualquier clase se puede heredar sin poner open.",
    "answer": false,
@@ -2637,7 +2628,7 @@
    "topic": "u2"
   },
   {
-   "n": 196,
+   "n": 195,
    "type": "vf",
    "text": "El archivo gradle/wrapper/gradle-wrapper.properties fija la versión de Gradle del proyecto y gradlew es el script que la descarga y la usa.",
    "answer": true,
@@ -2645,7 +2636,7 @@
    "topic": "s1"
   },
   {
-   "n": 197,
+   "n": 196,
    "type": "vf",
    "text": "settings.gradle.kts sirve para declarar las dependencias de la app; los módulos del proyecto se declaran en build.gradle.kts.",
    "answer": false,
@@ -2660,7 +2651,7 @@
    ]
   },
   {
-   "n": 198,
+   "n": 197,
    "type": "vf",
    "text": "En el bloque plugins { } de app/build.gradle.kts se aplican com.android.application, el plugin de Kotlin y el de Compose.",
    "answer": true,
@@ -2674,7 +2665,7 @@
    ]
   },
   {
-   "n": 199,
+   "n": 198,
    "type": "vf",
    "text": "El bloque buildTypes solo sirve para firmar el APK; minifyEnabled y R8 no se configuran ahí.",
    "answer": false,
@@ -2682,7 +2673,7 @@
    "topic": "s1"
   },
   {
-   "n": 200,
+   "n": 199,
    "type": "vf",
    "text": "namespace fija el paquete de la clase R y applicationId el identificador con el que se instala y se publica la app; pueden ser distintos.",
    "answer": true,
@@ -2690,7 +2681,7 @@
    "topic": "s1"
   },
   {
-   "n": 201,
+   "n": 200,
    "type": "vf",
    "text": "El texto de los botones se escribe directamente en el composable; strings.xml solo se usa en las apps con layouts XML.",
    "answer": false,
@@ -2698,7 +2689,7 @@
    "topic": "s1"
   },
   {
-   "n": 202,
+   "n": 201,
    "type": "vf",
    "text": "buildFeatures { compose = true } activa el compilador de Compose en el módulo; sin esa línea los @Composable no compilan.",
    "answer": true,
@@ -2709,7 +2700,7 @@
    ]
   },
   {
-   "n": 203,
+   "n": 202,
    "type": "vf",
    "text": "debugImplementation y implementation hacen lo mismo, así que se pueden usar indistintamente.",
    "answer": false,
@@ -2717,7 +2708,7 @@
    "topic": "s1"
   },
   {
-   "n": 204,
+   "n": 203,
    "type": "vf",
    "text": "Desde Android 12, la actividad que abre la app desde el lanzador tiene que declarar android:exported=\"true\" en el manifiesto.",
    "answer": true,
@@ -2725,7 +2716,7 @@
    "topic": "s1"
   },
   {
-   "n": 205,
+   "n": 204,
    "type": "vf",
    "text": "La etiqueta uses-permission va dentro de <application>, justo después de android:label.",
    "answer": false,
@@ -2733,7 +2724,7 @@
    "topic": "s1"
   },
   {
-   "n": 206,
+   "n": 205,
    "type": "vf",
    "text": "En Room, si cambias las columnas de una entidad hay que subir version y añadir un Migration, o la app falla al abrir la base de datos.",
    "answer": true,
@@ -2741,7 +2732,7 @@
    "topic": "s5"
   },
   {
-   "n": 207,
+   "n": 206,
    "type": "vf",
    "text": "@SerialName cambia el nombre de la clase en Kotlin; para renombrar una clave del JSON se usa @Transient.",
    "answer": false,
@@ -2756,7 +2747,7 @@
    ]
   },
   {
-   "n": 208,
+   "n": 207,
    "type": "vf",
    "text": "KSP genera el código de Room al compilar; sin el plugin ksp y la dependencia ksp(room-compiler) no existen las implementaciones del DAO.",
    "answer": true,
@@ -2771,7 +2762,7 @@
    ]
   },
   {
-   "n": 209,
+   "n": 208,
    "type": "vf",
    "text": "El tema de Compose se define en Kotlin (Theme.kt con MaterialTheme y colorScheme), no en res/values/themes.xml.",
    "answer": true,
@@ -2787,7 +2778,7 @@
    ]
   },
   {
-   "n": 210,
+   "n": 209,
    "type": "vf",
    "text": "Los tests de app/src/test se ejecutan en el emulador y los de app/src/androidTest en el ordenador.",
    "answer": false,
@@ -2795,7 +2786,7 @@
    "topic": "u1b"
   },
   {
-   "n": 211,
+   "n": 210,
    "type": "vf",
    "text": "La carpeta res se organiza por tipo (drawable, values, raw) y Android elige values-es o values-night según el idioma y el tema.",
    "answer": true,
@@ -2809,7 +2800,7 @@
    ]
   },
   {
-   "n": 212,
+   "n": 211,
    "type": "vf",
    "text": "El plugin com.android.application genera el APK instalable; com.android.library crea un módulo que otra app importa y que no se instala por sí solo.",
    "answer": true,
@@ -2817,7 +2808,7 @@
    "topic": "s1"
   },
   {
-   "n": 213,
+   "n": 212,
    "type": "vf",
    "text": "@Preview se puede repetir varias veces sobre el mismo composable para verlo con otro nombre, tamaño o tema.",
    "answer": true,
@@ -2830,7 +2821,7 @@
    ]
   },
   {
-   "n": 214,
+   "n": 213,
    "type": "vf",
    "text": "Un proyecto de Compose necesita una actividad por pantalla, como en el modelo clásico con layouts XML.",
    "answer": false,
@@ -2838,7 +2829,7 @@
    "topic": "u3"
   },
   {
-   "n": 215,
+   "n": 214,
    "type": "vf",
    "text": "El manifiesto sigue declarando la MainActivity con el intent-filter MAIN y LAUNCHER, aunque la app tenga varias pantallas en Compose.",
    "answer": true,
