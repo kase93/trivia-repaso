@@ -40,6 +40,7 @@ for path in sorted(QUESTIONS_DIR.glob("*.json")):
     deck.setdefault("source", path.name)
     deck.setdefault("topics", [])
     deck.setdefault("apuntes", None)
+    deck.setdefault("order", 100)
     deck.setdefault("questions", [])
 
     questions = deck["questions"]
@@ -60,6 +61,9 @@ for path in sorted(QUESTIONS_DIR.glob("*.json")):
 
 if not decks:
     raise SystemExit(f"No hay temarios en {QUESTIONS_DIR}")
+
+# El campo "order" decide el orden en la portada; si no está, se usa el nombre.
+decks.sort(key=lambda d: (d["order"], d["id"]))
 
 data = json.dumps(decks, ensure_ascii=False, separators=(",", ":")).replace("<", "\u003c")
 

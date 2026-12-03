@@ -1,6 +1,6 @@
 # TriviaRepaso — 2.º DAM
 
-Juego de trivia para repasar los bancos de preguntas de **Desarrollo de Interfaces** y **Programación Multimedia**. Todo va dentro de un único HTML: sin instalación, sin servidor y sin conexión.
+Juego de trivia para repasar los bancos de preguntas de **Desarrollo de Interfaces** y **Programación Multimedia** (UD, proyecto y ampliación). Todo va dentro de un único HTML: sin instalación, sin servidor y sin conexión.
 
 ![Portada](docs/screenshots/01-portada.png)
 
@@ -12,6 +12,8 @@ Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo 
 
 - **105 preguntas** de Desarrollo de Interfaces.
 - **66 preguntas** de Programación Multimedia organizadas por UD.
+- **100 preguntas** del proyecto «Centro de acogida» de PMDM.
+- **70 preguntas** de ampliación de PMDM (temario completo y Flutter).
 - Partidas de 10, 20 o todas las preguntas, con filtro por tema.
 - Preguntas de verdadero/falso y de unir pares, con explicación tras cada respuesta.
 - Animación al encadenar 3 aciertos (y cada 5 después).

@@ -1310,7 +1310,7 @@
     html += `<h2 class="q-text" id="qTitle" tabindex="-1">${esc(card.prompt)}</h2>`;
     if (card.kind === 'match') {
       html += `<div class="match-board">
-        <p class="match-help">Elige una letra para cada elemento. Hay cinco respuestas y solo se usan cuatro.</p>
+        <p class="match-help">Elige una letra para cada elemento. Hay ${['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho'][card.choices.length] || card.choices.length} respuestas y solo se usan ${['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho'][card.left.length] || card.left.length}.</p>
         <div class="match-rows">
           ${card.left.map((item, idx) => `<label class="match-row" data-index="${idx}">
             <span class="match-item"><span class="match-num">${idx + 1}</span><span class="match-text">${esc(item)}</span></span>
