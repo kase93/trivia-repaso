@@ -12,9 +12,7 @@ No necesita servidor, instalación ni conexión: todo el HTML, el CSS, el JavaSc
 Al abrir el juego, elige el **material** en la portada:
 
 - **Desarrollo de Interfaces:** 105 preguntas.
-- **Programación Multimedia:** 66 preguntas organizadas por UD.
-- **PMDM · Proyecto Centro de acogida:** 100 preguntas sobre los tres cuestionarios del proyecto.
-- **PMDM · Ampliación:** 70 preguntas extra del temario completo y de Flutter.
+- **PMDM AMPLIO:** 190 preguntas en un solo material; unifican el repaso simple, el proyecto «Centro de acogida» y la ampliación del temario y de Flutter.
 
 ### Cómo se juega
 
@@ -37,12 +35,10 @@ Al abrir el juego, elige el **material** en la portada:
 | `trivia.template.html` | Plantilla editable (HTML + CSS + JS) con el hueco `__DECKS_JSON__`. |
 | `questions/` | Un JSON por material; el build los lee todos. |
 | `questions/desarrollo-interfaces.json` | Banco DI: 105 preguntas y sus temas. |
-| `questions/programacion-multimedia.json` | Banco PMDM: 66 preguntas y 12 temas. |
-| `questions/programacion-multimedia-proyecto.json` | Banco del proyecto de PMDM: 100 preguntas y 11 temas. |
-| `questions/programacion-multimedia-ampliacion.json` | Banco de ampliación de PMDM: 70 preguntas y 6 temas. |
+| `questions/pmdm-amplio.json` | Banco PMDM AMPLIO: 190 preguntas y 17 temas (repaso simple, proyecto y ampliación). |
 | `build_trivia.py` | Inyecta todos los JSON de `questions/` en la plantilla y genera `trivia-DI.html`. |
 | `extract_banco.py` | Reextrae DI desde su PDF y escribe `questions/desarrollo-interfaces.json`. |
-| `extract_pmdm.py` | Reextrae Programación Multimedia desde su PDF y escribe `questions/programacion-multimedia.json`. |
+| `extract_pmdm.py` | Reextrae Programación Multimedia desde su PDF (material antiguo, ya no se usa). |
 | `banco-preguntas-solucion.pdf` | Copia del PDF de DI. |
 | `banco-preguntas-pmdm.pdf` | Copia del PDF de Programación Multimedia. |
 

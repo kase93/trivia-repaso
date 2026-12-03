@@ -1,54 +1,78 @@
 {
- "id": "pmdm-proyecto",
- "title": "PMDM · Proyecto Centro de acogida",
- "shortTitle": "PRY",
- "subtitle": "Cuestionario de proyectos",
- "description": "Cien preguntas sobre el proyecto guiado: Gradle, ciclo de vida, ViewModel, navegación, formularios, pantallas adaptativas, Room, permisos, cámara, Retrofit, sensores, ubicación y multimedia.",
- "source": "proyecto-PMDM · semanas del 2 al 6, del 9 al 13 y del 16 al 20",
- "order": 30,
+ "id": "pmdm-amplio",
+ "title": "PMDM AMPLIO",
+ "shortTitle": "PMDM",
+ "subtitle": "Todo el material de Programación Multimedia",
+ "description": "Programación Multimedia al completo: repaso simple, el proyecto «Centro de acogida» paso a paso y la ampliación de las cuatro unidades.",
+ "source": "Cuestionarios de proyecto y apuntes de PMDM",
+ "order": 20,
  "topics": [
   {
-   "id": "1",
+   "id": "u1",
+   "label": "UD1 · Tecnologías, entornos y Android"
+  },
+  {
+   "id": "u2",
+   "label": "UD2 · Kotlin"
+  },
+  {
+   "id": "u3",
+   "label": "UD2 · Compose, estado y navegación"
+  },
+  {
+   "id": "u4",
+   "label": "UD3 · Persistencia, permisos y conectividad"
+  },
+  {
+   "id": "u5",
+   "label": "UD4 · Multimedia, empaquetado y documentación"
+  },
+  {
+   "id": "u6",
+   "label": "Flutter y multiplataforma"
+  },
+  {
+   "id": "s1",
    "label": "S1 · Entorno, Gradle y estructura (pasos 0-3)"
   },
   {
-   "id": "2",
+   "id": "s2",
    "label": "S1 · Ciclo de vida, ViewModel y navegación (pasos 4-6)"
   },
   {
-   "id": "3",
+   "id": "s3",
    "label": "S1 · Formulario y validación (paso 7)"
   },
   {
-   "id": "4",
+   "id": "s4",
    "label": "S2 · Dos tamaños de pantalla (paso 8)"
   },
   {
-   "id": "5",
+   "id": "s5",
    "label": "S2 · Room y «Mis solicitudes» (paso 9)"
   },
   {
-   "id": "6",
+   "id": "s6",
    "label": "S2 · Un permiso y la cámara"
   },
   {
-   "id": "7",
+   "id": "s7",
    "label": "S2 · El buscador (paso 10)"
   },
   {
-   "id": "8",
+   "id": "s8",
    "label": "S3 · Internet con Retrofit (paso 11)"
   },
   {
-   "id": "9",
+   "id": "s9",
    "label": "S3 · Sensores y ubicación (pasos 12-13)"
   },
   {
-   "id": "10",
+   "id": "s10",
    "label": "S3 · Multimedia: foto, sonido y animación (paso 14)"
   },
   {
-   "id": "11",
+   "id": "s11",
    "label": "S3 · Logcat, APK y documentación (paso 15)"
   }
  ],
@@ -56,23 +80,183 @@
   {
    "n": 1,
    "type": "vf",
+   "text": "Un móvil tiene menos memoria que un ordenador, así que el sistema puede cerrar apps en segundo plano para liberar memoria.",
+   "answer": true,
+   "why": "Por eso Android puede destruir el proceso de una app que no se ve, y la app tiene que guardar lo importante (estado, base de datos) para no perderlo. No es un fallo: es cómo reparte la memoria el sistema.",
+   "topic": "u1"
+  },
+  {
+   "n": 2,
+   "type": "vf",
+   "text": "Gradle puede sincronizar un proyecto nuevo sin conexión a Internet, porque las dependencias vienen dentro de Android Studio.",
+   "answer": false,
+   "why": "Las bibliotecas (Compose, Room, Retrofit…) se descargan de Internet la primera vez y se guardan en la caché de Gradle. Sin red, el primer Sync falla; después, esas versiones ya están en local.",
+   "topic": "u1"
+  },
+  {
+   "n": 3,
+   "type": "vf",
+   "text": "Los textos se miden en sp para que crezcan con el tamaño de letra que la persona elige en los ajustes; los dp son para tamaños y márgenes.",
+   "answer": true,
+   "why": "sp es como dp pero tiene en cuenta la escala de letra del sistema: con letra grande, un texto de 16 sp se ve más grande y el resto de medidas no cambian. Por eso los títulos y párrafos van en sp.",
+   "topic": "u1"
+  },
+  {
+   "n": 4,
+   "type": "vf",
+   "text": "Para repetir la primera ejecución de la app en el emulador basta con cerrarla y volver a abrirla.",
+   "answer": false,
+   "why": "Cerrar y abrir no borra los datos. Hay que desinstalarla o borrar sus datos (Información de la app > Almacenamiento > Borrar datos): así el primer arranque y los diálogos de permisos vuelven a ocurrir.",
+   "topic": "u1"
+  },
+  {
+   "n": 5,
+   "type": "vf",
+   "text": "Con val, la variable no puede volver a apuntar a otro objeto, aunque el contenido del objeto sí pueda cambiar.",
+   "answer": true,
+   "why": "val fija la referencia, no el contenido: val lista = mutableListOf(1) permite lista.add(2), pero no lista = mutableListOf(3). En Compose y en los estados se combina val con objetos inmutables y copy.",
+   "topic": "u2"
+  },
+  {
+   "n": 6,
+   "type": "vf",
+   "text": "Un data class permite cambiar un campo con copy() y el objeto original se queda también modificado.",
+   "answer": false,
+   "why": "copy() devuelve un objeto nuevo con los cambios; el original no se toca. Por eso hay que guardar el resultado (val otro = animal.copy(edad = 4)) y por eso el estado de Compose se puede comparar con == sin sorpresas.",
+   "topic": "u2"
+  },
+  {
+   "n": 7,
+   "type": "vf",
+   "text": "En Compose, una función que dibuja parte de la interfaz se marca con @Composable y describe lo que debe verse a partir de los datos que recibe.",
+   "answer": true,
+   "why": "Compose ejecuta esas funciones y construye el árbol de la interfaz; cuando el estado cambia, vuelve a ejecutar las que lo leen. Un composable no crea objetos de interfaz a mano ni debe tener efectos secundarios.",
+   "topic": "u2"
+  },
+  {
+   "n": 8,
+   "type": "vf",
+   "text": "Logcat solo enseña los mensajes que escribe la app con Log.d; los errores del sistema no salen ahí.",
+   "answer": false,
+   "why": "Logcat muestra los mensajes de la app y del sistema, incluidos los errores y las FATAL EXCEPTION con su traza. Es lo primero que se mira cuando la app se cierra sola.",
+   "topic": "u2"
+  },
+  {
+   "n": 9,
+   "type": "vf",
+   "text": "Room no comprueba las consultas: un nombre de columna mal escrito solo da error cuando la app ejecuta la consulta en el móvil.",
+   "answer": false,
+   "why": "Room las comprueba al compilar contra el esquema de las entidades: una tabla o una columna mal escrita no compila. Ese aviso temprano es una de sus ventajas frente a SQLite a mano.",
+   "topic": "u4"
+  },
+  {
+   "n": 10,
+   "type": "vf",
+   "text": "Para guardar un dato suelto, como el modo oscuro o el último filtro, DataStore es más adecuado que Room, que está pensado para tablas con filas.",
+   "answer": true,
+   "why": "DataStore guarda pares clave-valor y sustituye a SharedPreferences; Room guarda tablas y permite consultas SQL. Meter un booleano en una tabla sería complicar algo que es un ajuste.",
+   "topic": "u4"
+  },
+  {
+   "n": 11,
+   "type": "vf",
+   "text": "WorkManager puede programar un trabajo repetido para que se ejecute cada minuto aunque la app esté cerrada.",
+   "answer": false,
+   "why": "El mínimo de un trabajo periódico son 15 minutos. WorkManager está pensado para tareas diferibles que deben sobrevivir al cierre de la app y al reinicio, no para algo que cambia cada minuto.",
+   "topic": "u4"
+  },
+  {
+   "n": 12,
+   "type": "vf",
+   "text": "Si el servidor responde con un 404, Retrofit lanza una HttpException y el código de estado se lee con e.code().",
+   "answer": true,
+   "why": "Retrofit solo considera buena una respuesta 2xx. Con 404 o 500 la llamada lanza HttpException, que lleva el código y el cuerpo del error, y el catch puede avisar en vez de cerrar la app.",
+   "topic": "u4"
+  },
+  {
+   "n": 13,
+   "type": "vf",
+   "text": "El permiso INTERNET se pide con un diálogo del sistema la primera vez que la app abre una conexión.",
+   "answer": false,
+   "why": "INTERNET es un permiso normal: se declara en el manifiesto y se concede al instalar, sin diálogo. Los que se piden en ejecución son los peligrosos (cámara, ubicación, Bluetooth desde Android 12).",
+   "topic": "u4"
+  },
+  {
+   "n": 14,
+   "type": "vf",
+   "text": "Con el móvil quieto sobre la mesa, el acelerómetro mide 0 m/s² en los tres ejes.",
+   "answer": false,
+   "why": "Mide la gravedad: el módulo de la aceleración vale unos 9,8 m/s², repartido entre los ejes según cómo esté colocado el móvil. Por eso al dividir por GRAVITY_EARTH sale 1 en reposo y una sacudida lo sube por encima de 2,7.",
+   "topic": "u4"
+  },
+  {
+   "n": 15,
+   "type": "vf",
+   "text": "Una foto de 12 megapíxeles ocupa unos 48 MB en memoria, a 4 bytes por píxel, aunque el archivo JPEG sea mucho más pequeño.",
+   "answer": true,
+   "why": "En memoria el mapa de bits no está comprimido: 12 millones de píxeles × 4 bytes (un byte por canal RGBA) son unos 48 MB. Por eso conviene reducirla antes de mostrarla en una tarjeta o de guardarla.",
+   "topic": "u5"
+  },
+  {
+   "n": 16,
+   "type": "vf",
+   "text": "La foto guardada en filesDir la puede leer cualquier otra app que tenga permiso de almacenamiento.",
+   "answer": false,
+   "why": "filesDir es la carpeta privada de la app: ningún otro proceso puede leerla y se borra al desinstalar. Para compartir una foto habría que copiarla a una carpeta compartida o usar un FileProvider.",
+   "topic": "u5"
+  },
+  {
+   "n": 17,
+   "type": "vf",
+   "text": "Si la persona cierra la cámara sin hacer la foto, el lanzador devuelve un Bitmap null y la app no debe guardar nada.",
+   "answer": true,
+   "why": "TakePicturePreview entrega null cuando se cancela. El código comprueba el resultado antes de procesar y guardar, así no se crea un archivo vacío ni se rompe la pantalla.",
+   "topic": "u5"
+  },
+  {
+   "n": 18,
+   "type": "vf",
+   "text": "Desde Android 9, el tráfico HTTP sin cifrar está bloqueado por defecto y hay que usar HTTPS o declarar una excepción de cleartext.",
+   "answer": true,
+   "why": "La política de seguridad por defecto prohíbe el texto plano; por eso todas las URL del proyecto son https y las peticiones a un servidor http fallarían. HTTPS es HTTP dentro de TLS: el tráfico viaja cifrado.",
+   "topic": "u5"
+  },
+  {
+   "n": 19,
+   "type": "vf",
+   "text": "El Profiler solo funciona con el emulador: en un móvil real no se puede ver el consumo de CPU ni de memoria.",
+   "answer": false,
+   "why": "Funciona con los dos, con la app en modo depurable (o profileable en release). Sirve para ver qué consume CPU, memoria o red y para encontrar fugas y trabajo en el hilo principal.",
+   "topic": "u5"
+  },
+  {
+   "n": 20,
+   "type": "vf",
+   "text": "En Flutter, los cambios de código se pueden ver con hot reload, sin reiniciar la app ni perder el estado de la pantalla.",
+   "answer": true,
+   "why": "El hot reload inyecta el código nuevo y reconstruye la interfaz en caliente; para cambios de estado inicial o de dependencias hace falta un reinicio completo. Las dependencias se declaran en pubspec.yaml.",
+   "topic": "u6"
+  },
+  {
+   "n": 21,
+   "type": "vf",
    "text": "El Sync de Gradle hace que Android Studio lea los archivos de Gradle, descargue las dependencias que falten y prepare el proyecto con ellas; sin él, las clases nuevas salen en rojo.",
    "code": null,
    "answer": true,
    "why": "El Sync es el paso que conecta lo que se escribe en el catálogo de versiones y en el build.gradle.kts con el proyecto: descarga las bibliotecas y las deja disponibles para el código. Mientras no termina, los nombres nuevos aparecen en rojo y los imports no se resuelven.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 2,
+   "n": 22,
    "type": "vf",
    "text": "En gradle/libs.versions.toml se declaran las bibliotecas que usa la app y en app/build.gradle.kts las versiones de esas bibliotecas.",
    "code": null,
    "answer": false,
    "why": "Es al revés: en libs.versions.toml están las versiones (sección [versions]) y los nombres de las bibliotecas con su grupo y su versión (sección [libraries]); en app/build.gradle.kts, dentro de dependencies, se dice cuáles de esas bibliotecas usa la app, con implementation(libs...). Así la versión se cambia en un solo sitio.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 3,
+   "n": 23,
    "type": "match",
    "text": "Une cada archivo del proyecto del centro de acogida con lo que contiene.",
    "left": [
@@ -117,46 +301,46 @@
    },
    "code": null,
    "why": "El catálogo (libs.versions.toml) guarda versiones y coordenadas de las bibliotecas; el build.gradle.kts del módulo dice cuáles se usan y con qué minSdk se compila; el manifiesto declara la identidad de la app y los permisos; en res/drawable están las imágenes a las que se llega con R.drawable; y Logcat muestra los mensajes de la app y del sistema. Las consultas SQL no están en ninguno de esos archivos: van en el DAO con @Query.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 4,
+   "n": 24,
    "type": "vf",
    "text": "Con minSdk = 24 (como en la plantilla) la app se puede instalar en un dispositivo con API 21, siempre que se compile con una versión más nueva.",
    "code": null,
    "answer": false,
    "why": "minSdk es el nivel de API mínimo en el que se puede instalar la app: con minSdk 24 (Android 7.0) solo se instala en dispositivos con API 24 o mayor; uno con API 21 la rechaza al instalar. Compilar con una versión más nueva (compileSdk) no cambia eso: compileSdk es la versión con la que se compila y targetSdk, la versión para la que está probada.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 5,
+   "n": 25,
    "type": "vf",
    "text": "En el catálogo de versiones, la biblioteca material-icons-core se declara con su propia versión porque el Compose BOM no la controla.",
    "code": null,
    "answer": false,
    "why": "Es al revés: el BOM fija la versión de las bibliotecas de Compose, incluida material-icons-core, y por eso se declara sin versión. Ponerle una versión distinta puede provocar conflictos con el resto de Compose.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 6,
+   "n": 26,
    "type": "vf",
    "text": "Los animales de la plantilla pueden repetir id, porque la lista no usa ese campo para nada.",
    "code": null,
    "answer": false,
    "why": "La lista usa it.id como key: las claves de una lista deben ser únicas. Con dos animales con el mismo id, Compose reutiliza mal las filas y puede mostrar el animal equivocado.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 7,
+   "n": 27,
    "type": "vf",
    "text": "El aviso amarillo de @DrawableRes («This annotation is currently applied to the value parameter only…») impide compilar el proyecto y hay que quitarlo antes de ejecutar.",
    "code": null,
    "answer": false,
    "why": "Es solo un aviso del compilador: el proyecto compila y se ejecuta igual. Los errores de verdad aparecen en rojo y en la pestaña Build; un aviso amarillo no bloquea nada.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 8,
+   "n": 28,
    "type": "match",
    "text": "Une cada herramienta de Android Studio con lo que hace en el proyecto.",
    "left": [
@@ -201,127 +385,127 @@
    },
    "code": null,
    "why": "Sync Now lee los archivos de Gradle y descarga lo que falte; Logcat es la ventana de los mensajes y de las excepciones; Device Manager gestiona los AVD; el modo Split o Design dibuja las funciones con @Preview; y Run compila e instala. La base de datos la crea Room en el móvil, no una herramienta del entorno.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 9,
+   "n": 29,
    "type": "vf",
    "text": "filter devuelve una lista nueva con los elementos que cumplen la condición y find devuelve el primero que la cumple o null si no hay ninguno.",
    "code": null,
    "answer": true,
    "why": "En el repaso de Kotlin, animales.filter { it.urgente } crea una lista nueva (no toca la original) y find { it.id == 7 } devuelve un Animal?, es decir, puede ser null. Por eso después se usa la llamada segura (?.) y el operador Elvis (?:) para dar un valor por defecto.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 10,
+   "n": 30,
    "type": "vf",
    "text": "En Kotlin, !! obliga a tratar un valor como no nulo; si resulta que es null, la app se cierra con una excepción.",
    "code": null,
    "answer": true,
    "why": "El operador !! lanza NullPointerException cuando el valor es null, y la app se cierra. Por eso conviene usar ?. (llamada segura: devuelve null en vez de fallar) y ?: (Elvis: da un valor alternativo).",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 11,
+   "n": 31,
    "type": "vf",
    "text": "Una data class genera equals, hashCode, toString, copy y los métodos componentN, así que dos objetos con los mismos datos son iguales con ==.",
    "code": null,
    "answer": true,
    "why": "Es lo que aporta data class frente a una clase normal: == compara los datos, copy permite crear una copia cambiando solo algunos campos y los componentN permiten desestructurar. Con una clase normal, == compararía referencias (si son el mismo objeto).",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 12,
+   "n": 32,
    "type": "vf",
    "text": "Un parámetro con valor por defecto tiene que pasarse siempre en la llamada; el valor por defecto solo se usa al deserializar un JSON.",
    "code": null,
    "answer": false,
    "why": "Un parámetro con valor por defecto se puede omitir: entonces se usa su valor. Sirve justo para eso, para no repetir el mismo valor en cada llamada, y también actúa cuando el JSON no trae ese campo.",
-   "topic": "1"
+   "topic": "s1"
   },
   {
-   "n": 13,
+   "n": 33,
    "type": "vf",
    "text": "Al girar el móvil, en Logcat aparecen, en este orden, onPause, onStop, onDestroy y después onCreate, onStart y onResume.",
    "code": null,
    "answer": true,
    "why": "Al girar, Android destruye y vuelve a crear la actividad: primero la saca de pantalla (onPause, onStop) y la destruye (onDestroy), y después crea la nueva (onCreate, onStart, onResume). Por eso el estado guardado con remember vuelve a su valor inicial: vivía dentro de la actividad destruida.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 14,
+   "n": 34,
    "type": "vf",
    "text": "El estado guardado con remember sobrevive al giro de pantalla porque Compose lo conserva fuera de la actividad.",
    "code": null,
    "answer": false,
    "why": "remember guarda el valor entre recomposiciones, pero vive dentro de la actividad: al girar, la actividad se destruye y el valor se pierde, y el interruptor vuelve a estar desactivado. Para que sobreviva hay que usar rememberSaveable (lo guarda en el Bundle) o sacar el estado a un ViewModel, que no se destruye con la actividad.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 15,
+   "n": 35,
    "type": "vf",
    "text": "El ViewModel sobrevive al giro porque la actividad nueva recibe la misma instancia, con el mismo estado; por eso el interruptor «Adopciones urgentes» ya no se pierde.",
    "code": null,
    "answer": true,
    "why": "viewModel() guarda la instancia en el ViewModelStore asociado a la actividad, y esa instancia se conserva cuando la actividad se recrea. La pantalla nueva vuelve a leer uiState y encuentra el valor anterior: Logcat sigue mostrando onDestroy y onCreate, pero el estado ya no depende de la pantalla.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 16,
+   "n": 36,
    "type": "vf",
    "text": "En el ViewModel hay dos variables: _uiState, privada y de tipo MutableStateFlow, y uiState, pública y de tipo StateFlow, para que solo el ViewModel pueda cambiar el estado.",
    "code": null,
    "answer": true,
    "why": "_uiState es la versión modificable y se queda privada; uiState es la misma información expuesta como StateFlow de solo lectura con asStateFlow(). Las pantallas leen uiState y no pueden escribir en él: los cambios pasan siempre por las funciones del ViewModel. Es el flujo unidireccional de datos.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 17,
+   "n": 37,
    "type": "vf",
    "text": "_uiState.update { it.copy(soloUrgentes = valor) } modifica el objeto de estado que ya había, cambiando solo ese campo.",
    "code": null,
    "answer": false,
    "why": "copy crea un objeto nuevo con los mismos valores salvo el que se indica, y update publica ese objeto nuevo. El estado anterior no se modifica: es inmutable. Por eso quien estaba leyendo recibe un valor distinto y Compose recompone.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 18,
+   "n": 38,
    "type": "vf",
    "text": "collectAsState() convierte el StateFlow del ViewModel en un State de Compose, y cuando llega un valor nuevo la pantalla se recompone sola.",
    "code": null,
    "answer": true,
    "why": "val uiState by viewModel.uiState.collectAsState() suscribe la pantalla al flujo. Cada vez que el ViewModel publica un estado nuevo, el State cambia y Compose vuelve a ejecutar los composables que lo leen. Es el mismo mecanismo que con cualquier otro estado de Compose.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 19,
+   "n": 39,
    "type": "vf",
    "text": "PantallaLista recibe el ViewModel y llama a viewModel.cambiarSoloUrgentes() directamente.",
    "code": null,
    "answer": false,
    "why": "PantallaLista no conoce el ViewModel: recibe datos y lambdas. Quien conecta una cosa con otra es AcogidaApp, que pasa viewModel::cambiarSoloUrgentes. Así la pantalla se puede previsualizar con datos inventados.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 20,
+   "n": 40,
    "type": "vf",
    "text": "La ruta «detalle/{animalId}» guarda el argumento como texto, así que hay que leerlo con getString y convertirlo.",
    "code": null,
    "answer": false,
    "why": "Con navArgument de tipo NavType.IntType, el argumento se guarda como entero y arguments?.getInt(\"animalId\") ya devuelve un Int, sin conversiones.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 21,
+   "n": 41,
    "type": "vf",
    "text": "popBackStack(\"lista\", inclusive = false) quita también la lista de la pila, de modo que el botón Atrás del sistema cierra la app.",
    "code": null,
    "answer": false,
    "why": "inclusive = false quita todas las pantallas que hay por encima de «lista», pero no la lista: se vuelve a ella. Con inclusive = true, la lista también se quitaría. popBackStack() sin argumentos quita solo la de arriba: del formulario, vuelve al detalle.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 22,
+   "n": 42,
    "type": "match",
    "text": "Une cada lambda que recibe una pantalla con lo que hace en AcogidaApp.",
    "left": [
@@ -366,73 +550,73 @@
    },
    "code": null,
    "why": "El interruptor avisa al ViewModel; la tarjeta navega al detalle con el id; la flecha de volver usa popBackStack() y sube un nivel; «Volver a la lista» usa popBackStack(\"lista\", inclusive = false) y quita todo lo que hay encima de la lista; y «Enviar» llama a enviarSolicitud con el animal, que desde el paso 9 es imprescindible para guardar. La f no tiene pareja: reiniciarFormulario se llama antes de navegar al formulario, no en una lambda de la pantalla.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 23,
+   "n": 43,
    "type": "vf",
    "text": "Si la ruta de navigate no coincide exactamente con la de composable (por ejemplo «detalle/2» frente a «detalles/{animalId}»), la app se cierra al pulsar la tarjeta.",
    "code": null,
    "answer": true,
    "why": "El NavHost no encuentra un destino para esa ruta y lanza una excepción (FATAL EXCEPTION en Logcat). El id también tiene que llamarse igual en la ruta y en getInt, y cada animal debe tener un id distinto; si no, sale «Animal no encontrado» o se cierra.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 24,
+   "n": 44,
    "type": "vf",
    "text": "El ViewModel se crea fuera del NavHost, en AcogidaApp, así que las tres pantallas (lista, detalle y solicitud) comparten el mismo estado.",
    "code": null,
    "answer": true,
    "why": "val viewModel: AcogidaViewModel = viewModel() está en AcogidaApp y las pantallas reciben sus datos como parámetros. Por eso el interruptor sigue como estaba al ir al detalle y volver, y por eso hay que llamar a reiniciarFormulario() antes de abrir el formulario de otro animal: si no, se reutiliza el estado del anterior.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 25,
+   "n": 45,
    "type": "vf",
    "text": "rememberSaveable guarda el valor en la base de datos, así que sobrevive a cerrar y volver a abrir la app.",
    "code": null,
    "answer": false,
    "why": "rememberSaveable guarda el valor en el Bundle de la actividad: sobrevive al giro y a la recreación, pero no a cerrar la app. Para lo que tiene que durar más están Room o DataStore.",
-   "topic": "2"
+   "topic": "s2"
   },
   {
-   "n": 26,
+   "n": 46,
    "type": "vf",
    "text": "En el formulario, los cuatro mensajes de error se ven desde el principio, antes de pulsar «Enviar».",
    "code": null,
    "answer": false,
    "why": "Los errores solo se muestran después de intentar enviar: la pantalla calcula errorNombre, errorEmail, errorTelefono y errorCondiciones a partir de form.intentadoEnviar, y antes vale null. Así no se recibe al usuario con todo en rojo nada más abrir el formulario.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 27,
+   "n": 47,
    "type": "vf",
    "text": "cambiarTelefono acepta cualquier texto y es la validación al enviar la que rechaza las letras.",
    "code": null,
    "answer": false,
    "why": "cambiarTelefono solo guarda el texto si son todas cifras y como mucho nueve: las letras o un décimo dígito no llegan al estado. La validación al enviar comprueba además que haya exactamente nueve.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 28,
+   "n": 48,
    "type": "vf",
    "text": "esValido es true solo cuando errorNombre, errorEmail, errorTelefono y errorCondiciones son todos null.",
    "code": null,
    "answer": true,
    "why": "La propiedad esValido encadena las cuatro comprobaciones con &&. Si cualquiera devuelve un texto de error, es false, y enviarSolicitud deja enviado = false sin guardar nada.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 29,
+   "n": 49,
    "type": "vf",
    "text": "Antes de navegar al formulario se llama a viewModel.reiniciarFormulario() porque el ViewModel es el mismo para toda la app y, si no, saldrían los datos y la confirmación del animal anterior.",
    "code": null,
    "answer": true,
    "why": "El formulario vive en el ViewModel compartido. Sin reiniciarlo, al abrir la solicitud de otro animal el estado seguiría con el nombre, el correo y el «Solicitud enviada» del anterior. reiniciarFormulario() pone _formulario.value = FormularioUiState(), el estado vacío del principio.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 30,
+   "n": 50,
    "type": "match",
    "text": "Une cada campo del formulario con su regla de validación en FormularioUiState.",
    "left": [
@@ -477,100 +661,100 @@
    },
    "code": null,
    "why": "Cada propiedad errorX devuelve null si el campo está bien o el texto del error si no. El nombre se comprueba con isBlank; el correo, con una expresión regular (^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$) que exige un punto tras la @; el teléfono, con length != 9; las condiciones, con el booleano; y esValido reúne los cuatro. No hay ninguna regla de correo de la Universidad: ana@correo no vale por el punto, no por el dominio.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 31,
+   "n": 51,
    "type": "vf",
    "text": "Escribir Text(form.errorNombre) directamente puede dar el error «Smart cast to 'String' is impossible»; se evita usando una variable local como errorNombre.",
    "code": null,
    "answer": true,
    "why": "form.errorNombre es una propiedad con getter: Kotlin no puede garantizar que siga sin ser null entre la comprobación y el uso, así que no permite el smart cast. Por eso la pantalla calcula val errorNombre = if (form.intentadoEnviar) form.errorNombre else null y usa esa variable local, que sí se puede tratar como String dentro del if.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 32,
+   "n": 52,
    "type": "vf",
    "text": "Pulsar «Enviar» con todos los campos vacíos no muestra ningún error, porque el formulario no es válido y no se envía.",
    "code": null,
    "answer": false,
    "why": "Precisamente al pulsar Enviar, enviarSolicitud pone intentadoEnviar = true y enviado = esValido (false). Con intentadoEnviar en true, la pantalla recompone y muestra los cuatro errores: nombre, correo, teléfono y condiciones.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 33,
+   "n": 53,
    "type": "vf",
    "text": "keyboardType = KeyboardType.Email y KeyboardType.Phone solo cambian el teclado que aparece; no validan el contenido.",
    "code": null,
    "answer": true,
    "why": "KeyboardOptions cambia las teclas (con @ y punto, o solo cifras), pero el contenido se valida en FormularioUiState con la expresión regular y con el número de cifras. Para que el campo marque el error se usa isError y supportingText.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 34,
+   "n": 54,
    "type": "vf",
    "text": "El correo ana@correo es válido para la expresión regular del formulario.",
    "code": null,
    "answer": false,
    "why": "La expresión exige algo antes de la @, algo después y un punto seguido de más texto: ana@correo no tiene punto después de la @, así que errorEmail devuelve «Correo no válido» y esValido es false.",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 35,
+   "n": 55,
    "type": "vf",
    "text": "Al enviar un formulario válido, enviarSolicitud pone intentadoEnviar y enviado a true, y la pantalla cambia los campos por el mensaje de confirmación y el botón «Volver a la lista».",
    "code": null,
    "answer": true,
    "why": "Con enviado = true, PantallaSolicitud deja de dibujar los campos (el if (form.enviado)) y muestra la confirmación con el botón que llama a onTerminar. Ese botón usa popBackStack(\"lista\", inclusive = false).",
-   "topic": "3"
+   "topic": "s3"
   },
   {
-   "n": 36,
+   "n": 56,
    "type": "vf",
    "text": "LazyVerticalGrid con GridCells.Adaptive(minSize = 320.dp) pone una columna en el móvil vertical y dos en la tableta de 840 dp, sin ningún if en el código.",
    "code": null,
    "answer": true,
    "why": "Adaptive calcula las columnas con el ancho disponible y un mínimo de 320 dp por celda: unos 400 dp del móvil dan una columna, y los 840 dp de la tableta dan dos (3 × 320 = 960 dp ya no caben). La cuadrícula se recalcula sola, también al girar.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 37,
+   "n": 57,
    "type": "vf",
    "text": "Un dp mide distinto según la densidad de la pantalla, porque es un número de píxeles fijo.",
    "code": null,
    "answer": false,
    "why": "dp es una unidad relativa: Android la convierte a píxeles según la densidad (1 dp equivale a 1 px en mdpi y a más píxeles en pantallas densas), así que se ve del mismo tamaño en todas. El que cambia es el número de píxeles, no el tamaño aparente.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 38,
+   "n": 58,
    "type": "vf",
    "text": "En la tableta, .widthIn(max = 600.dp) en las columnas del detalle y del formulario evita que los textos y los campos ocupen todo el ancho con líneas larguísimas.",
    "code": null,
    "answer": true,
    "why": "En el móvil no cambia nada porque la pantalla ya es más estrecha que 600 dp; en la tableta limita el ancho de la columna y deja márgenes, de modo que el texto se lee mejor y el formulario no se estira de lado a lado.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 39,
+   "n": 59,
    "type": "vf",
    "text": "La vista previa ListaTabletaPreview, con @Preview(widthDp = 840, heightDp = 1200), dibuja la lista como en una tableta sin ejecutar la app.",
    "code": null,
    "answer": true,
    "why": "Android Studio ejecuta el composable con ese tamaño y se ve la cuadrícula con varias columnas en el modo Split o Design. Sirve para comprobar la adaptación sin crear ni arrancar un AVD.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 40,
+   "n": 60,
    "type": "vf",
    "text": "LazyColumn y LazyVerticalGrid se importan del mismo paquete, así que al cambiar de uno a otro no hay que tocar los imports.",
    "code": null,
    "answer": false,
    "why": "Son funciones de paquetes distintos: LazyColumn está en androidx.compose.foundation.lazy y LazyVerticalGrid (con GridCells) en androidx.compose.foundation.lazy.grid. Si se cambia sin ajustar los imports, no compila.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 41,
+   "n": 61,
    "type": "match",
    "text": "Une cada pieza del paso 8 con lo que hace.",
    "left": [
@@ -615,37 +799,37 @@
    },
    "code": null,
    "why": "Adaptive decide las columnas, widthIn acota el ancho, @Preview simula un tamaño en el editor, LazyVerticalGrid es la cuadrícula con scroll y dp es la unidad de tamaños. La f es la definición de sp, no de dp.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 42,
+   "n": 62,
    "type": "vf",
    "text": "Para comprobar el paso 8 basta con mirar la vista previa: no hace falta ejecutar la app en un móvil y en una tableta ni comparar capturas.",
    "code": null,
    "answer": false,
    "why": "La comprobación del paso pide ejecutarla en dos tamaños (dos AVD, o el móvil en vertical y en horizontal) y comparar capturas: en el móvil una columna, en la tableta varias, y todo visible y usable. La vista previa ayuda, pero no sustituye a probarlo en el emulador.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 43,
+   "n": 63,
    "type": "vf",
    "text": "En LazyColumn, key = { it.id } es obligatorio; sin esa clave la lista no compila.",
    "code": null,
    "answer": false,
    "why": "key es opcional. Sirve para que Compose identifique cada elemento y no lo confunda al reordenar o eliminar, pero una lista funciona sin ella. Lo que sí da error es tener claves duplicadas.",
-   "topic": "4"
+   "topic": "s4"
   },
   {
-   "n": 44,
+   "n": 64,
    "type": "vf",
    "text": "Room guarda los datos en SQLite y, con las anotaciones @Entity, @Dao y @Database, genera al compilar el código que abre la base de datos y hace las consultas, usando KSP.",
    "code": null,
    "answer": true,
    "why": "Room es la biblioteca recomendada para SQLite en Android. KSP (Kotlin Symbol Processing) lee las anotaciones al compilar y escribe el código generado; por eso hay que añadir el plugin ksp en el proyecto y en app, y ksp(libs.androidx.room.compiler) en las dependencias.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 45,
+   "n": 65,
    "type": "match",
    "text": "Une cada pieza de Room con su archivo y su anotación en el proyecto.",
    "left": [
@@ -690,28 +874,28 @@
    },
    "code": null,
    "why": "La entidad es una tabla (Solicitud.kt), el DAO tiene las consultas (SolicitudDao.kt) y la base de datos las une (AcogidaDatabase.kt). KSP es el procesador que genera el código, y el Context de la Application es lo que AndroidViewModel aporta para abrir la base de datos. La f describe DataStore, no Room.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 46,
+   "n": 66,
    "type": "vf",
    "text": "El plugin de KSP se aplica solo en app/build.gradle.kts; en el build.gradle.kts de la raíz no aparece.",
    "code": null,
    "answer": false,
    "why": "En la raíz se declara con alias(libs.plugins.ksp) apply false, para fijar la versión, y en el módulo app se aplica. Es el patrón del catálogo de versiones: declarar arriba, aplicar donde se usa.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 47,
+   "n": 67,
    "type": "vf",
    "text": "Con @PrimaryKey(autoGenerate = true) val id: Int = 0, es la base de datos la que pone el id al insertar (1, 2, 3…); el 0 del código significa todavía sin id.",
    "code": null,
    "answer": true,
    "why": "El valor por defecto 0 permite crear una Solicitud sin inventarse un id; con autoGenerate, Room interpreta ese 0 como «sin asignar» y al insertar pone el siguiente número. Así los ids de la tabla nunca se repiten. El id real solo aparece cuando la fila se guarda.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 48,
+   "n": 68,
    "type": "vf",
    "text": "En el DAO, insertar es suspend porque puede tardar y no debe bloquear la interfaz; todas() no es suspend pero devuelve un Flow, que va dando la lista cada vez que cambia la tabla.",
    "code": [
@@ -726,19 +910,19 @@
    ],
    "answer": true,
    "why": "insertar hace un trabajo que termina, y por eso se llama dentro de una corrutina (viewModelScope.launch). todas() no consulta en ese momento: devuelve un Flow que emite una lista nueva cada vez que la tabla cambia, así la pantalla «Mis solicitudes» se actualiza sola sin volver a pedirla.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 49,
+   "n": 69,
    "type": "vf",
    "text": "Acceder a la base de datos desde el hilo principal no da error: Room lo permite y solo avisa en Logcat.",
    "code": null,
    "answer": false,
    "why": "Room lanza el error «Cannot access database on the main thread» y la app se cierra. La solución es llamar a las funciones suspend dentro de viewModelScope.launch, que ejecuta el trabajo fuera del hilo principal sin bloquear la interfaz.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 50,
+   "n": 70,
    "type": "vf",
    "text": "dao.todas().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList()) convierte el Flow en un StateFlow con un valor inicial vacío y escucha la base de datos mientras alguna pantalla lo lee, y cinco segundos más.",
    "code": [
@@ -747,118 +931,118 @@
    ],
    "answer": true,
    "why": "stateIn crea el StateFlow que la interfaz lee con collectAsState(), igual que uiState. WhileSubscribed(5_000) mantiene la escucha cinco segundos después de que la última pantalla deje de leerlo, para no cortar y volver a empezar al girar. emptyList() es el valor antes de que llegue la primera lista de Room.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 51,
+   "n": 71,
    "type": "vf",
    "text": "AcogidaViewModel pasa a heredar de AndroidViewModel(application) porque para abrir la base de datos necesita un Context, y hay que cambiar también la forma de crearlo con viewModel().",
    "code": null,
    "answer": false,
    "why": "Sí pasa a AndroidViewModel porque un ViewModel normal no tiene contexto y AndroidViewModel recibe la Application (que es un Context). Pero no hay que cambiar cómo se crea: viewModel() sabe construir un AndroidViewModel y le pasa la Application. Lo que sí cambia es que ya no se puede escribir AcogidaViewModel() a mano.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 52,
+   "n": 72,
    "type": "vf",
    "text": "AcogidaDatabase crea una instancia nueva cada vez que se pide, para que cada pantalla tenga la suya.",
    "code": null,
    "answer": false,
    "why": "Guarda una única instancia en el companion object y la protege con synchronized. Room no debe abrir varias conexiones a la vez al mismo archivo, y compartir la instancia evita problemas y gasto.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 53,
+   "n": 73,
    "type": "vf",
    "text": "Al cerrar la app y volver a abrirla, las solicitudes siguen en «Mis solicitudes» porque están en el archivo acogida.db; el interruptor «Adopciones urgentes», en cambio, vuelve a su valor inicial.",
    "code": null,
    "answer": true,
    "why": "La base de datos está en la memoria del móvil y no depende del proceso: al abrir la app, el Flow de Room vuelve a leer la tabla. El interruptor vive en el ViewModel, que sobrevive al giro pero no a cerrar la app, así que se pierde.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 54,
+   "n": 74,
    "type": "vf",
    "text": "enviarSolicitud(animal) marca el formulario como enviado y, si es válido y el animal no es null, lanza una corrutina que inserta la solicitud con el animalId y el animalNombre.",
    "code": null,
    "answer": true,
    "why": "El formulario solo tiene los datos de la persona; para guardar la solicitud hacen falta el id y el nombre del animal, por eso la función recibe el Animal. Si llega null, el formulario se marca como enviado pero no se inserta nada: el if exige f.esValido && animal != null.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 55,
+   "n": 75,
    "type": "vf",
    "text": "El Flow de la tabla «solicitudes» hace que la pantalla «Mis solicitudes» se actualice sola al guardar una solicitud, sin volver a pedir la lista.",
    "code": null,
    "answer": true,
    "why": "Al insertar, la tabla cambia y el Flow emite una lista nueva; stateIn la publica en solicitudes y AcogidaApp la recoge con collectAsState(), así que PantallaSolicitudes se recompone con la fila nueva y su fecha.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 56,
+   "n": 76,
    "type": "vf",
    "text": "La fecha de una Solicitud se guarda como texto «dd/MM/yyyy» para poder mostrarla directamente.",
    "code": null,
    "answer": false,
    "why": "Se guarda con System.currentTimeMillis(), un número de milisegundos. Así se ordena con ORDER BY fecha DESC y se formatea al mostrarla. Guardar el texto impediría ordenar bien.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 57,
+   "n": 77,
    "type": "vf",
    "text": "La consulta @Query(\"SELECT * FROM solicitudes ORDER BY fecha DESC\") devuelve primero las solicitudes más recientes.",
    "code": null,
    "answer": true,
    "why": "DESC ordena de mayor a menor fecha, y como la fecha son milisegundos, la mayor es la más reciente. Si se quitara ORDER BY, SQLite devolvería las filas en un orden no garantizado.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 58,
+   "n": 78,
    "type": "vf",
    "text": "viewModelScope.launch lanza una corrutina ligada al ViewModel: no bloquea la interfaz y se cancela sola si el ViewModel se destruye.",
    "code": null,
    "answer": true,
    "why": "Es el ámbito de corrutinas propio del ViewModel. Se usa para insertar en Room y para pedir datos a Internet. Si el ViewModel desaparece, las corrutinas que siguen vivas se cancelan, así que no se quedan trabajando para una pantalla que ya no existe.",
-   "topic": "5"
+   "topic": "s5"
   },
   {
-   "n": 59,
+   "n": 79,
    "type": "vf",
    "text": "La cámara es un permiso normal: basta con declararlo en el manifiesto y no hay que pedirlo al usarla.",
    "code": null,
    "answer": false,
    "why": "CAMERA es un permiso peligroso: se declara y además se pide al usarlo con RequestPermission. Si no se concede y se intenta usar TakePicturePreview, salta SecurityException.",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 60,
+   "n": 80,
    "type": "vf",
    "text": "En el paso «Un permiso y la cámara» se usan dos lanzadores: RequestPermission para pedir el permiso y TakePicturePreview para abrir la cámara y recibir un Bitmap pequeño.",
    "code": null,
    "answer": true,
    "why": "rememberLauncherForActivityResult(RequestPermission()) devuelve si se concedió; si es así, se llama a hacerFoto.launch(null), que es un rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) y entrega un Bitmap (o null si se cancela). TakePicturePreview es para una vista previa pequeña; para la foto completa se usaría TakePicture con un Uri.",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 61,
+   "n": 81,
    "type": "vf",
    "text": "Si la persona deniega el permiso de cámara, la app se cierra con una excepción.",
    "code": null,
    "answer": false,
    "why": "El lanzador recibe false y la app muestra el aviso en rojo; el resto de la app sigue funcionando. Lo mismo con la ubicación: si se deniega, sale «Sin permiso de ubicación no se puede calcular la distancia.» y no se cierra nada.",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 62,
+   "n": 82,
    "type": "vf",
    "text": "La foto y el aviso del composable FotoDelAnimal se guardan con remember porque no hace falta que sobrevivan al giro.",
    "code": null,
    "answer": false,
    "why": "Con remember se perderían al girar la pantalla. Se usan con rememberSaveable, que los guarda en el Bundle: la Uri de la foto y el mensaje vuelven a aparecer.",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 63,
+   "n": 83,
    "type": "match",
    "text": "Une cada permiso con su tipo y la forma de pedirlo.",
    "left": [
@@ -903,28 +1087,28 @@
    },
    "code": null,
    "why": "Internet es normal; cámara y ubicación son peligrosos y se piden en ejecución (la ubicación, la precisa y la aproximada a la vez); Bluetooth desde Android 12 pide BLUETOOTH_SCAN y BLUETOOTH_CONNECT. Si se deniega, la app no se cierra: explica por qué no puede y mantiene el resto. La f no existe: ningún permiso peligroso se concede solo.",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 64,
+   "n": 84,
    "type": "vf",
    "text": "El sistema recuerda la respuesta al permiso, así que para volver a ver el diálogo después de denegarlo hay que ir a los ajustes de la app en el emulador (Información de la app > Permisos).",
    "code": null,
    "answer": true,
    "why": "Una vez denegado, la app no vuelve a mostrar el diálogo automáticamente. En el emulador se mantiene pulsado el icono de la app, se entra en Información de la app > Permisos y se cambia la respuesta (o se desinstala y se vuelve a instalar).",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 65,
+   "n": 85,
    "type": "vf",
    "text": "La primera vez que se pulsa «Hacer una foto», el botón comprueba con ContextCompat.checkSelfPermission si ya hay permiso; si no lo hay, lanza el diálogo del sistema en vez de abrir la cámara.",
    "code": null,
    "answer": true,
    "why": "Así no se pide el permiso cada vez: si ya está concedido, se abre la cámara directamente. Solo cuando checkSelfPermission devuelve distinto de PERMISSION_GRANTED se llama a pedirPermiso.launch(Manifest.permission.CAMERA).",
-   "topic": "6"
+   "topic": "s6"
   },
   {
-   "n": 66,
+   "n": 86,
    "type": "vf",
    "text": "El buscador aplica dos filter encadenados: primero el de urgentes (si el interruptor está activado) y después el del texto con ignoreCase = true.",
    "code": [
@@ -935,37 +1119,37 @@
    ],
    "answer": true,
    "why": "animalesVisibles hace .filter { !soloUrgentes || it.urgente } y luego .filter { it.nombre.contains(textoBusqueda.trim(), ignoreCase = true) }. Encadenarlos aplica los dos criterios a la vez: con el interruptor puesto y el texto «to», no sale Toby porque no es urgente.",
-   "topic": "7"
+   "topic": "s7"
   },
   {
-   "n": 67,
+   "n": 87,
    "type": "vf",
    "text": "Con el campo de búsqueda vacío, contains(\"\") devuelve false y el buscador no mostraría ningún animal.",
    "code": null,
    "answer": false,
    "why": "contains(\"\") es siempre true, porque la cadena vacía está en cualquier texto. Por eso, con el campo vacío y el interruptor desactivado, se muestran todos los animales.",
-   "topic": "7"
+   "topic": "s7"
   },
   {
-   "n": 68,
+   "n": 88,
    "type": "vf",
    "text": "Sin ignoreCase = true, escribir «LUNA» no encontraría a «Luna».",
    "code": null,
    "answer": true,
    "why": "contains distingue mayúsculas y minúsculas por defecto; con ignoreCase = true, la comparación no las tiene en cuenta y «LUNA» encuentra a Luna. Es una de las comprobaciones del paso: escribir LUNA con el interruptor desactivado tiene que salir Luna.",
-   "topic": "7"
+   "topic": "s7"
   },
   {
-   "n": 69,
+   "n": 89,
    "type": "vf",
    "text": "El texto de búsqueda se guarda en AcogidaUiState, dentro del ViewModel, así que al girar la pantalla o al ir al detalle y volver sigue escrito y la lista sigue filtrada.",
    "code": null,
    "answer": true,
    "why": "El campo solo muestra uiState.textoBusqueda; cambiarBusqueda actualiza el estado con copy(textoBusqueda = texto). Como el ViewModel sobrevive al giro y es el mismo para toda la app, el texto y el filtro se conservan al volver del detalle.",
-   "topic": "7"
+   "topic": "s7"
   },
   {
-   "n": 70,
+   "n": 90,
    "type": "match",
    "text": "Con los animales de la plantilla, une cada búsqueda con lo que sale.",
    "left": [
@@ -1010,19 +1194,19 @@
    },
    "code": null,
    "why": "«na» está en Luna y en Nala; «LUNA» solo en Luna (ignoreCase); «to» solo en Toby, y si el interruptor pide urgentes, Toby queda fuera; sin texto y con urgentes, salen Luna, Nala y Kira. La f no ocurre: el interruptor siempre filtra, aunque no haya texto.",
-   "topic": "7"
+   "topic": "s7"
   },
   {
-   "n": 71,
+   "n": 91,
    "type": "vf",
    "text": "onBuscar no puede llevar valor por defecto porque es una lambda.",
    "code": null,
    "answer": false,
    "why": "Las lambdas también admiten valor por defecto: onBuscar: (String) -> Unit = {} permite llamar a PantallaLista sin pasar la función, por ejemplo en una vista previa, sin que falle.",
-   "topic": "7"
+   "topic": "s7"
   },
   {
-   "n": 72,
+   "n": 92,
    "type": "vf",
    "text": "Con @GET(\"animales.json\") y baseUrl terminada en /, la petición va a la URL base más «animales.json»: https://raw.githubusercontent.com/…/2026_11_16-20/actividades/animales.json.",
    "code": [
@@ -1034,73 +1218,73 @@
    ],
    "answer": true,
    "why": "Retrofit junta la baseUrl (que tiene que terminar en /) y la ruta del @GET. Por eso el JSON se sirve desde el repositorio del módulo y la app no necesita un servidor propio.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 73,
+   "n": 93,
    "type": "vf",
    "text": "animales() no es suspend porque Retrofit ya se encarga de cambiar de hilo por su cuenta.",
    "code": null,
    "answer": false,
    "why": "Es suspend: la petición tarda y no debe bloquear el hilo de la interfaz. Por eso se llama desde una corrutina del ViewModel, que es quien puede esperar sin congelar la pantalla.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 74,
+   "n": 94,
    "type": "vf",
    "text": "Si no hay conexión, la petición lanza una excepción; el catch la recoge, escribe el error en Logcat y deja los animales que ya había, con un aviso, así que la app no se cierra.",
    "code": null,
    "answer": true,
    "why": "El bloque try/catch rodea la llamada; en el catch se hace Log.e y se actualiza aviso con «No se ha podido actualizar la lista: se muestran los animales guardados en la app», sin tocar la lista animales. Por eso la app sigue usable en modo avión.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 75,
+   "n": 95,
    "type": "vf",
    "text": "El bloque finally se ejecuta solo cuando la petición sale bien, y es donde se pone cargando = false.",
    "code": null,
    "answer": false,
    "why": "finally se ejecuta siempre, haya ido bien o mal (o aunque se lance una excepción). Por eso es el sitio para quitar la barra de progreso: si se pusiera solo en el try, al fallar la petición la barra se quedaría para siempre.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 76,
+   "n": 96,
    "type": "vf",
    "text": "Para que kotlinx.serialization convierta el JSON en objetos Animal hay que marcar la clase con @Serializable y añadir el plugin de serialización en el proyecto y en app.",
    "code": null,
    "answer": true,
    "why": "El plugin org.jetbrains.kotlin.plugin.serialization genera el código de conversión; los nombres de las propiedades tienen que coincidir con las claves del JSON. Sin el plugin o sin @Serializable, el error es «Serializer for class 'Animal' is not found».",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 77,
+   "n": 97,
    "type": "vf",
    "text": "@Transient en la propiedad imagen hace que se omita al guardar en Room, pero sí se lee del JSON.",
    "code": null,
    "answer": false,
    "why": "Es al contrario: @Transient es de kotlinx.serialization y hace que la propiedad no se lea del JSON (se usa el valor por defecto). Con Room no tiene nada que ver; si se quisiera ignorar en la base de datos, sería @Ignore.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 78,
+   "n": 98,
    "type": "vf",
    "text": "Json { ignoreUnknownKeys = true } hace que los campos del JSON que Animal no tiene (por ejemplo «chip») se ignoren; sin él, la conversión falla con JsonDecodingException.",
    "code": null,
    "answer": true,
    "why": "El JSON de prueba trae chip, que no existe en Animal. Con ignoreUnknownKeys se descarta; sin esa opción, kotlinx.serialization lanza JsonDecodingException porque no sabe dónde poner ese campo.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 79,
+   "n": 99,
    "type": "vf",
    "text": "INTERNET es un permiso normal: se declara en el manifiesto y se concede al instalar, sin pedirlo mientras se usa la app.",
    "code": null,
    "answer": true,
    "why": "A diferencia de la cámara o la ubicación, Internet no revela datos privados y no necesita diálogo. Si falta la etiqueta uses-permission, las peticiones fallan con SecurityException o Permission denied, y hay que desinstalar y volver a instalar la app para que se aplique.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 80,
+   "n": 100,
    "type": "match",
    "text": "Une cada pieza del paso 11 con lo que hace.",
    "left": [
@@ -1145,100 +1329,100 @@
    },
    "code": null,
    "why": "Retrofit genera la petición a partir de la interfaz; @GET da la ruta; el conversor traduce el JSON a objetos; ignoreUnknownKeys tolera campos nuevos; y el catch evita que un fallo de red deje la app sin lista. La f es Room, no Retrofit.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 81,
+   "n": 101,
    "type": "vf",
    "text": "Al cargar la lista de Internet, el aviso dice «Lista actualizada: 10 animales» y aparecen Bruno y Lola, que no están en DatosAnimales.kt.",
    "code": null,
    "answer": true,
    "why": "El JSON publicado tiene diez animales: los ocho de la app y dos nuevos. Al sustituir uiState.animales por la lista descargada, las tarjetas de Bruno (perro urgente) y Lola (cobaya) aparecen en la cuadrícula. En modo avión se quedan los ocho de siempre.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 82,
+   "n": 102,
    "type": "vf",
    "text": "cargarAnimales() no comprueba si ya se está cargando, así que dos pulsaciones seguidas lanzan dos peticiones.",
    "code": null,
    "answer": false,
    "why": "Comprueba cargando al principio y, si ya es true, sale sin hacer nada. Eso evita peticiones duplicadas cuando se pulsa varias veces seguidas el botón de recargar.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 83,
+   "n": 103,
    "type": "vf",
    "text": "El JSON no trae descripcion, así que el animal se crea con el valor por defecto \"\" y, al volver a serializarlo, esa propiedad no aparece en el JSON.",
    "code": null,
    "answer": true,
    "why": "descripcion: String = \"\" se usa cuando la clave no viene. kotlinx.serialization, por defecto, no escribe las propiedades que tienen su valor por defecto (encodeDefaults = false): descripcion no sale, e imagen tampoco por ser @Transient. Por eso el JSON generado es más corto.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 84,
+   "n": 104,
    "type": "vf",
    "text": "La petición a Internet se hace en una corrutina del ViewModel y no en el hilo principal porque, si no, Android lanza NetworkOnMainThreadException.",
    "code": null,
    "answer": true,
    "why": "Desde Android 3.0 las operaciones de red en el hilo principal están prohibidas para que la interfaz no se congele. viewModelScope.launch crea la corrutina en un hilo de trabajo y suspende la función en la espera, sin bloquear los frames.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 85,
+   "n": 105,
    "type": "vf",
    "text": "Un error UnknownHostException en Logcat suele significar que el emulador no tiene Internet, mientras que SecurityException o Permission denied apuntan al permiso INTERNET que falta.",
    "code": null,
    "answer": true,
    "why": "UnknownHostException es un fallo de resolución de nombres: no hay red o está activado el modo avión. SecurityException indica que la app no tiene el permiso declarado, y como INTERNET es normal, hay que desinstalar y reinstalar para que se aplique. El mensaje rojo del Logcat dice cuál es.",
-   "topic": "8"
+   "topic": "s8"
   },
   {
-   "n": 86,
+   "n": 106,
    "type": "vf",
    "text": "El módulo de la aceleración dividido por GRAVITY_EARTH vale 0 con el móvil quieto, y por eso el umbral es 2.7.",
    "code": null,
    "answer": false,
    "why": "Vale aproximadamente 1 en reposo, porque mide la gravedad. El umbral 2.7 está por encima de 1 para no confundir pequeños movimientos con una sacudida.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 87,
+   "n": 107,
    "type": "vf",
    "text": "UMBRAL = 2.7f y ESPERA_MS = 1000L evitan, respectivamente, que mover el móvil con normalidad cuente como sacudida y que un solo gesto cuente varias veces.",
    "code": null,
    "answer": true,
    "why": "Sin umbral, cualquier movimiento dispararía la recarga; con 2,7 gravedades solo cuenta una sacudida clara. La espera de un segundo descarta los picos que llegan seguidos dentro del mismo gesto. Son dos constantes privadas del archivo Sacudidas.kt.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 88,
+   "n": 108,
    "type": "vf",
    "text": "El acelerómetro se registra dentro de un DisposableEffect y se quita en onDispose porque un sensor escuchando sin necesidad gasta batería.",
    "code": null,
    "answer": true,
    "why": "DisposableEffect ejecuta su bloque al entrar en la composición y el onDispose al salir de la pantalla. Así el listener (registerListener) solo está activo mientras la lista está visible y se quita con unregisterListener al navegar a otra pantalla, sin consumo de fondo.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 89,
+   "n": 109,
    "type": "vf",
    "text": "Además de agitar, el botón de recargar de la barra superior es necesario porque no todo el mundo puede agitar el móvil, no todos tienen acelerómetro y el emulador no se puede agitar.",
    "code": null,
    "answer": true,
    "why": "Es una alternativa de accesibilidad, y también la única forma de probarlo en el emulador sin usar adb emu sensor set. El botón lleva contentDescription = \"Recargar la lista\" para que un lector de pantalla lo anuncie.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 90,
+   "n": 110,
    "type": "vf",
    "text": "La ubicación precisa y la aproximada se piden a la vez con RequestMultiplePermissions porque desde Android 12 la persona puede conceder solo la aproximada, y para calcular la distancia al centro basta con ella.",
    "code": null,
    "answer": true,
    "why": "La app tiene que funcionar con cualquiera de las dos respuestas: si respuesta.values.any { it } es true, se calcula la distancia. Si se pide solo la precisa, en Android 12 la persona puede elegir aproximada y el permiso concedido no coincidiría con el pedido.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 91,
+   "n": 111,
    "type": "match",
    "text": "Une cada situación del paso 13 con lo que muestra la app.",
    "left": [
@@ -1283,64 +1467,64 @@
    },
    "code": null,
    "why": "obtenerUbicacion elige GPS o red y devuelve null si no hay proveedor activo; distanciaAlCentroKm usa Location.distanceBetween con las coordenadas del centro (42.8806, -8.5446). Si se deniega el permiso, la app no llama a la función y avisa. La f no ocurre en ninguno de los casos.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 92,
+   "n": 112,
    "type": "vf",
    "text": "El observador de la ubicación se apoya en suspendCancellableCoroutine, así que la función espera el resultado sin bloquear el hilo y se puede cancelar.",
    "code": null,
    "answer": true,
    "why": "getCurrentLocation es asíncrono y entrega el resultado en un callback. suspendCancellableCoroutine convierte ese callback en una función suspend: resume cuando llega la ubicación o null si no hay proveedor, e invokeOnCancellation cancela la petición si la corrutina se cancela.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 93,
+   "n": 113,
    "type": "vf",
    "text": "Location.distanceBetween ya devuelve kilómetros, así que no hay que dividir.",
    "code": null,
    "answer": false,
    "why": "Devuelve metros: por eso el resultado se divide entre 1000 para mostrarlo en kilómetros.",
-   "topic": "9"
+   "topic": "s9"
   },
   {
-   "n": 94,
+   "n": 114,
    "type": "vf",
    "text": "recortarCuadrado procesa la imagen (recorta y escala) y guardarComoJpeg la convierte (pasa de Bitmap a un archivo JPEG con compress).",
    "code": null,
    "answer": true,
    "why": "Procesar es cambiar el contenido: recortarCuadrado toma el lado menor, recorta el centro con Bitmap.createBitmap y escala a 300 × 300. Convertir es cambiar el formato: guardarComoJpeg usa foto.compress(Bitmap.CompressFormat.JPEG, CALIDAD, salida) para escribir el archivo.",
-   "topic": "10"
+   "topic": "s10"
   },
   {
-   "n": 95,
+   "n": 115,
    "type": "vf",
    "text": "Bajar CALIDAD de 80 a 30 hace el archivo más grande, porque el compresor guarda más detalle.",
    "code": null,
    "answer": false,
    "why": "Menos calidad significa archivo más pequeño y más artefactos visibles: el detalle que se descarta ya no se guarda. Con 80 se obtiene un buen equilibrio en una foto de 300 x 300.",
-   "topic": "10"
+   "topic": "s10"
   },
   {
-   "n": 96,
+   "n": 116,
    "type": "vf",
    "text": "El MediaPlayer del sonido se libera con release() al terminar la reproducción; si no, cada sonido dejaría un reproductor ocupando memoria y recursos de audio.",
    "code": null,
    "answer": true,
    "why": "reproducirSonido crea el reproductor con MediaPlayer.create y registra setOnCompletionListener { it.release() } para liberarlo en cuanto acaba. Para efectos cortos que suenan a la vez, la alternativa es SoundPool; MediaPlayer es para audio más largo.",
-   "topic": "10"
+   "topic": "s10"
   },
   {
-   "n": 97,
+   "n": 117,
    "type": "vf",
    "text": "El sonido va fuera de LaunchedEffect, en el cuerpo del composable, para que suene cada vez que se redibuja la pantalla.",
    "code": null,
    "answer": false,
    "why": "Ahí sonaría en cada recomposición, muchas veces. Dentro de LaunchedEffect(form.enviado) solo se ejecuta cuando esa clave cambia a true, es decir, una vez por envío.",
-   "topic": "10"
+   "topic": "s10"
   },
   {
-   "n": 98,
+   "n": 118,
    "type": "match",
    "text": "Une cada función de Multimedia.kt con lo que hace.",
    "left": [
@@ -1385,25 +1569,892 @@
    },
    "code": null,
    "why": "archivoFoto da la ruta; recortarCuadrado procesa; guardarComoJpeg convierte y guarda; cargarFoto recupera la foto para la ficha y para la tarjeta de la lista; reproducirSonido usa MediaPlayer y lo libera. La foto no se sube a ningún sitio: se queda en filesDir del móvil.",
-   "topic": "10"
+   "topic": "s10"
   },
   {
-   "n": 99,
+   "n": 119,
    "type": "vf",
    "text": "La animación del aviso de urgencia usa animateFloatAsState con tween(800), que se ejecuta una sola vez.",
    "code": null,
    "answer": false,
    "why": "Usa rememberInfiniteTransition con infiniteRepeatable(tween(800), RepeatMode.Reverse): la transparencia va y vuelve sin parar mientras se ve el aviso. animateFloatAsState terminaría en el valor final.",
-   "topic": "10"
+   "topic": "s10"
   },
   {
-   "n": 100,
+   "n": 120,
    "type": "vf",
    "text": "En Logcat, Log.d es un mensaje de depuración y Log.e, uno de error; el filtro tag~:^CentroAcogida$ usa una expresión regular para ver solo los mensajes cuya etiqueta es exactamente «CentroAcogida».",
    "code": null,
    "answer": true,
    "why": "d significa debug e, error. Con tag:CentroAcogida saldrían también mensajes del sistema cuya etiqueta contiene ese texto (por ejemplo, los de memoria); con tag~: y ^…$ se exige coincidencia exacta. El APK de depuración está en app/build/outputs/apk/debug y la versión release va firmada y optimizada; para Google Play se sube un AAB.",
-   "topic": "11"
+   "topic": "s11"
+  },
+  {
+   "n": 121,
+   "type": "vf",
+   "text": "La batería, la pantalla pequeña y de muchos tamaños, la poca memoria, la red que puede faltar y la recreación al girar son limitaciones del móvil que condicionan cómo se programa una app.",
+   "code": null,
+   "answer": true,
+   "why": "Cada limitación tiene una consecuencia: evitar trabajo innecesario en segundo plano (batería), adaptar la interfaz (pantallas), aceptar que el sistema puede cerrar la app (memoria), funcionar sin conexión o avisar (red) y guardar el estado (giro). Son las razones de fondo de muchas decisiones del proyecto.",
+   "topic": "u1"
+  },
+  {
+   "n": 122,
+   "type": "match",
+   "text": "Une cada tipo de app con cómo se hace y una tecnología de ejemplo.",
+   "left": [
+    "Nativa",
+    "Multiplataforma",
+    "Web o PWA",
+    "Kotlin y Compose",
+    "Flutter"
+   ],
+   "right": [
+    {
+     "letter": "a",
+     "text": "Un solo código para Android e iOS, con widgets propios"
+    },
+    {
+     "letter": "b",
+     "text": "Web adaptada al móvil que se puede instalar, con acceso limitado al dispositivo"
+    },
+    {
+     "letter": "c",
+     "text": "Herramientas de cada sistema: mejor rendimiento y acceso completo"
+    },
+    {
+     "letter": "d",
+     "text": "La opción nativa de Android"
+    },
+    {
+     "letter": "e",
+     "text": "La opción multiplataforma más usada en el módulo"
+    },
+    {
+     "letter": "f",
+     "text": "Un lenguaje de consultas de bases de datos"
+    }
+   ],
+   "answer": {
+    "1": "c",
+    "2": "a",
+    "3": "b",
+    "4": "d",
+    "5": "e"
+   },
+   "code": null,
+   "why": "La nativa se escribe con las herramientas de cada sistema (Kotlin y Compose en Android, Swift en iOS); la multiplataforma, una vez para varios (Flutter, React Native, Kotlin Multiplatform); la web o PWA es una web adaptada que se instala y tiene acceso limitado al dispositivo. La f no tiene nada que ver.",
+   "topic": "u1"
+  },
+  {
+   "n": 123,
+   "type": "vf",
+   "text": "Android se organiza en dos capas: el kernel de Linux y las apps; no hay ninguna capa intermedia.",
+   "code": null,
+   "answer": false,
+   "why": "Tiene cuatro capas: kernel de Linux, librerías y entorno de ejecución ART, framework de Android y apps. Por eso una app usa el framework (actividades, sensores) y nunca habla con el hardware directamente.",
+   "topic": "u1"
+  },
+  {
+   "n": 124,
+   "type": "vf",
+   "text": "compileSdk y targetSdk son siempre el mismo número en un proyecto.",
+   "code": null,
+   "answer": false,
+   "why": "Son tres valores distintos: minSdk (mínimo para instalar), compileSdk (con el que se compila y del que se pueden usar APIs) y targetSdk (para el que está probada la app). Pueden y suelen ser distintos.",
+   "topic": "u1"
+  },
+  {
+   "n": 125,
+   "type": "vf",
+   "text": "Los textos se ponen en sp y no en dp porque los sp, además de medirse igual a la vista en cualquier pantalla, crecen o encogen con el tamaño de letra que la persona elige en los ajustes.",
+   "code": null,
+   "answer": true,
+   "why": "Los dp son la unidad de tamaños y márgenes; los sp son la de los textos y respetan la accesibilidad. Si los textos se pusieran en dp, quien suba el tamaño de letra del sistema no vería la app más grande.",
+   "topic": "u1"
+  },
+  {
+   "n": 126,
+   "type": "vf",
+   "text": "Las carpetas de recursos con sufijo, como values-es o values-night, son versiones alternativas del mismo recurso que Android elige sola según el dispositivo.",
+   "code": null,
+   "answer": true,
+   "why": "values-es tiene los textos en español; values-night, los colores del modo oscuro; drawable-xxhdpi, las imágenes para pantallas de mucha densidad. No hay código que decida: el sistema resuelve la variante que toca. Si no existe la variante, se usa la de values.",
+   "topic": "u1"
+  },
+  {
+   "n": 127,
+   "type": "vf",
+   "text": "AndroidManifest.xml guarda los recursos (imágenes y textos) y la carpeta res la identidad de la app.",
+   "code": null,
+   "answer": false,
+   "why": "Está al revés: el manifiesto guarda la identidad (nombre, actividad principal, permisos) y res los recursos, a los que se accede desde el código con R.drawable, R.raw o R.string.",
+   "topic": "u1"
+  },
+  {
+   "n": 128,
+   "type": "vf",
+   "text": "En un proyecto Android, el código Kotlin va en app/src/main/java (o kotlin), los recursos en app/src/main/res, el manifiesto en app/src/main/AndroidManifest.xml y la configuración de dependencias en los archivos de Gradle.",
+   "code": null,
+   "answer": true,
+   "why": "Esa es la estructura que se crea al abrir un proyecto. El paquete de la app (por ejemplo com.example.centroacogida) se corresponde con carpetas dentro de java. Los archivos nuevos se crean con clic derecho en el paquete, y el manifiesto y res están un nivel por encima.",
+   "topic": "u1"
+  },
+  {
+   "n": 129,
+   "type": "vf",
+   "text": "Todos los permisos que se declaran en el manifiesto se conceden automáticamente al instalar la app.",
+   "code": null,
+   "answer": false,
+   "why": "Solo los normales (INTERNET, por ejemplo) se conceden al instalar. Los peligrosos (CAMERA, ACCESS_FINE_LOCATION, BLUETOOTH_SCAN desde Android 12) hay que pedirlos además mientras se usa la app, y la persona puede concederlos, concederlos solo esta vez o denegarlos.",
+   "topic": "u1"
+  },
+  {
+   "n": 130,
+   "type": "vf",
+   "text": "Un AVD es un dispositivo virtual; si el emulador no arranca o va muy lento, suele faltar la virtualización (Intel VT-x o AMD-V) en la BIOS o UEFI.",
+   "code": null,
+   "answer": true,
+   "why": "El AVD se crea en Device Manager, con una imagen de sistema de un nivel de API igual o mayor que el minSdk. Sin virtualización, la CPU del ordenador no puede acelerar el emulador y este se vuelve inutilizable o no arranca.",
+   "topic": "u1"
+  },
+  {
+   "n": 131,
+   "type": "vf",
+   "text": "Logcat solo muestra los mensajes que escribe la app con Log.d; los errores del sistema no aparecen.",
+   "code": null,
+   "answer": false,
+   "why": "Logcat muestra los mensajes del sistema y de la app, incluidos los errores. Una FATAL EXCEPTION con la traza de un cierre de la app aparece ahí, y es lo primero que hay que mirar.",
+   "topic": "u1"
+  },
+  {
+   "n": 132,
+   "type": "vf",
+   "text": "Una app nativa de Android puede acceder a todos los sensores y a la cámara con el mejor rendimiento, mientras que una multiplataforma comparte casi todo el código entre Android e iOS a cambio de que lo específico llegue más tarde o haya que hacerlo aparte.",
+   "code": null,
+   "answer": true,
+   "why": "Por eso, para una app solo de Android que usa sensores y cámara, lo razonable es Kotlin y Compose; para una app sencilla que tiene que estar en Android y en iPhone con un equipo pequeño, una multiplataforma como Flutter. La elección depende del alcance y del equipo.",
+   "topic": "u1"
+  },
+  {
+   "n": 133,
+   "type": "vf",
+   "text": "val declara una referencia que no se puede reasignar; var, una que sí. En un data class, los campos suelen ser val porque el estado se cambia creando copias con copy.",
+   "code": null,
+   "answer": true,
+   "why": "val no significa que el objeto sea inmutable: si es una lista mutable, su contenido puede cambiar, pero la variable no puede apuntar a otra lista. En Compose y en los estados (AcogidaUiState, FormularioUiState) se usan val y copy para que cada cambio produzca un objeto nuevo.",
+   "topic": "u2"
+  },
+  {
+   "n": 134,
+   "type": "vf",
+   "text": "En Kotlin, el compilador trata igual una variable de tipo Int? y una de tipo Int.",
+   "code": null,
+   "answer": false,
+   "why": "Son tipos distintos: con Int? el valor puede ser null y el compilador obliga a tratarlo (?., ?: o comprobar), mientras que con Int se puede usar directamente. Esa diferencia evita la mayoría de los NullPointerException.",
+   "topic": "u2"
+  },
+  {
+   "n": 135,
+   "type": "vf",
+   "text": "La llamada segura ?. devuelve null en lugar de fallar si el valor es null, y el operador Elvis ?: da un valor alternativo: buscado?.nombre ?: \"Desconocido\".",
+   "code": null,
+   "answer": true,
+   "why": "Así se evita el !! (que lanza NullPointerException). En el detalle del proyecto, animal?.nombre ?: \"Animal no encontrado\" trata el caso de un id que no existe; dentro del else, Kotlin ya sabe que animal no es null y permite usar animal.nombre sin ?.",
+   "topic": "u2"
+  },
+  {
+   "n": 136,
+   "type": "vf",
+   "text": "copy sustituye el objeto original, así que después de animal.copy(edad = 4) la variable animal ya tiene la nueva edad.",
+   "code": null,
+   "answer": false,
+   "why": "copy devuelve un objeto nuevo y no toca el original. Si no se guarda el resultado (val nuevo = animal.copy(edad = 4)), el cambio se pierde; animal sigue con su edad. Esa inmutabilidad es la que usa Compose.",
+   "topic": "u2"
+  },
+  {
+   "n": 137,
+   "type": "vf",
+   "text": "Dos instancias de una clase normal con los mismos datos son iguales con ==, igual que en una data class.",
+   "code": null,
+   "answer": false,
+   "why": "En una clase normal, == usa equals, que por defecto compara referencias: solo son iguales si son el mismo objeto. La data class genera equals con los datos, y por eso dos Animal con los mismos valores son iguales. Esa es la diferencia que se pregunta en el repaso.",
+   "topic": "u2"
+  },
+  {
+   "n": 138,
+   "type": "vf",
+   "text": "map devuelve una lista nueva con el resultado de aplicar la lambda a cada elemento, sin modificar la lista original.",
+   "code": null,
+   "answer": true,
+   "why": "Como filter y find, map es una función de orden superior que no cambia la colección de partida. animales.map { it.nombre } devuelve List<String>. Encadenar filter y map es lo habitual: primero se elige qué elementos y después se transforman.",
+   "topic": "u2"
+  },
+  {
+   "n": 139,
+   "type": "vf",
+   "text": "listOf y mutableListOf son lo mismo: las dos permiten añadir y quitar elementos.",
+   "code": null,
+   "answer": false,
+   "why": "listOf crea una lista de solo lectura, sin add ni remove: para cambiarla hay que crear otra (con map, filter o plus). mutableListOf sí permite cambiar la lista, y es lo que no conviene hacer si la lista es estado de la interfaz.",
+   "topic": "u2"
+  },
+  {
+   "n": 140,
+   "type": "vf",
+   "text": "En una lambda con un solo parámetro, Kotlin permite llamarlo it: animales.filter { it.urgente }.",
+   "code": null,
+   "answer": true,
+   "why": "it es el nombre implícito del único parámetro. Si hay más de uno o se quiere un nombre claro, se declara: { animal -> animal.urgente }. En el proyecto aparece en filter, find, items(key = { it.id }) y en las lambdas de los botones.",
+   "topic": "u2"
+  },
+  {
+   "n": 141,
+   "type": "vf",
+   "text": "when solo funciona como sentencia: no puede devolver un valor ni asignarse a una variable.",
+   "code": null,
+   "answer": false,
+   "why": "when es una expresión: puede devolver un valor, como el if. val texto = when (estado) { … } es válido. Como sentencia también se usa cuando lo que hace cada rama es ejecutar código.",
+   "topic": "u2"
+  },
+  {
+   "n": 142,
+   "type": "vf",
+   "text": "Las plantillas de cadena permiten meter expresiones en un texto con $nombre o ${calculo()}, y solo funcionan dentro de comillas dobles.",
+   "code": null,
+   "answer": true,
+   "why": "Log.d(\"Repaso\", \"Urgentes: ${urgentes.size}, id 2: $nombre\") es un ejemplo del proyecto. Con comillas dobles se evalúa la expresión; con comillas simples, no. Para una operación o una propiedad compuesta hacen falta las llaves.",
+   "topic": "u2"
+  },
+  {
+   "n": 143,
+   "type": "vf",
+   "text": "Un parámetro con valor por defecto se puede omitir en la llamada, y los argumentos con nombre permiten pasarlos en cualquier orden.",
+   "code": null,
+   "answer": true,
+   "why": "Animal(1, \"Luna\", \"Perro\", 3, R.drawable.ic_launcher_foreground, urgente = true) omite descripcion y nombra urgente. copy(edad = 4) usa el nombre para cambiar un solo campo. Los valores por defecto son también los que permiten que un JSON incompleto se convierta en Animal.",
+   "topic": "u2"
+  },
+  {
+   "n": 144,
+   "type": "vf",
+   "text": "launch devuelve el resultado de la corrutina para poder usarlo después.",
+   "code": null,
+   "answer": false,
+   "why": "launch no devuelve resultado: es para lanzar trabajo y olvidarse. El que devuelve un resultado es async, que da un Deferred del que se obtiene el valor con await().",
+   "topic": "u2"
+  },
+  {
+   "n": 145,
+   "type": "vf",
+   "text": "Un Flow emite valores a lo largo del tiempo y no tiene un valor actual; un StateFlow siempre tiene uno, y es lo que la interfaz lee con collectAsState().",
+   "code": null,
+   "answer": true,
+   "why": "El DAO de Room devuelve un Flow, que emite una lista cada vez que cambia la tabla; stateIn lo convierte en StateFlow con un valor inicial (emptyList) para que la pantalla siempre tenga algo que mostrar. uiState también es un StateFlow creado con MutableStateFlow.",
+   "topic": "u2"
+  },
+  {
+   "n": 146,
+   "type": "vf",
+   "text": "finally se ejecuta siempre, tanto si el try termina bien como si se lanza una excepción capturada por el catch.",
+   "code": null,
+   "answer": true,
+   "why": "Por eso se usa para dejar las cosas en su sitio: quitar la barra de progreso (cargando = false) o liberar un recurso. Si la excepción no se captura, el finally también se ejecuta antes de que la app se cierre.",
+   "topic": "u2"
+  },
+  {
+   "n": 147,
+   "type": "vf",
+   "text": "Un composable es una función marcada con @Composable que describe una parte de la interfaz a partir de los datos que recibe; no devuelve un objeto de interfaz, sino que emite la descripción.",
+   "code": null,
+   "answer": true,
+   "why": "Compose ejecuta esas funciones y construye el árbol de la interfaz. Por eso se pueden componer unas dentro de otras (TarjetaAnimal dentro de la cuadrícula) y pasarles datos y lambdas. Un composable no debe tener efectos secundarios: solo describir.",
+   "topic": "u3"
+  },
+  {
+   "n": 148,
+   "type": "vf",
+   "text": "La recomposición vuelve a ejecutar toda la app desde el principio cada vez que cambia un dato.",
+   "code": null,
+   "answer": false,
+   "why": "Recompone solo los composables que leen el estado que ha cambiado, y Compose se salta los que no dependen de él. Si se recompusiera todo, la interfaz sería lenta y el estado se perdería.",
+   "topic": "u3"
+  },
+  {
+   "n": 149,
+   "type": "match",
+   "text": "Une cada forma de guardar un valor con lo que aguanta.",
+   "left": [
+    "remember",
+    "rememberSaveable",
+    "ViewModel",
+    "Base de datos Room",
+    "Archivo en filesDir"
+   ],
+   "right": [
+    {
+     "letter": "a",
+     "text": "Sobrevive a la recomposición, pero no al giro"
+    },
+    {
+     "letter": "b",
+     "text": "Sobrevive al giro porque se guarda en el Bundle"
+    },
+    {
+     "letter": "c",
+     "text": "Sobrevive al giro y lo comparten todas las pantallas, pero no cerrar la app"
+    },
+    {
+     "letter": "d",
+     "text": "Sobrevive a cerrar la app: está en disco"
+    },
+    {
+     "letter": "e",
+     "text": "Guarda un archivo, por ejemplo la foto de un animal"
+    },
+    {
+     "letter": "f",
+     "text": "Sobrevive a desinstalar la app"
+    }
+   ],
+   "answer": {
+    "1": "a",
+    "2": "b",
+    "3": "c",
+    "4": "d",
+    "5": "e"
+   },
+   "code": null,
+   "why": "remember vive en la composición; rememberSaveable, en el Bundle; el ViewModel, en el ViewModelStore de la actividad; Room y los archivos, en el almacenamiento del móvil. Al desinstalar se borran los datos de la app, así que la f no es cierta.",
+   "topic": "u3"
+  },
+  {
+   "n": 150,
+   "type": "vf",
+   "text": "En un Modifier, el orden de las llamadas importa: padding(16.dp).background(rojo) pinta el fondo solo en la zona interior, mientras que background(rojo).padding(16.dp) pinta también el relleno.",
+   "code": null,
+   "answer": true,
+   "why": "Cada Modifier envuelve al siguiente, como capas. El padding aplicado antes del background reduce el área que este pinta; al revés, el fondo cubre todo y el contenido queda separado. Por eso los modificadores se leen de izquierda a derecha como una cadena de envoltorios.",
+   "topic": "u3"
+  },
+  {
+   "n": 151,
+   "type": "vf",
+   "text": "Modifier.padding(innerPadding) en el contenido del Scaffold deja el hueco de la barra superior; sin él, la lista quedaría debajo de la TopAppBar.",
+   "code": null,
+   "answer": true,
+   "why": "Scaffold entrega en su lambda el innerPadding, que es el espacio ocupado por las barras. Aplicarlo al contenido evita que la primera tarjeta quede tapada por la barra. Es uno de los detalles que se comprueban al revisar la pantalla de lista.",
+   "topic": "u3"
+  },
+  {
+   "n": 152,
+   "type": "vf",
+   "text": "LazyColumn solo compone y dibuja los elementos visibles (y un poco más), mientras que Column compone todos de una vez; por eso las listas largas van en LazyColumn o LazyVerticalGrid.",
+   "code": null,
+   "answer": true,
+   "why": "Con muchos elementos, una Column gastaría memoria y tiempo en crear todos aunque no se vean. Las versiones Lazy reciclan y crean a medida que se desplazan. Dentro se usa items(...) con key para identificar cada fila.",
+   "topic": "u3"
+  },
+  {
+   "n": 153,
+   "type": "vf",
+   "text": "MaterialTheme solo define los colores; los tamaños de letra se escriben a mano en cada composable.",
+   "code": null,
+   "answer": false,
+   "why": "MaterialTheme agrupa typography, colorScheme y shapes. Leer MaterialTheme.typography.titleLarge o colorScheme.error hace que la app siga el tema: cambiar el tema cambia toda la app sin tocar cada pantalla.",
+   "topic": "u3"
+  },
+  {
+   "n": 154,
+   "type": "vf",
+   "text": "TopAppBar de Material 3 es experimental y hay que anotar el composable con @OptIn(ExperimentalMaterial3Api::class) para poder usarla.",
+   "code": null,
+   "answer": true,
+   "why": "El compilador lo exige porque la API puede cambiar entre versiones de Material 3. El aviso dice que es experimental y sugiere la anotación; sin ella, no compila. Aparece en PantallaLista, PantallaDetalle, PantallaSolicitud y PantallaSolicitudes.",
+   "topic": "u3"
+  },
+  {
+   "n": 155,
+   "type": "vf",
+   "text": "Un Switch es un componente controlado: su estado se pasa en checked y los cambios se avisan con onCheckedChange, de modo que el estado real vive fuera del componente.",
+   "code": null,
+   "answer": true,
+   "why": "Switch(checked = uiState.soloUrgentes, onCheckedChange = onCambiarUrgentes) no guarda nada por dentro: muestra el valor recibido y avisa al pulsar. Si el ViewModel no actualiza el estado, el interruptor vuelve a su sitio. Es el mismo patrón que OutlinedTextField con value y onValueChange.",
+   "topic": "u3"
+  },
+  {
+   "n": 156,
+   "type": "vf",
+   "text": "OutlinedTextField guarda el texto por dentro, así que no hace falta pasarle value.",
+   "code": null,
+   "answer": false,
+   "why": "Es un componente controlado: recibe value y avisa con onValueChange, y el estado lo guarda el ViewModel. Si no se le devuelve el texto nuevo, el campo no cambia al escribir.",
+   "topic": "u3"
+  },
+  {
+   "n": 157,
+   "type": "vf",
+   "text": "En el flujo unidireccional de datos, el estado baja desde el ViewModel a las pantallas y los eventos suben desde las pantallas al ViewModel mediante lambdas.",
+   "code": null,
+   "answer": true,
+   "why": "Las pantallas no conocen el ViewModel ni el NavHost: reciben datos y funciones. Eso hace que cada cosa esté en un solo sitio (estado en el ViewModel, navegación en AcogidaApp) y que las pantallas se puedan previsualizar con un estado inventado.",
+   "topic": "u3"
+  },
+  {
+   "n": 158,
+   "type": "vf",
+   "text": "@Preview necesita un emulador en marcha para dibujar la vista previa.",
+   "code": null,
+   "answer": false,
+   "why": "No hace falta emulador: el editor de Android Studio ejecuta la función y dibuja la interfaz en Split o Design. Con widthDp y heightDp se simulan tamaños, lo que permite ver la versión de tableta sin instalar nada.",
+   "topic": "u3"
+  },
+  {
+   "n": 159,
+   "type": "vf",
+   "text": "Navigation Compose usa rememberNavController, un NavHost con startDestination y un composable por destino; los argumentos se declaran con navArgument y se leen de entrada.arguments.",
+   "code": null,
+   "answer": true,
+   "why": "Cada destino tiene una ruta («lista», «detalle/{animalId}», «solicitud/{animalId}», «solicitudes»). navigate cambia de pantalla apilando, y popBackStack desapila. El tipo del argumento (NavType.IntType) hace que getInt devuelva un Int.",
+   "topic": "u3"
+  },
+  {
+   "n": 160,
+   "type": "match",
+   "text": "Une cada composable con el uso que tiene en el proyecto.",
+   "left": [
+    "Card",
+    "LazyVerticalGrid",
+    "LinearProgressIndicator",
+    "IconButton",
+    "OutlinedButton"
+   ],
+   "right": [
+    {
+     "letter": "a",
+     "text": "Barra fina que se ve mientras se carga la lista"
+    },
+    {
+     "letter": "b",
+     "text": "Contenedor con relieve para la tarjeta de cada animal"
+    },
+    {
+     "letter": "c",
+     "text": "Botón con icono, como el de recargar o la flecha de volver"
+    },
+    {
+     "letter": "d",
+     "text": "Cuadrícula adaptativa de la lista"
+    },
+    {
+     "letter": "e",
+     "text": "Botón con borde, como el de hacer la foto o la distancia"
+    },
+    {
+     "letter": "f",
+     "text": "Cuadro de texto para escribir el nombre"
+    }
+   ],
+   "answer": {
+    "1": "b",
+    "2": "d",
+    "3": "a",
+    "4": "c",
+    "5": "e"
+   },
+   "code": null,
+   "why": "Card agrupa el contenido de una tarjeta; LazyVerticalGrid muestra la cuadrícula; LinearProgressIndicator indica la carga; IconButton es un botón con icono; OutlinedButton es un botón con borde. El cuadro de texto es OutlinedTextField, no OutlinedButton.",
+   "topic": "u3"
+  },
+  {
+   "n": 161,
+   "type": "vf",
+   "text": "Para guardar unos pocos valores sueltos de clave y valor (el último filtro, el modo oscuro) se usa DataStore; para datos con estructura y muchas filas que se consultan, Room.",
+   "code": null,
+   "answer": true,
+   "why": "DataStore sustituye a SharedPreferences y guarda un flujo de pares clave-valor, sin tablas ni consultas. Room, sobre SQLite, permite entidades, relaciones y consultas SQL. Elegir mal obliga a reinventar consultas o a cargar archivos enteros para leer un dato.",
+   "topic": "u4"
+  },
+  {
+   "n": 162,
+   "type": "vf",
+   "text": "Room ejecuta las consultas sin comprobarlas hasta el momento de ejecutarlas, como SQLite en crudo.",
+   "code": null,
+   "answer": false,
+   "why": "Room las comprueba al compilar, contra el esquema de las entidades: un nombre de tabla o de columna mal escrito no compila. Esa es una de sus ventajas frente a usar SQLite a mano.",
+   "topic": "u4"
+  },
+  {
+   "n": 163,
+   "type": "vf",
+   "text": "WhileSubscribed(5_000) hace que la consulta siga activa siempre, aunque no haya ninguna pantalla leyéndola.",
+   "code": [
+    "val solicitudes: StateFlow<List<Solicitud>> = dao.todas()",
+    "    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())"
+   ],
+   "answer": false,
+   "why": "Hace justo lo contrario: deja de escuchar cinco segundos después de que se vaya el último suscriptor, y si no hay ninguno, no consulta. El margen evita cortar y reabrir la consulta al girar.",
+   "topic": "u4"
+  },
+  {
+   "n": 164,
+   "type": "match",
+   "text": "Une cada tarea con la herramienta de segundo plano adecuada.",
+   "left": [
+    "Cargar la lista al abrir la pantalla",
+    "Recordar mañana una solicitud pendiente aunque se cierre la app",
+    "Una audioguía que sigue sonando con la pantalla apagada",
+    "Trabajo que debe repetirse con el móvil en reposo",
+    "Insertar una fila en Room"
+   ],
+   "right": [
+    {
+     "letter": "a",
+     "text": "Una corrutina del ViewModel (viewModelScope)"
+    },
+    {
+     "letter": "b",
+     "text": "WorkManager, que sobrevive al cierre y al reinicio"
+    },
+    {
+     "letter": "c",
+     "text": "Un servicio en primer plano, con notificación visible"
+    },
+    {
+     "letter": "d",
+     "text": "WorkManager con restricciones (por ejemplo, cargando)"
+    },
+    {
+     "letter": "e",
+     "text": "Una corrutina con dao.insertar dentro de viewModelScope.launch"
+    },
+    {
+     "letter": "f",
+     "text": "Un hilo nuevo creado a mano en cada pulsación"
+    }
+   ],
+   "answer": {
+    "1": "a",
+    "2": "b",
+    "3": "c",
+    "4": "d",
+    "5": "e"
+   },
+   "code": null,
+   "why": "Lo que dura mientras se usa la pantalla va en una corrutina; lo que tiene que ocurrir aunque se cierre la app, en WorkManager; lo largo y visible para la persona, en un servicio en primer plano. La f no se usa: crear hilos a mano pierde la cancelación y el ciclo de vida.",
+   "topic": "u4"
+  },
+  {
+   "n": 165,
+   "type": "vf",
+   "text": "Ante un permiso peligroso, la persona puede concederlo, concederlo solo esta vez o denegarlo, y la app tiene que funcionar en los tres casos.",
+   "code": null,
+   "answer": true,
+   "why": "La app no puede obligar a concederlo. Si se deniega, tiene que explicar qué función no estará disponible y seguir con el resto (como con la cámara y la ubicación en el proyecto). Si se concede solo esta vez, al cerrar la app vuelve a preguntar.",
+   "topic": "u4"
+  },
+  {
+   "n": 166,
+   "type": "vf",
+   "text": "Para hablar con un servicio web hacen falta el permiso INTERNET y una biblioteca como Retrofit; HTTPS se usa porque el tráfico va cifrado.",
+   "code": null,
+   "answer": true,
+   "why": "Retrofit genera las peticiones a partir de una interfaz con anotaciones (@GET, @POST) y convierte la respuesta (normalmente JSON) con un conversor. HTTPS evita que cualquiera en la red lea o modifique lo que viaja. Sin el permiso, la petición falla con SecurityException.",
+   "topic": "u4"
+  },
+  {
+   "n": 167,
+   "type": "vf",
+   "text": "El APK es el paquete que se instala en el móvil y el AAB el que se sube a Google Play; la versión debug sirve para probar y la release va optimizada y firmada con la clave propia.",
+   "code": null,
+   "answer": true,
+   "why": "debug se firma con una clave de prueba y permite depurar; release está optimizada (minify, ofuscación) y firmada para publicar. Google Play exige AAB y genera los APK por dispositivo. En el proyecto se genera el APK de depuración con Build > Generate APKs.",
+   "topic": "u4"
+  },
+  {
+   "n": 168,
+   "type": "vf",
+   "text": "Un sensor se registra con registerListener y se quita con unregisterListener; si se deja registrado al salir de la pantalla, sigue consumiendo batería.",
+   "code": null,
+   "answer": true,
+   "why": "En el proyecto, DisposableEffect registra el acelerómetro al entrar y lo quita en onDispose. SENSOR_DELAY_UI es la frecuencia adecuada para la interfaz: más rápida gasta más. Antes de registrar hay que comprobar que el sensor existe (getDefaultSensor puede devolver null).",
+   "topic": "u4"
+  },
+  {
+   "n": 169,
+   "type": "match",
+   "text": "Une cada tecnología inalámbrica con su uso y sus permisos.",
+   "left": [
+    "NFC",
+    "Bluetooth de baja energía (BLE)",
+    "BLUETOOTH_SCAN",
+    "BLUETOOTH_CONNECT",
+    "Wi-Fi"
+   ],
+   "right": [
+    {
+     "letter": "a",
+     "text": "Buscar dispositivos Bluetooth desde Android 12"
+    },
+    {
+     "letter": "b",
+     "text": "Acercar el móvil a una etiqueta a unos 4 cm, sin emparejar"
+    },
+    {
+     "letter": "c",
+     "text": "Conectarse a un dispositivo Bluetooth desde Android 12"
+    },
+    {
+     "letter": "d",
+     "text": "Enviar pocos datos de vez en cuando a unos metros, emparejando una vez"
+    },
+    {
+     "letter": "e",
+     "text": "Conexión a la red local, sin permisos de Bluetooth"
+    },
+    {
+     "letter": "f",
+     "text": "Leer la huella dactilar"
+    }
+   ],
+   "answer": {
+    "1": "b",
+    "2": "d",
+    "3": "a",
+    "4": "c",
+    "5": "e"
+   },
+   "code": null,
+   "why": "NFC es para muy corta distancia y sin emparejar; BLE para pocos datos y bajo consumo; desde Android 12, Bluetooth pide BLUETOOTH_SCAN y BLUETOOTH_CONNECT (peligrosos). Wi-Fi no necesita permisos de Bluetooth. La f es biometría, no una tecnología de conexión.",
+   "topic": "u4"
+  },
+  {
+   "n": 170,
+   "type": "vf",
+   "text": "Si el GPS está desactivado, obtenerUbicacion usa el proveedor de red aunque también esté apagado.",
+   "code": null,
+   "answer": false,
+   "why": "Solo usa el de red si está activado. Si ninguno de los dos lo está, la función devuelve null y la app avisa de que hay que activar la ubicación. No inventa una posición.",
+   "topic": "u4"
+  },
+  {
+   "n": 171,
+   "type": "vf",
+   "text": "Un servicio en primer plano tiene que mostrar una notificación visible, porque la persona debe saber que hay algo en marcha aunque no esté mirando la app.",
+   "code": null,
+   "answer": true,
+   "why": "Es la contrapartida a poder seguir funcionando en segundo plano: música, una audioguía, una grabación. WorkManager no necesita notificación porque su trabajo no es continuo ni interactivo. Una corrutina del ViewModel ni siquiera sobrevive a la pantalla.",
+   "topic": "u4"
+  },
+  {
+   "n": 172,
+   "type": "vf",
+   "text": "Al girar la pantalla, la actividad se destruye y se vuelve a crear; lo que esté en el Bundle (onSaveInstanceState o rememberSaveable) se recupera en la nueva.",
+   "code": null,
+   "answer": true,
+   "why": "Por eso el estado importante se guarda en el ViewModel (que sobrevive) o en el Bundle (rememberSaveable). El Bundle es para datos pequeños y serializables; una lista grande o una foto irían al ViewModel, a Room o a un archivo.",
+   "topic": "u4"
+  },
+  {
+   "n": 173,
+   "type": "vf",
+   "text": "En modo avión, una petición HTTP lanza una excepción de resolución de nombres; si el código la captura, la app puede seguir mostrando los datos que ya tenía y avisar de que no se actualizan.",
+   "code": null,
+   "answer": true,
+   "why": "Es lo que hace cargarAnimales(): el catch recibe UnknownHostException (u otra), escribe en Logcat con Log.e y pone un aviso, sin tocar la lista. Así la app no depende de la red para funcionar. Un buen diseño siempre prevé el caso sin conexión.",
+   "topic": "u4"
+  },
+  {
+   "n": 174,
+   "type": "vf",
+   "text": "En SQLite los datos se guardan en archivos JSON que la app lee enteros cada vez.",
+   "code": null,
+   "answer": false,
+   "why": "SQLite es una base de datos relacional: guarda tablas con filas y columnas y se consulta con SQL. Room la envuelve para comprobar el esquema y convertir las filas en objetos (List<Solicitud>).",
+   "topic": "u4"
+  },
+  {
+   "n": 175,
+   "type": "vf",
+   "text": "Si una app necesita descargar datos cada hora aunque esté cerrada, lo adecuado es WorkManager con una restricción de red, no una corrutina del ViewModel.",
+   "code": null,
+   "answer": true,
+   "why": "WorkManager garantiza que el trabajo se ejecute aunque la app se cierre o el móvil se reinicie, y permite condiciones (red disponible, cargando). Una corrutina del ViewModel desaparece con la pantalla, y un servicio en primer plano obligaría a una notificación permanente sin necesidad.",
+   "topic": "u4"
+  },
+  {
+   "n": 176,
+   "type": "vf",
+   "text": "Una foto se guarda en JPEG (o WebP con pérdida) porque la compresión con pérdida apenas se nota y ocupa mucho menos; un icono con fondo transparente, en PNG o WebP sin pérdida.",
+   "code": null,
+   "answer": true,
+   "why": "El JPEG no admite transparencia y está pensado para imágenes con muchos tonos; el PNG la admite y conserva bordes nítidos, ideal para iconos y capturas de interfaz. WebP puede hacer las dos cosas según cómo se comprima.",
+   "topic": "u5"
+  },
+  {
+   "n": 177,
+   "type": "vf",
+   "text": "El códec y el contenedor son lo mismo: un archivo MP4 siempre lleva vídeo H.264.",
+   "code": null,
+   "answer": false,
+   "why": "El contenedor (MP4, WebM) agrupa las pistas y el códec (H.264, VP9, AAC) dice cómo está comprimida cada una. Un MP4 puede llevar distintos códecs; por eso un reproductor puede abrir el archivo y no poder decodificar una pista.",
+   "topic": "u5"
+  },
+  {
+   "n": 178,
+   "type": "vf",
+   "text": "SoundPool es para efectos cortos que tienen que sonar al instante, varias veces y a la vez; MediaPlayer (o Media3) para audio largo y vídeo.",
+   "code": null,
+   "answer": true,
+   "why": "SoundPool carga los sonidos en memoria y los dispara con baja latencia, perfecto para clics o avisos; para una canción o un vídeo hace falta un reproductor con estado, buffering y controles. En el proyecto, al enviar la solicitud se reproduce R.raw.adoptado con MediaPlayer.",
+   "topic": "u5"
+  },
+  {
+   "n": 179,
+   "type": "vf",
+   "text": "Bitmap.compress con calidad 100 en JPEG guarda la imagen sin ninguna pérdida.",
+   "code": null,
+   "answer": false,
+   "why": "JPEG siempre comprime con pérdida, aunque con 100 sea mínima; la calidad 100 solo hace el archivo más grande. Sin pérdida serían PNG o WebP sin pérdida, que ignoran el parámetro de calidad.",
+   "topic": "u5"
+  },
+  {
+   "n": 180,
+   "type": "vf",
+   "text": "rememberInfiniteTransition permite animar un valor sin fin, y con infiniteRepeatable(tween(800), RepeatMode.Reverse) el valor va y vuelve cada 800 ms.",
+   "code": null,
+   "answer": true,
+   "why": "Es la animación del aviso «Adopción urgente»: la transparencia baja de 1 a 0,3 y vuelve. RepeatMode.Restart empezaría de nuevo desde el valor inicial; Reverse hace el camino de vuelta. La animación debe usarse con moderación y respetar la accesibilidad.",
+   "topic": "u5"
+  },
+  {
+   "n": 181,
+   "type": "vf",
+   "text": "Un APK de depuración se puede instalar arrastrándolo al emulador; antes conviene desinstalar la app para comprobar que se está probando el APK y no lo que dejó Android Studio.",
+   "code": null,
+   "answer": true,
+   "why": "Al arrastrar el archivo, el emulador lo instala como si fuera un móvil. Si no se desinstala antes, puede quedar la versión instalada por Run y no se sabe qué se está probando. Sin pulsar Run: eso volvería a instalar la app desde Android Studio.",
+   "topic": "u5"
+  },
+  {
+   "n": 182,
+   "type": "vf",
+   "text": "En DOCUMENTACION.md, «Qué hace» y «Cómo se usa» son para quien usa la app, y «Cómo se compila e instala», «Permisos que pide y para qué» y «Pruebas», para quien la mantiene o la revisa.",
+   "code": null,
+   "answer": true,
+   "why": "La documentación tiene dos públicos: la persona que usa la app necesita saber para qué sirve y cómo hacer cada tarea; quien la mantiene necesita compilarla, conocer los permisos y ver qué se ha probado y con qué resultado. La tabla de pruebas deja constancia de lo que funciona.",
+   "topic": "u5"
+  },
+  {
+   "n": 183,
+   "type": "vf",
+   "text": "En Logcat, w y e son el mismo nivel: los dos son errores.",
+   "code": null,
+   "answer": false,
+   "why": "w es un aviso (algo va mal pero la app sigue) y e es un error. d es depuración e i información. El nivel sirve para filtrar: al buscar un fallo se mira sobre todo e y las FATAL EXCEPTION.",
+   "topic": "u5"
+  },
+  {
+   "n": 184,
+   "type": "vf",
+   "text": "En Flutter, un widget es cada elemento de la interfaz (texto, botón, fila, pantalla) y se anidan unos dentro de otros formando un árbol.",
+   "code": null,
+   "answer": true,
+   "why": "La interfaz se describe componiendo widgets: un Scaffold con un AppBar y un cuerpo, dentro del cuerpo una Column con Texts, etc. El equivalente en Compose es el composable. Flutter dibuja ese árbol en la pantalla y lo reconstruye cuando cambia el estado.",
+   "topic": "u6"
+  },
+  {
+   "n": 185,
+   "type": "vf",
+   "text": "setState cambia el estado y Flutter solo redibuja la pantalla cuando se cambia de pantalla.",
+   "code": null,
+   "answer": false,
+   "why": "setState avisa a Flutter de que el estado ha cambiado para que reconstruya el widget en ese momento. Sin setState, el valor cambia pero la pantalla sigue mostrando lo anterior.",
+   "topic": "u6"
+  },
+  {
+   "n": 186,
+   "type": "vf",
+   "text": "MaterialApp puede declarar las pantallas en routes con su ruta («/», «/nota») y una initialRoute; se navega con Navigator.pushNamed y se vuelve con Navigator.pop.",
+   "code": null,
+   "answer": true,
+   "why": "En ValoraFlutter, MaterialApp define initialRoute: '/' y routes con PantallaValora y PantallaNota. Navigator.pushNamed(context, '/nota') apila la pantalla nueva, y el AppBar pone solo la flecha de volver, que hace Navigator.pop. Es el equivalente a NavHost y navigate/popBackStack de Compose.",
+   "topic": "u6"
+  },
+  {
+   "n": 187,
+   "type": "vf",
+   "text": "FutureBuilder bloquea la interfaz hasta que el Future termina, para no mostrar una pantalla a medias.",
+   "code": null,
+   "answer": false,
+   "why": "No bloquea: mientras el Future no termina, connectionState no es done y se dibuja el indicador de progreso. Al terminar, FutureBuilder se reconstruye con snapshot.data o snapshot.error. La pantalla sigue respondiendo.",
+   "topic": "u6"
+  },
+  {
+   "n": 188,
+   "type": "vf",
+   "text": "ListView.builder crea las filas a medida que se ven, a partir del índice, mientras que ListView normal crea todos los hijos de una vez.",
+   "code": null,
+   "answer": true,
+   "why": "Es la misma idea que LazyColumn frente a Column en Compose: para listas largas se usa el constructor con builder. En la pantalla de una nota, ListView.builder construye cada fila con itemBuilder y su índice, sin crear las que no se ven.",
+   "topic": "u6"
+  },
+  {
+   "n": 189,
+   "type": "vf",
+   "text": "initState se ejecuta una sola vez, al crear la pantalla, y es el sitio para lanzar la primera descarga; por eso en ValoraFlutter _carga = cargarEvaluaciones() está allí.",
+   "code": null,
+   "answer": true,
+   "why": "El campo se declara como late Future<List<Evaluacion>> y se asigna en initState. Si la descarga se lanzara en build, se repetiría en cada reconstrucción y se multiplicarían las peticiones. build se ejecuta muchas veces; initState, una.",
+   "topic": "u6"
+  },
+  {
+   "n": 190,
+   "type": "match",
+   "text": "Une cada concepto de Flutter con su equivalente en Compose.",
+   "left": [
+    "Widget",
+    "setState",
+    "Scaffold",
+    "Navigator.pushNamed",
+    "FutureBuilder"
+   ],
+   "right": [
+    {
+     "letter": "a",
+     "text": "Composable"
+    },
+    {
+     "letter": "b",
+     "text": "Cambiar el estado y provocar la recomposición"
+    },
+    {
+     "letter": "c",
+     "text": "Scaffold con TopAppBar"
+    },
+    {
+     "letter": "d",
+     "text": "navigate del NavController"
+    },
+    {
+     "letter": "e",
+     "text": "LaunchedEffect o collectAsState con estado de carga"
+    },
+    {
+     "letter": "f",
+     "text": "Room y su DAO"
+    }
+   ],
+   "answer": {
+    "1": "a",
+    "2": "b",
+    "3": "c",
+    "4": "d",
+    "5": "e"
+   },
+   "code": null,
+   "why": "El widget equivale al composable; setState, a actualizar el estado y recomponer; Scaffold y AppBar, a Scaffold y TopAppBar; Navigator.pushNamed, a navigate; y FutureBuilder, al patrón de estado de carga que en Compose se hace con LaunchedEffect y collectAsState. Room no tiene equivalente directo: es persistencia, no interfaz.",
+   "topic": "u6"
   }
  ]
 }
