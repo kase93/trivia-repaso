@@ -12,6 +12,10 @@
    "label": "UD1 · Tecnologías, entornos y Android"
   },
   {
+   "id": "u1b",
+   "label": "UD1 · Proyecto de Android Studio: pasos y herramientas"
+  },
+  {
    "id": "u2",
    "label": "UD2 · Kotlin"
   },
@@ -2162,6 +2166,246 @@
    "code": null,
    "why": "El widget equivale al composable; setState, a actualizar el estado y recomponer; Scaffold y AppBar, a Scaffold y TopAppBar; Navigator.pushNamed, a navigate; y FutureBuilder, al patrón de estado de carga que en Compose se hace con LaunchedEffect y collectAsState. Room no tiene equivalente directo: es persistencia, no interfaz.",
    "topic": "u6"
+  },
+  {
+   "n": 180,
+   "type": "vf",
+   "text": "El SDK Manager descarga las versiones de Android y las herramientas de compilación, y el AVD Manager crea los emuladores que usan esas imágenes.",
+   "answer": true,
+   "why": "Sin una imagen del sistema instalada no se puede crear un AVD. El SDK Manager gestiona qué APIs hay en el ordenador; el dispositivo virtual se crea a partir de ellas.",
+   "topic": "u1b"
+  },
+  {
+   "n": 181,
+   "type": "vf",
+   "text": "compileSdk es la API con la que se compila la app, minSdk la versión más antigua donde se puede instalar y targetSdk la que se declara como probada.",
+   "answer": true,
+   "why": "El proyecto usa compileSdk 36 y minSdk 24: compila con lo último, pero se instala desde Android 7. Si el móvil tiene una API menor que minSdk, Android rechaza la instalación.",
+   "topic": "u1b"
+  },
+  {
+   "n": 182,
+   "type": "vf",
+   "text": "Si minSdk es 24, la app se puede instalar en un móvil con Android 6 (API 23).",
+   "answer": false,
+   "why": "No: minSdk marca el mínimo. Un móvil con API 23 no deja instalar el APK y Play Store tampoco se lo ofrece. Para que funcionara habría que bajar minSdk.",
+   "topic": "u1b"
+  },
+  {
+   "n": 183,
+   "type": "vf",
+   "text": "El manifiesto está en app/src/main/AndroidManifest.xml y ahí se declaran los permisos, las actividades y el nombre de la app.",
+   "answer": true,
+   "why": "Es el índice de la app: qué componentes tiene, qué permisos necesita y con qué icono y nombre se instala. Las pantallas nuevas se registran ahí (con Compose y una sola actividad casi no se toca).",
+   "topic": "u1b"
+  },
+  {
+   "n": 184,
+   "type": "vf",
+   "text": "En res/drawable se guardan los archivos de sonido y en res/raw las imágenes.",
+   "answer": false,
+   "why": "Al revés: drawable es para imágenes e iconos, y raw para archivos tal cual (sonidos, JSON, vídeos cortos) que se leen con openRawResource. El sonido adoptado.mp3 del proyecto está en res/raw.",
+   "topic": "u1b"
+  },
+  {
+   "n": 185,
+   "type": "vf",
+   "text": "Cuando se cambia una dependencia en build.gradle.kts hay que pulsar Sync Now para que Gradle la descargue antes de compilar.",
+   "answer": true,
+   "why": "Sync lee los archivos de Gradle, resuelve versiones y las guarda en la caché. Si no se sincroniza, la clase nueva no existe para el editor y la compilación falla.",
+   "topic": "u1b"
+  },
+  {
+   "n": 186,
+   "type": "vf",
+   "text": "El archivo build.gradle.kts de la app solo sirve para declarar dependencias; la versión de Android y el nombre del paquete van en el manifiesto.",
+   "answer": false,
+   "why": "El manifiesto no fija ninguna de las dos cosas: namespace, compileSdk, minSdk, targetSdk, versionCode y versionName se declaran en el bloque android { } de app/build.gradle.kts.",
+   "topic": "u1b"
+  },
+  {
+   "n": 187,
+   "type": "vf",
+   "text": "El bloque android { } de app/build.gradle.kts fija el namespace, compileSdk, minSdk, targetSdk y versionCode/versionName.",
+   "answer": true,
+   "why": "Es la configuración de compilación del módulo. Cambiar minSdk o añadir una dependencia se hace ahí; los plugins van en el bloque plugins y las bibliotecas en dependencies.",
+   "topic": "u1b"
+  },
+  {
+   "n": 188,
+   "type": "vf",
+   "text": "versionCode es el texto que ve la persona y versionName el número que hay que subir en cada publicación en Play Store.",
+   "answer": false,
+   "why": "Al revés: versionCode es el entero interno que debe crecer con cada subida, y versionName el texto visible (1.0). Play rechaza un APK con un versionCode repetido.",
+   "topic": "u1b"
+  },
+  {
+   "n": 189,
+   "type": "vf",
+   "text": "El catálogo libs.versions.toml sustituye a build.gradle.kts, así que con él ya no hace falta ese archivo.",
+   "answer": false,
+   "why": "No lo sustituye: el catálogo solo guarda versiones y alias. El build sigue declarando plugins, android { } y dependencias, pero usando libs.androidx.room.runtime en vez de la versión escrita a mano.",
+   "topic": "u1b"
+  },
+  {
+   "n": 190,
+   "type": "vf",
+   "text": "El BOM de Compose obliga a escribir la versión en cada biblioteca de Compose.",
+   "answer": false,
+   "why": "Hace lo contrario: platform(libs.androidx.compose.bom) fija una versión común para ui, material3 y los iconos, y esas líneas van sin versión. Así todas las piezas encajan entre sí.",
+   "topic": "u1b"
+  },
+  {
+   "n": 191,
+   "type": "vf",
+   "text": "El botón Run compila, instala y abre la app; el botón Debug hace lo mismo pero permite parar en los breakpoints.",
+   "answer": true,
+   "why": "Run es el uso normal. Debug añade el depurador: puntos de ruptura, inspección de variables y paso a paso, a costa de ir más lento.",
+   "topic": "u1b"
+  },
+  {
+   "n": 192,
+   "type": "vf",
+   "text": "La pestaña Build muestra los errores de Gradle y de compilación; la pestaña Logcat, los mensajes de la app ya en ejecución.",
+   "answer": true,
+   "why": "Son dos momentos distintos: Build es antes de arrancar (código que no compila, dependencias que faltan) y Logcat es después (excepciones, Log.d, avisos del sistema).",
+   "topic": "u1b"
+  },
+  {
+   "n": 193,
+   "type": "vf",
+   "text": "Clean Project borra el código fuente del proyecto para empezar de cero.",
+   "answer": false,
+   "why": "Borra la carpeta build/ con los archivos generados. El código, los recursos y los JSON se quedan. Se usa cuando una compilación rara arrastra restos antiguos.",
+   "topic": "u1b"
+  },
+  {
+   "n": 194,
+   "type": "vf",
+   "text": "Un composable con @Preview se puede ver en el panel de diseño de Android Studio sin ejecutar la app ni el emulador.",
+   "answer": true,
+   "why": "El panel ejecuta esa función con los parámetros del @Preview. Sirve para ajustar tamaños y colores rápido; no sustituye a probar en el emulador o en el móvil.",
+   "topic": "u1b"
+  },
+  {
+   "n": 195,
+   "type": "vf",
+   "text": "Las @Preview solo funcionan en el emulador, porque necesitan ejecutar la app de verdad.",
+   "answer": false,
+   "why": "No hace falta emulador: las dibuja Android Studio. Por eso las @Preview de tableta se declaran con widthDp = 840, para ver el diseño sin arrancar nada.",
+   "topic": "u1b"
+  },
+  {
+   "n": 196,
+   "type": "vf",
+   "text": "local.properties guarda la ruta del SDK en cada ordenador y por eso no se sube al repositorio.",
+   "answer": true,
+   "why": "Depende de dónde esté instalado Android Studio, así que va en .gitignore. Si se subiera, el proyecto fallaría en otro equipo con otra ruta.",
+   "topic": "u1b"
+  },
+  {
+   "n": 197,
+   "type": "vf",
+   "text": "La carpeta app/build la genera Gradle y no se escribe a mano ni se sube al repositorio.",
+   "answer": true,
+   "why": "Ahí van los APK, las clases compiladas y la caché. Se puede borrar sin miedo: se regenera al compilar. Por eso build/ aparece en .gitignore.",
+   "topic": "u1b"
+  },
+  {
+   "n": 198,
+   "type": "vf",
+   "text": "El APK que se genera al pulsar Run es un APK de release firmado con la clave de publicación.",
+   "answer": false,
+   "why": "Es un APK de debug, firmado con la clave de depuración que trae Android Studio. El de release hay que pedirlo (Build > Generate Signed Bundle/APK) y firmarlo con la clave propia.",
+   "topic": "u1b"
+  },
+  {
+   "n": 199,
+   "type": "vf",
+   "text": "El nombre que se ve debajo del icono se pone en versionName del build.gradle.kts, porque android:label no existe.",
+   "answer": false,
+   "why": "android:label sí existe y es lo que se muestra bajo el icono; en el manifiesto del proyecto es android:label=\"CentroAcogida\". versionName es otra cosa: el número de versión.",
+   "topic": "u1b"
+  },
+  {
+   "n": 200,
+   "type": "vf",
+   "text": "Un emulador permite simular la rotación, una ubicación GPS y la cámara desde el panel Extended Controls.",
+   "answer": true,
+   "why": "Es lo que se necesita para probar el giro, la distancia al centro de acogida o la foto sin salir del ordenador. Sin esos ajustes no se pueden reproducir los casos del proyecto.",
+   "topic": "u1b"
+  },
+  {
+   "n": 201,
+   "type": "vf",
+   "text": "Si aparece un error de Gradle, lo normal es volver a pulsar Run varias veces hasta que desaparezca solo.",
+   "answer": false,
+   "why": "Los errores de Gradle no se arreglan solos: hay que leer la primera línea del mensaje (falta una dependencia, una versión, un permiso…) y corregirla. Repetir Run solo pierde tiempo.",
+   "topic": "u1b"
+  },
+  {
+   "n": 202,
+   "type": "vf",
+   "text": "Un filtro de Logcat como package:com.example.centroacogida deja solo los mensajes de la app y esconde el ruido del sistema.",
+   "answer": true,
+   "why": "Con cientos de líneas por segundo, el filtro por paquete o por etiqueta es lo que hace legible Logcat. También se puede filtrar por nivel para ver solo errores.",
+   "topic": "u1b"
+  },
+  {
+   "n": 203,
+   "type": "vf",
+   "text": "En Compose, Column apila los elementos en vertical, Row en horizontal y Box los superpone.",
+   "answer": true,
+   "why": "Son los tres contenedores básicos: Column para listas y formularios, Row para el icono al lado del texto, Box para poner una insignia encima de la imagen.",
+   "topic": "u1b"
+  },
+  {
+   "n": 204,
+   "type": "vf",
+   "text": "Modifier.padding() hace que el elemento ocupe todo el ancho disponible de la pantalla.",
+   "answer": false,
+   "why": "padding() deja espacio alrededor del elemento. Para ocupar el ancho está fillMaxWidth(); para un ancho máximo concreto, widthIn(max = 600.dp), como en el detalle del proyecto.",
+   "topic": "u1b"
+  },
+  {
+   "n": 205,
+   "type": "vf",
+   "text": "remember guarda un valor también al girar la pantalla, así que no hace falta rememberSaveable.",
+   "answer": false,
+   "why": "remember se pierde cuando la actividad se recrea (giro, cambio de idioma). Para lo que debe sobrevivir está rememberSaveable, y para el estado de pantalla completa, el ViewModel.",
+   "topic": "u1b"
+  },
+  {
+   "n": 206,
+   "type": "vf",
+   "text": "Un ViewModel sobrevive al giro de la pantalla: la actividad se destruye y se recrea, pero el ViewModel sigue con su estado.",
+   "answer": true,
+   "why": "Por eso el estado de la lista y del formulario no se guarda en la actividad. El ViewModel vive mientras la pantalla siga en la pila de navegación.",
+   "topic": "u1b"
+  },
+  {
+   "n": 207,
+   "type": "vf",
+   "text": "collectAsState() convierte un StateFlow del ViewModel en un State que Compose puede leer y observar.",
+   "answer": true,
+   "why": "Es la unión entre la capa de datos y la interfaz: el composable lee el State y, cuando el Flow emite un valor nuevo, Compose recompone lo que dependa de él.",
+   "topic": "u1b"
+  },
+  {
+   "n": 208,
+   "type": "vf",
+   "text": "LaunchedEffect(Unit) ejecuta su bloque una sola vez, la primera vez que aparece el composable.",
+   "answer": true,
+   "why": "Con Unit la clave no cambia, así que no se repite en cada recomposición. Es el sitio para cargar datos o lanzar un sonido al entrar en la pantalla.",
+   "topic": "u1b"
+  },
+  {
+   "n": 209,
+   "type": "vf",
+   "text": "En Navigation Compose, startDestination indica la pantalla a la que se vuelve al pulsar atrás.",
+   "answer": false,
+   "why": "startDestination es la primera pantalla del NavHost. Atrás saca de la pila la pantalla actual (popBackStack); no vuelve a la de inicio si antes se navegó a otra.",
+   "topic": "u1b"
   }
  ]
 }
