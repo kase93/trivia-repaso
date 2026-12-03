@@ -2234,21 +2234,13 @@
   {
    "n": 188,
    "type": "vf",
-   "text": "versionCode es el texto que ve la persona y versionName el número que hay que subir en cada publicación en Play Store.",
-   "answer": false,
-   "why": "Al revés: versionCode es el entero interno que debe crecer con cada subida, y versionName el texto visible (1.0). Play rechaza un APK con un versionCode repetido.",
-   "topic": "u1b"
-  },
-  {
-   "n": 189,
-   "type": "vf",
    "text": "El catálogo libs.versions.toml sustituye a build.gradle.kts, así que con él ya no hace falta ese archivo.",
    "answer": false,
    "why": "No lo sustituye: el catálogo solo guarda versiones y alias. El build sigue declarando plugins, android { } y dependencias, pero usando libs.androidx.room.runtime en vez de la versión escrita a mano.",
    "topic": "u1b"
   },
   {
-   "n": 190,
+   "n": 189,
    "type": "vf",
    "text": "El BOM de Compose obliga a escribir la versión en cada biblioteca de Compose.",
    "answer": false,
@@ -2256,7 +2248,7 @@
    "topic": "u1b"
   },
   {
-   "n": 191,
+   "n": 190,
    "type": "vf",
    "text": "El botón Run compila, instala y abre la app; el botón Debug hace lo mismo pero permite parar en los breakpoints.",
    "answer": true,
@@ -2264,7 +2256,7 @@
    "topic": "u1b"
   },
   {
-   "n": 192,
+   "n": 191,
    "type": "vf",
    "text": "La pestaña Build muestra los errores de Gradle y de compilación; la pestaña Logcat, los mensajes de la app ya en ejecución.",
    "answer": true,
@@ -2272,7 +2264,7 @@
    "topic": "u1b"
   },
   {
-   "n": 193,
+   "n": 192,
    "type": "vf",
    "text": "Clean Project borra el código fuente del proyecto para empezar de cero.",
    "answer": false,
@@ -2280,7 +2272,7 @@
    "topic": "u1b"
   },
   {
-   "n": 194,
+   "n": 193,
    "type": "vf",
    "text": "Un composable con @Preview se puede ver en el panel de diseño de Android Studio sin ejecutar la app ni el emulador.",
    "answer": true,
@@ -2288,7 +2280,7 @@
    "topic": "u1b"
   },
   {
-   "n": 195,
+   "n": 194,
    "type": "vf",
    "text": "Las @Preview solo funcionan en el emulador, porque necesitan ejecutar la app de verdad.",
    "answer": false,
@@ -2296,7 +2288,7 @@
    "topic": "u1b"
   },
   {
-   "n": 196,
+   "n": 195,
    "type": "vf",
    "text": "local.properties guarda la ruta del SDK en cada ordenador y por eso no se sube al repositorio.",
    "answer": true,
@@ -2304,7 +2296,7 @@
    "topic": "u1b"
   },
   {
-   "n": 197,
+   "n": 196,
    "type": "vf",
    "text": "La carpeta app/build la genera Gradle y no se escribe a mano ni se sube al repositorio.",
    "answer": true,
@@ -2312,7 +2304,7 @@
    "topic": "u1b"
   },
   {
-   "n": 198,
+   "n": 197,
    "type": "vf",
    "text": "El APK que se genera al pulsar Run es un APK de release firmado con la clave de publicación.",
    "answer": false,
@@ -2320,7 +2312,7 @@
    "topic": "u1b"
   },
   {
-   "n": 199,
+   "n": 198,
    "type": "vf",
    "text": "El nombre que se ve debajo del icono se pone en versionName del build.gradle.kts, porque android:label no existe.",
    "answer": false,
@@ -2328,7 +2320,7 @@
    "topic": "u1b"
   },
   {
-   "n": 200,
+   "n": 199,
    "type": "vf",
    "text": "Un emulador permite simular la rotación, una ubicación GPS y la cámara desde el panel Extended Controls.",
    "answer": true,
@@ -2336,7 +2328,7 @@
    "topic": "u1b"
   },
   {
-   "n": 201,
+   "n": 200,
    "type": "vf",
    "text": "Si aparece un error de Gradle, lo normal es volver a pulsar Run varias veces hasta que desaparezca solo.",
    "answer": false,
@@ -2344,7 +2336,7 @@
    "topic": "u1b"
   },
   {
-   "n": 202,
+   "n": 201,
    "type": "vf",
    "text": "Un filtro de Logcat como package:com.example.centroacogida deja solo los mensajes de la app y esconde el ruido del sistema.",
    "answer": true,
@@ -2352,7 +2344,7 @@
    "topic": "u1b"
   },
   {
-   "n": 203,
+   "n": 202,
    "type": "vf",
    "text": "En Compose, Column apila los elementos en vertical, Row en horizontal y Box los superpone.",
    "answer": true,
@@ -2360,7 +2352,7 @@
    "topic": "u1b"
   },
   {
-   "n": 204,
+   "n": 203,
    "type": "vf",
    "text": "Modifier.padding() hace que el elemento ocupe todo el ancho disponible de la pantalla.",
    "answer": false,
@@ -2368,7 +2360,7 @@
    "topic": "u1b"
   },
   {
-   "n": 205,
+   "n": 204,
    "type": "vf",
    "text": "remember guarda un valor también al girar la pantalla, así que no hace falta rememberSaveable.",
    "answer": false,
@@ -2376,7 +2368,7 @@
    "topic": "u1b"
   },
   {
-   "n": 206,
+   "n": 205,
    "type": "vf",
    "text": "Un ViewModel sobrevive al giro de la pantalla: la actividad se destruye y se recrea, pero el ViewModel sigue con su estado.",
    "answer": true,
@@ -2384,7 +2376,7 @@
    "topic": "u1b"
   },
   {
-   "n": 207,
+   "n": 206,
    "type": "vf",
    "text": "collectAsState() convierte un StateFlow del ViewModel en un State que Compose puede leer y observar.",
    "answer": true,
@@ -2392,7 +2384,7 @@
    "topic": "u1b"
   },
   {
-   "n": 208,
+   "n": 207,
    "type": "vf",
    "text": "LaunchedEffect(Unit) ejecuta su bloque una sola vez, la primera vez que aparece el composable.",
    "answer": true,
@@ -2400,7 +2392,7 @@
    "topic": "u1b"
   },
   {
-   "n": 209,
+   "n": 208,
    "type": "vf",
    "text": "En Navigation Compose, startDestination indica la pantalla a la que se vuelve al pulsar atrás.",
    "answer": false,
