@@ -122,10 +122,10 @@
   {
    "n": 4,
    "type": "vf",
-   "text": "Con minSdk = 24 la app se puede instalar en un dispositivo con API 21, siempre que se compile con una versión más nueva.",
+   "text": "Con minSdk = 24 (como en la plantilla) la app se puede instalar en un dispositivo con API 21, siempre que se compile con una versión más nueva.",
    "code": null,
    "answer": false,
-   "why": "minSdk es el nivel de API mínimo en el que se puede instalar la app: con minSdk 24 (Android 7.0) solo se instala en dispositivos con API 24 o mayor. Compilar con una versión más nueva (compileSdk) no cambia eso; compileSdk es la versión con la que se compila y targetSdk, la versión para la que está probada.",
+   "why": "minSdk es el nivel de API mínimo en el que se puede instalar la app: con minSdk 24 (Android 7.0) solo se instala en dispositivos con API 24 o mayor; uno con API 21 la rechaza al instalar. Compilar con una versión más nueva (compileSdk) no cambia eso: compileSdk es la versión con la que se compila y targetSdk, la versión para la que está probada.",
    "topic": "1"
   },
   {
@@ -527,10 +527,10 @@
   {
    "n": 36,
    "type": "vf",
-   "text": "LazyVerticalGrid con GridCells.Adaptive(minSize = 320.dp) pone una columna en el móvil vertical y dos o tres en la tableta, sin ningún if en el código.",
+   "text": "LazyVerticalGrid con GridCells.Adaptive(minSize = 320.dp) pone una columna en el móvil vertical y dos en la tableta de 840 dp, sin ningún if en el código.",
    "code": null,
    "answer": true,
-   "why": "Adaptive calcula las columnas con el ancho disponible y un mínimo de 320 dp por celda: unos 400 dp del móvil dan una columna, y los 840 dp de la tableta, dos o tres según la orientación. La cuadrícula se recalcula sola, también al girar.",
+   "why": "Adaptive calcula las columnas con el ancho disponible y un mínimo de 320 dp por celda: unos 400 dp del móvil dan una columna, y los 840 dp de la tableta dan dos (3 × 320 = 960 dp ya no caben). La cuadrícula se recalcula sola, también al girar.",
    "topic": "4"
   },
   {
@@ -704,17 +704,26 @@
   {
    "n": 47,
    "type": "vf",
-   "text": "Con @PrimaryKey(autoGenerate = true) val id: Int = 0, es la base de datos la que pone el id al insertar (1, 2, 3…); el 0 del código significa «todavía sin id».",
+   "text": "Con @PrimaryKey(autoGenerate = true) val id: Int = 0, es la base de datos la que pone el id al insertar (1, 2, 3…); el 0 del código significa todavía sin id.",
    "code": null,
    "answer": true,
-   "why": "El valor por defecto 0 permite crear una Solicitud sin inventarse un id; con autoGenerate, Room entiende ese 0 como «sin asignar» y al insertar pone el siguiente número. Así los ids de la tabla nunca se repiten. El id real solo aparece cuando la fila se guarda.",
+   "why": "El valor por defecto 0 permite crear una Solicitud sin inventarse un id; con autoGenerate, Room interpreta ese 0 como «sin asignar» y al insertar pone el siguiente número. Así los ids de la tabla nunca se repiten. El id real solo aparece cuando la fila se guarda.",
    "topic": "5"
   },
   {
    "n": 48,
    "type": "vf",
    "text": "En el DAO, insertar es suspend porque puede tardar y no debe bloquear la interfaz; todas() no es suspend pero devuelve un Flow, que va dando la lista cada vez que cambia la tabla.",
-   "code": null,
+   "code": [
+    "@Dao",
+    "interface SolicitudDao {",
+    "    @Insert",
+    "    suspend fun insertar(solicitud: Solicitud)",
+    "",
+    "    @Query(\"SELECT * FROM solicitudes ORDER BY fecha DESC\")",
+    "    fun todas(): Flow<List<Solicitud>>",
+    "}"
+   ],
    "answer": true,
    "why": "insertar hace un trabajo que termina, y por eso se llama dentro de una corrutina (viewModelScope.launch). todas() no consulta en ese momento: devuelve un Flow que emite una lista nueva cada vez que la tabla cambia, así la pantalla «Mis solicitudes» se actualiza sola sin volver a pedirla.",
    "topic": "5"
@@ -732,7 +741,10 @@
    "n": 50,
    "type": "vf",
    "text": "dao.todas().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList()) convierte el Flow en un StateFlow con un valor inicial vacío y escucha la base de datos mientras alguna pantalla lo lee, y cinco segundos más.",
-   "code": null,
+   "code": [
+    "val solicitudes: StateFlow<List<Solicitud>> = dao.todas()",
+    "    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())"
+   ],
    "answer": true,
    "why": "stateIn crea el StateFlow que la interfaz lee con collectAsState(), igual que uiState. WhileSubscribed(5_000) mantiene la escucha cinco segundos después de que la última pantalla deje de leerlo, para no cortar y volver a empezar al girar. emptyList() es el valor antes de que llegue la primera lista de Room.",
    "topic": "5"
@@ -915,7 +927,12 @@
    "n": 66,
    "type": "vf",
    "text": "El buscador aplica dos filter encadenados: primero el de urgentes (si el interruptor está activado) y después el del texto con ignoreCase = true.",
-   "code": null,
+   "code": [
+    "val animalesVisibles: List<Animal>",
+    "    get() = animales",
+    "        .filter { !soloUrgentes || it.urgente }",
+    "        .filter { it.nombre.contains(textoBusqueda.trim(), ignoreCase = true) }"
+   ],
    "answer": true,
    "why": "animalesVisibles hace .filter { !soloUrgentes || it.urgente } y luego .filter { it.nombre.contains(textoBusqueda.trim(), ignoreCase = true) }. Encadenarlos aplica los dos criterios a la vez: con el interruptor puesto y el texto «to», no sale Toby porque no es urgente.",
    "topic": "7"
@@ -1008,7 +1025,13 @@
    "n": 72,
    "type": "vf",
    "text": "Con @GET(\"animales.json\") y baseUrl terminada en /, la petición va a la URL base más «animales.json»: https://raw.githubusercontent.com/…/2026_11_16-20/actividades/animales.json.",
-   "code": null,
+   "code": [
+    "private const val URL_BASE =",
+    "    \"https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/2026_11_16-20/actividades/\"",
+    "",
+    "@GET(\"animales.json\")",
+    "suspend fun animales(): List<Animal>"
+   ],
    "answer": true,
    "why": "Retrofit junta la baseUrl (que tiene que terminar en /) y la ruta del @GET. Por eso el JSON se sirve desde el repositorio del módulo y la app no necesita un servidor propio.",
    "topic": "8"

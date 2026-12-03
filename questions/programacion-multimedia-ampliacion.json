@@ -532,7 +532,10 @@
    "n": 43,
    "type": "vf",
    "text": "WhileSubscribed(5_000) hace que la consulta siga activa siempre, aunque no haya ninguna pantalla leyéndola.",
-   "code": null,
+   "code": [
+    "val solicitudes: StateFlow<List<Solicitud>> = dao.todas()",
+    "    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())"
+   ],
    "answer": false,
    "why": "Hace justo lo contrario: deja de escuchar cinco segundos después de que se vaya el último suscriptor, y si no hay ninguno, no consulta. El margen evita cortar y reabrir la consulta al girar.",
    "topic": "4"
@@ -747,7 +750,7 @@
    "text": "SoundPool es para efectos cortos que tienen que sonar al instante, varias veces y a la vez; MediaPlayer (o Media3) para audio largo y vídeo.",
    "code": null,
    "answer": true,
-   "why": "SoundPool carga los sonidos en memoria y los dispara con baja latencia, perfecto para clics o avisos; para una canción o un vídeo hace falta un reproductor con estado, buffering y controles. En el proyecto se usa MediaPlayer para el aviso de adopción.",
+   "why": "SoundPool carga los sonidos en memoria y los dispara con baja latencia, perfecto para clics o avisos; para una canción o un vídeo hace falta un reproductor con estado, buffering y controles. En el proyecto, al enviar la solicitud se reproduce R.raw.adoptado con MediaPlayer.",
    "topic": "5"
   },
   {
@@ -780,7 +783,7 @@
   {
    "n": 62,
    "type": "vf",
-   "text": "En DOCUMENTACION.md, «Qué hace» y «Cómo se usa» son para quien usa la app, y «Cómo se compila e instala», «Permisos» y «Pruebas», para quien la mantiene o la revisa.",
+   "text": "En DOCUMENTACION.md, «Qué hace» y «Cómo se usa» son para quien usa la app, y «Cómo se compila e instala», «Permisos que pide y para qué» y «Pruebas», para quien la mantiene o la revisa.",
    "code": null,
    "answer": true,
    "why": "La documentación tiene dos públicos: la persona que usa la app necesita saber para qué sirve y cómo hacer cada tarea; quien la mantiene necesita compilarla, conocer los permisos y ver qué se ha probado y con qué resultado. La tabla de pruebas deja constancia de lo que funciona.",
