@@ -149,7 +149,13 @@
    "text": "En Compose, una función que dibuja parte de la interfaz se marca con @Composable y describe lo que debe verse a partir de los datos que recibe.",
    "answer": true,
    "why": "Compose ejecuta esas funciones y construye el árbol de la interfaz; cuando el estado cambia, vuelve a ejecutar las que lo leen. Un composable no crea objetos de interfaz a mano ni debe tener efectos secundarios.",
-   "topic": "u2"
+   "topic": "u2",
+   "code": [
+    "@Composable",
+    "fun TarjetaAnimal(animal: Animal) {",
+    "    Card { Text(\"${animal.nombre} - ${animal.especie}\") }",
+    "}"
+   ]
   },
   {
    "n": 8,
@@ -157,7 +163,11 @@
    "text": "Room no comprueba las consultas: un nombre de columna mal escrito solo da error cuando la app ejecuta la consulta en el móvil.",
    "answer": false,
    "why": "Room las comprueba al compilar contra el esquema de las entidades: una tabla o una columna mal escrita no compila. Ese aviso temprano es una de sus ventajas frente a SQLite a mano.",
-   "topic": "u4"
+   "topic": "u4",
+   "code": [
+    "@Query(\"SELECT * FROM animal ORDER BY nombre\")",
+    "fun todos(): Flow<List<Animal>>   // la tabla se llama «solicitudes»"
+   ]
   },
   {
    "n": 9,
@@ -181,7 +191,14 @@
    "text": "Si el servidor responde con un 404, Retrofit lanza una HttpException y el código de estado se lee con e.code().",
    "answer": true,
    "why": "Retrofit solo considera buena una respuesta 2xx. Con 404 o 500 la llamada lanza HttpException, que lleva el código y el cuerpo del error, y el catch puede avisar en vez de cerrar la app.",
-   "topic": "u4"
+   "topic": "u4",
+   "code": [
+    "try {",
+    "    val lista = api.animales()",
+    "} catch (e: HttpException) {",
+    "    aviso = \"Error ${e.code()}\"      // 404, 500...",
+    "}"
+   ]
   },
   {
    "n": 12,
@@ -244,7 +261,16 @@
    "n": 19,
    "type": "vf",
    "text": "En gradle/libs.versions.toml se declaran las bibliotecas que usa la app y en app/build.gradle.kts las versiones de esas bibliotecas.",
-   "code": null,
+   "code": [
+    "# gradle/libs.versions.toml",
+    "[versions]",
+    "room = \"2.8.4\"",
+    "[libraries]",
+    "room-runtime = { module = \"androidx.room:room-runtime\", version.ref = \"room\" }",
+    "",
+    "// app/build.gradle.kts",
+    "implementation(libs.room.runtime)"
+   ],
    "answer": false,
    "why": "Es al revés: en libs.versions.toml están las versiones (sección [versions]) y los nombres de las bibliotecas con su grupo y su versión (sección [libraries]); en app/build.gradle.kts, dentro de dependencies, se dice cuáles de esas bibliotecas usa la app, con implementation(libs...). Así la versión se cambia en un solo sitio.",
    "topic": "s1"
@@ -301,7 +327,14 @@
    "n": 21,
    "type": "vf",
    "text": "Con minSdk = 24 (como en la plantilla) la app se puede instalar en un dispositivo con API 21, siempre que se compile con una versión más nueva.",
-   "code": null,
+   "code": [
+    "android {",
+    "    defaultConfig {",
+    "        minSdk = 24        // Android 7.0",
+    "        targetSdk = 36",
+    "    }",
+    "}"
+   ],
    "answer": false,
    "why": "minSdk es el nivel de API mínimo en el que se puede instalar la app: con minSdk 24 (Android 7.0) solo se instala en dispositivos con API 24 o mayor; uno con API 21 la rechaza al instalar. Compilar con una versión más nueva (compileSdk) no cambia eso: compileSdk es la versión con la que se compila y targetSdk, la versión para la que está probada.",
    "topic": "s1"
@@ -438,7 +471,10 @@
    "n": 30,
    "type": "vf",
    "text": "El estado guardado con remember sobrevive al giro de pantalla porque Compose lo conserva fuera de la actividad.",
-   "code": null,
+   "code": [
+    "var nombre by remember { mutableStateOf(\"\") }          // se pierde al girar",
+    "var nombre by rememberSaveable { mutableStateOf(\"\") }   // sobrevive"
+   ],
    "answer": false,
    "why": "remember guarda el valor entre recomposiciones, pero vive dentro de la actividad: al girar, la actividad se destruye y el valor se pierde, y el interruptor vuelve a estar desactivado. Para que sobreviva hay que usar rememberSaveable (lo guarda en el Bundle) o sacar el estado a un ViewModel, que no se destruye con la actividad.",
    "topic": "s2"
@@ -459,7 +495,10 @@
    "n": 32,
    "type": "vf",
    "text": "En el ViewModel hay dos variables: _uiState, privada y de tipo MutableStateFlow, y uiState, pública y de tipo StateFlow, para que solo el ViewModel pueda cambiar el estado.",
-   "code": null,
+   "code": [
+    "private val _uiState = MutableStateFlow(AcogidaUiState())",
+    "val uiState: StateFlow<AcogidaUiState> = _uiState.asStateFlow()"
+   ],
    "answer": true,
    "why": "_uiState es la versión modificable y se queda privada; uiState es la misma información expuesta como StateFlow de solo lectura con asStateFlow(). Las pantallas leen uiState y no pueden escribir en él: los cambios pasan siempre por las funciones del ViewModel. Es el flujo unidireccional de datos.",
    "topic": "s2"
@@ -494,7 +533,16 @@
    "n": 35,
    "type": "vf",
    "text": "PantallaLista recibe el ViewModel y llama a viewModel.cambiarSoloUrgentes() directamente.",
-   "code": null,
+   "code": [
+    "@Composable",
+    "fun PantallaLista(viewModel: AcogidaViewModel) {",
+    "    val estado by viewModel.uiState.collectAsState()",
+    "    Switch(",
+    "        checked = estado.soloUrgentes,",
+    "        onCheckedChange = viewModel::cambiarSoloUrgentes",
+    "    )",
+    "}"
+   ],
    "answer": false,
    "why": "PantallaLista no conoce el ViewModel: recibe datos y lambdas. Quien conecta una cosa con otra es AcogidaApp, que pasa viewModel::cambiarSoloUrgentes. Así la pantalla se puede previsualizar con datos inventados.",
    "topic": "s2"
@@ -517,7 +565,10 @@
    "n": 37,
    "type": "vf",
    "text": "popBackStack(\"lista\", inclusive = false) quita también la lista de la pila, de modo que el botón Atrás del sistema cierra la app.",
-   "code": null,
+   "code": [
+    "popBackStack(\"lista\", inclusive = false)   // quita «detalle», deja «lista»",
+    "popBackStack(\"lista\", inclusive = true)    // quita las dos"
+   ],
    "answer": false,
    "why": "inclusive = false quita todas las pantallas que hay por encima de «lista», pero no la lista: se vuelve a ella. Con inclusive = true, la lista también se quitaría. popBackStack() sin argumentos quita solo la de arriba: del formulario, vuelve al detalle.",
    "topic": "s2"
@@ -574,7 +625,10 @@
    "n": 39,
    "type": "vf",
    "text": "Si la ruta de navigate no coincide exactamente con la de composable (por ejemplo «detalle/2» frente a «detalles/{animalId}»), la app se cierra al pulsar la tarjeta.",
-   "code": null,
+   "code": [
+    "composable(\"detalle/{animalId}\") { ... }",
+    "navController.navigate(\"detalle/${animal.id}\")   // -> «detalle/2»"
+   ],
    "answer": true,
    "why": "El NavHost no encuentra un destino para esa ruta y lanza una excepción (FATAL EXCEPTION en Logcat). El id también tiene que llamarse igual en la ruta y en getInt, y cada animal debe tener un id distinto; si no, sale «Animal no encontrado» o se cierra.",
    "topic": "s2"
@@ -583,7 +637,13 @@
    "n": 40,
    "type": "vf",
    "text": "El ViewModel se crea fuera del NavHost, en AcogidaApp, así que las tres pantallas (lista, detalle y solicitud) comparten el mismo estado.",
-   "code": null,
+   "code": [
+    "@Composable",
+    "fun AcogidaApp() {",
+    "    val viewModel: AcogidaViewModel = viewModel()",
+    "    NavHost(navController, startDestination = \"lista\") {",
+    "        composable(\"lista\") { PantallaLista(viewModel) }"
+   ],
    "answer": true,
    "why": "val viewModel: AcogidaViewModel = viewModel() está en AcogidaApp y las pantallas reciben sus datos como parámetros. Por eso el interruptor sigue como estaba al ir al detalle y volver, y por eso hay que llamar a reiniciarFormulario() antes de abrir el formulario de otro animal: si no, se reutiliza el estado del anterior.",
    "topic": "s2"
@@ -633,7 +693,11 @@
    "n": 45,
    "type": "vf",
    "text": "Antes de navegar al formulario se llama a viewModel.reiniciarFormulario() porque el ViewModel es el mismo para toda la app y, si no, saldrían los datos y la confirmación del animal anterior.",
-   "code": null,
+   "code": [
+    "fun nuevaSolicitud(animal: Animal) {",
+    "    _formulario.value = FormularioUiState(animal = animal)   // limpia campos y error",
+    "}"
+   ],
    "answer": true,
    "why": "El formulario vive en el ViewModel compartido. Sin reiniciarlo, al abrir la solicitud de otro animal el estado seguiría con el nombre, el correo y el «Solicitud enviada» del anterior. reiniciarFormulario() pone _formulario.value = FormularioUiState(), el estado vacío del principio.",
    "topic": "s3"
@@ -690,7 +754,12 @@
    "n": 47,
    "type": "vf",
    "text": "Escribir Text(form.errorNombre) directamente puede dar el error «Smart cast to 'String' is impossible»; se evita usando una variable local como errorNombre.",
-   "code": null,
+   "code": [
+    "val error = form.errorNombre",
+    "if (error != null) {",
+    "    Text(error)      // copia local: evita «Smart cast ... impossible»",
+    "}"
+   ],
    "answer": true,
    "why": "form.errorNombre es una propiedad con getter: Kotlin no puede garantizar que siga sin ser null entre la comprobación y el uso, así que no permite el smart cast. Por eso la pantalla calcula val errorNombre = if (form.intentadoEnviar) form.errorNombre else null y usa esa variable local, que sí se puede tratar como String dentro del if.",
    "topic": "s3"
@@ -717,7 +786,10 @@
    "n": 50,
    "type": "vf",
    "text": "El correo ana@correo es válido para la expresión regular del formulario.",
-   "code": null,
+   "code": [
+    "private val regexCorreo = Regex(\"^[^@\\\\s]+@[^@\\\\s]+\\\\.[^@\\\\s]+$\")",
+    "\"ana@correo\".matches(regexCorreo)   // false: falta el dominio"
+   ],
    "answer": false,
    "why": "La expresión exige algo antes de la @, algo después y un punto seguido de más texto: ana@correo no tiene punto después de la @, así que errorEmail devuelve «Correo no válido» y esValido es false.",
    "topic": "s3"
@@ -735,7 +807,11 @@
    "n": 52,
    "type": "vf",
    "text": "LazyVerticalGrid con GridCells.Adaptive(minSize = 320.dp) pone una columna en el móvil vertical y dos en la tableta de 840 dp, sin ningún if en el código.",
-   "code": null,
+   "code": [
+    "LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 320.dp)) {",
+    "    items(animales, key = { it.id }) { TarjetaAnimal(it) }",
+    "}"
+   ],
    "answer": true,
    "why": "Adaptive calcula las columnas con el ancho disponible y un mínimo de 320 dp por celda: unos 400 dp del móvil dan una columna, y los 840 dp de la tableta dan dos (3 × 320 = 960 dp ya no caben). La cuadrícula se recalcula sola, también al girar.",
    "topic": "s4"
@@ -753,7 +829,12 @@
    "n": 54,
    "type": "vf",
    "text": "En la tableta, .widthIn(max = 600.dp) en las columnas del detalle y del formulario evita que los textos y los campos ocupen todo el ancho con líneas larguísimas.",
-   "code": null,
+   "code": [
+    "LazyVerticalGrid(",
+    "    columns = GridCells.Adaptive(minSize = 320.dp),",
+    "    modifier = Modifier.widthIn(max = 600.dp)",
+    ") { ... }"
+   ],
    "answer": true,
    "why": "En el móvil no cambia nada porque la pantalla ya es más estrecha que 600 dp; en la tableta limita el ancho de la columna y deja márgenes, de modo que el texto se lee mejor y el formulario no se estira de lado a lado.",
    "topic": "s4"
@@ -762,7 +843,11 @@
    "n": 55,
    "type": "vf",
    "text": "La vista previa ListaTabletaPreview, con @Preview(widthDp = 840, heightDp = 1200), dibuja la lista como en una tableta sin ejecutar la app.",
-   "code": null,
+   "code": [
+    "@Preview(name = \"Tableta\", widthDp = 840, heightDp = 1200)",
+    "@Composable",
+    "private fun ListaTabletaPreview() { ... }"
+   ],
    "answer": true,
    "why": "Android Studio ejecuta el composable con ese tamaño y se ve la cuadrícula con varias columnas en el modo Split o Design. Sirve para comprobar la adaptación sin crear ni arrancar un AVD.",
    "topic": "s4"
@@ -837,7 +922,11 @@
    "n": 59,
    "type": "vf",
    "text": "En LazyColumn, key = { it.id } es obligatorio; sin esa clave la lista no compila.",
-   "code": null,
+   "code": [
+    "items(animales, key = { it.id }) { TarjetaAnimal(it) }",
+    "LazyColumn { items(animales) { TarjetaAnimal(it) } }",
+    "// compila, pero pierde el estado al reordenar"
+   ],
    "answer": false,
    "why": "key es opcional. Sirve para que Compose identifique cada elemento y no lo confunda al reordenar o eliminar, pero una lista funciona sin ella. Lo que sí da error es tener claves duplicadas.",
    "topic": "s4"
@@ -846,7 +935,13 @@
    "n": 60,
    "type": "vf",
    "text": "Room guarda los datos en SQLite y, con las anotaciones @Entity, @Dao y @Database, genera al compilar el código que abre la base de datos y hace las consultas, usando KSP.",
-   "code": null,
+   "code": [
+    "@Entity(tableName = \"solicitudes\")",
+    "data class Solicitud(@PrimaryKey(autoGenerate = true) val id: Int = 0, ...)",
+    "",
+    "@Dao",
+    "interface SolicitudDao { @Insert suspend fun insertar(s: Solicitud) }"
+   ],
    "answer": true,
    "why": "Room es la biblioteca recomendada para SQLite en Android. KSP (Kotlin Symbol Processing) lee las anotaciones al compilar y escribe el código generado; por eso hay que añadir el plugin ksp en el proyecto y en app, y ksp(libs.androidx.room.compiler) en las dependencias.",
    "topic": "s5"
@@ -889,7 +984,11 @@
    "n": 63,
    "type": "vf",
    "text": "Acceder a la base de datos desde el hilo principal no da error: Room lo permite y solo avisa en Logcat.",
-   "code": null,
+   "code": [
+    "viewModelScope.launch(Dispatchers.IO) {",
+    "    dao.insertar(solicitud)      // Room no deja tocar la base en el hilo principal",
+    "}"
+   ],
    "answer": false,
    "why": "Room lanza el error «Cannot access database on the main thread» y la app se cierra. La solución es llamar a las funciones suspend dentro de viewModelScope.launch, que ejecuta el trabajo fuera del hilo principal sin bloquear la interfaz.",
    "topic": "s5"
@@ -941,7 +1040,13 @@
    "n": 68,
    "type": "vf",
    "text": "enviarSolicitud(animal) marca el formulario como enviado y, si es válido y el animal no es null, lanza una corrutina que inserta la solicitud con el animalId y el animalNombre.",
-   "code": null,
+   "code": [
+    "fun enviarSolicitud() {",
+    "    intentadoEnviar = true",
+    "    if (!esValido || animal == null) return",
+    "    viewModelScope.launch { dao.insertar(Solicitud(...)) }",
+    "}"
+   ],
    "answer": true,
    "why": "El formulario solo tiene los datos de la persona; para guardar la solicitud hacen falta el id y el nombre del animal, por eso la función recibe el Animal. Si llega null, el formulario se marca como enviado pero no se inserta nada: el if exige f.esValido && animal != null.",
    "topic": "s5"
@@ -994,7 +1099,12 @@
    "n": 73,
    "type": "vf",
    "text": "En el paso «Un permiso y la cámara» se usan dos lanzadores: RequestPermission para pedir el permiso y TakePicturePreview para abrir la cámara y recibir un Bitmap pequeño.",
-   "code": null,
+   "code": [
+    "val permiso = rememberLauncherForActivityResult(",
+    "    ActivityResultContracts.RequestPermission()) { concedido -> ... }",
+    "val camara = rememberLauncherForActivityResult(",
+    "    ActivityResultContracts.TakePicturePreview()) { bmp -> foto = bmp }"
+   ],
    "answer": true,
    "why": "rememberLauncherForActivityResult(RequestPermission()) devuelve si se concedió; si es así, se llama a hacerFoto.launch(null), que es un rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) y entrega un Bitmap (o null si se cancela). TakePicturePreview es para una vista previa pequeña; para la foto completa se usaría TakePicture con un Uri.",
    "topic": "s6"
@@ -1052,7 +1162,11 @@
    "n": 79,
    "type": "vf",
    "text": "Con el campo de búsqueda vacío, contains(\"\") devuelve false y el buscador no mostraría ningún animal.",
-   "code": null,
+   "code": [
+    "val texto = textoBusqueda.trim()",
+    "val visibles = animales.filter { it.nombre.contains(texto, ignoreCase = true) }",
+    "// texto = \"\" -> contains(\"\") es true: salen todos"
+   ],
    "answer": false,
    "why": "contains(\"\") es siempre true, porque la cadena vacía está en cualquier texto. Por eso, con el campo vacío y el interruptor desactivado, se muestran todos los animales.",
    "topic": "s7"
@@ -1128,7 +1242,14 @@
    "n": 86,
    "type": "vf",
    "text": "@Transient en la propiedad imagen hace que se omita al guardar en Room, pero sí se lee del JSON.",
-   "code": null,
+   "code": [
+    "@Serializable",
+    "data class Animal(",
+    "    val id: Int,",
+    "    val nombre: String,",
+    "    @Transient val imagen: Bitmap? = null",
+    ")"
+   ],
    "answer": false,
    "why": "Es al contrario: @Transient es de kotlinx.serialization y hace que la propiedad no se lea del JSON (se usa el valor por defecto). Con Room no tiene nada que ver; si se quisiera ignorar en la base de datos, sería @Ignore.",
    "topic": "s8"
@@ -1153,7 +1274,9 @@
    "n": 88,
    "type": "vf",
    "text": "Al cargar la lista de Internet, el aviso dice «Lista actualizada: 10 animales» y aparecen Bruno y Lola, que no están en DatosAnimales.kt.",
-   "code": null,
+   "code": [
+    "aviso = \"Lista actualizada: ${lista.size} animales\""
+   ],
    "answer": true,
    "why": "El JSON publicado tiene diez animales: los ocho de la app y dos nuevos. Al sustituir uiState.animales por la lista descargada, las tarjetas de Bruno (perro urgente) y Lola (cobaya) aparecen en la cuadrícula. En modo avión se quedan los ocho de siempre.",
    "topic": "s8"
@@ -1207,7 +1330,10 @@
    "n": 94,
    "type": "vf",
    "text": "recortarCuadrado procesa la imagen (recorta y escala) y guardarComoJpeg la convierte (pasa de Bitmap a un archivo JPEG con compress).",
-   "code": null,
+   "code": [
+    "val cuadrado = recortarCuadrado(bitmap, LADO)   // recorta y escala a 300 px",
+    "guardarComoJpeg(cuadrado, CALIDAD, archivo)     // Bitmap -> archivo .jpg"
+   ],
    "answer": true,
    "why": "Procesar es cambiar el contenido: recortarCuadrado toma el lado menor, recorta el centro con Bitmap.createBitmap y escala a 300 × 300. Convertir es cambiar el formato: guardarComoJpeg usa foto.compress(Bitmap.CompressFormat.JPEG, CALIDAD, salida) para escribir el archivo.",
    "topic": "s10"
@@ -1225,7 +1351,11 @@
    "n": 96,
    "type": "vf",
    "text": "El MediaPlayer del sonido se libera con release() al terminar la reproducción; si no, cada sonido dejaría un reproductor ocupando memoria y recursos de audio.",
-   "code": null,
+   "code": [
+    "val player = MediaPlayer.create(context, R.raw.adoptado)",
+    "player.setOnCompletionListener { it.release() }",
+    "player.start()"
+   ],
    "answer": true,
    "why": "reproducirSonido crea el reproductor con MediaPlayer.create y registra setOnCompletionListener { it.release() } para liberarlo en cuanto acaba. Para efectos cortos que suenan a la vez, la alternativa es SoundPool; MediaPlayer es para audio más largo.",
    "topic": "s10"
@@ -1402,7 +1532,11 @@
    "n": 107,
    "type": "vf",
    "text": "En un proyecto Android, el código Kotlin va en app/src/main/java (o kotlin), los recursos en app/src/main/res, el manifiesto en app/src/main/AndroidManifest.xml y la configuración de dependencias en los archivos de Gradle.",
-   "code": null,
+   "code": [
+    "app/src/main/java/...   -> código Kotlin",
+    "app/src/main/res/...    -> recursos (drawable, values, raw)",
+    "AndroidManifest.xml     -> identidad, permisos, actividades"
+   ],
    "answer": true,
    "why": "Esa es la estructura que se crea al abrir un proyecto. El paquete de la app (por ejemplo com.example.centroacogida) se corresponde con carpetas dentro de java. Los archivos nuevos se crean con clic derecho en el paquete, y el manifiesto y res están un nivel por encima.",
    "topic": "u1"
@@ -1429,7 +1563,13 @@
    "n": 110,
    "type": "vf",
    "text": "val declara una referencia que no se puede reasignar; var, una que sí. En un data class, los campos suelen ser val porque el estado se cambia creando copias con copy.",
-   "code": null,
+   "code": [
+    "data class Animal(val nombre: String, var edad: Int)",
+    "",
+    "val a = Animal(\"Toby\", 3)",
+    "a = Animal(\"Luna\", 2)   // no compila: val",
+    "a.edad = 4               // sí: var dentro del objeto"
+   ],
    "answer": true,
    "why": "val no significa que el objeto sea inmutable: si es una lista mutable, su contenido puede cambiar, pero la variable no puede apuntar a otra lista. En Compose y en los estados (AcogidaUiState, FormularioUiState) se usan val y copy para que cada cambio produzca un objeto nuevo.",
    "topic": "u2"
@@ -1464,7 +1604,10 @@
    "n": 113,
    "type": "vf",
    "text": "copy sustituye el objeto original, así que después de animal.copy(edad = 4) la variable animal ya tiene la nueva edad.",
-   "code": null,
+   "code": [
+    "val a = Animal(\"Toby\", 3)",
+    "val b = a.copy(edad = 4)   // a sigue con edad = 3"
+   ],
    "answer": false,
    "why": "copy devuelve un objeto nuevo y no toca el original. Si no se guarda el resultado (val nuevo = animal.copy(edad = 4)), el cambio se pierde; animal sigue con su edad. Esa inmutabilidad es la que usa Compose.",
    "topic": "u2"
@@ -1473,7 +1616,13 @@
    "n": 114,
    "type": "vf",
    "text": "Dos instancias de una clase normal con los mismos datos son iguales con ==, igual que en una data class.",
-   "code": null,
+   "code": [
+    "data class A(val x: Int)",
+    "class B(val x: Int)",
+    "",
+    "A(1) == A(1)   // true: equals generado",
+    "B(1) == B(1)   // false: compara identidad"
+   ],
    "answer": false,
    "why": "En una clase normal, == usa equals, que por defecto compara referencias: solo son iguales si son el mismo objeto. La data class genera equals con los datos, y por eso dos Animal con los mismos valores son iguales. Esa es la diferencia que se pregunta en el repaso.",
    "topic": "u2"
@@ -1494,7 +1643,10 @@
    "n": 116,
    "type": "vf",
    "text": "listOf y mutableListOf son lo mismo: las dos permiten añadir y quitar elementos.",
-   "code": null,
+   "code": [
+    "val fija = listOf(\"a\")            // fija.add(\"b\")  -> no compila",
+    "val mutable = mutableListOf(\"a\")  // mutable.add(\"b\") sí"
+   ],
    "answer": false,
    "why": "listOf crea una lista de solo lectura, sin add ni remove: para cambiarla hay que crear otra (con map, filter o plus). mutableListOf sí permite cambiar la lista, y es lo que no conviene hacer si la lista es estado de la interfaz.",
    "topic": "u2"
@@ -1705,7 +1857,13 @@
    "n": 130,
    "type": "vf",
    "text": "TopAppBar de Material 3 es experimental y hay que anotar el composable con @OptIn(ExperimentalMaterial3Api::class) para poder usarla.",
-   "code": null,
+   "code": [
+    "@OptIn(ExperimentalMaterial3Api::class)",
+    "@Composable",
+    "fun PantallaLista(viewModel: AcogidaViewModel) {",
+    "    TopAppBar(title = { Text(\"Animales\") })",
+    "}"
+   ],
    "answer": true,
    "why": "El compilador lo exige porque la API puede cambiar entre versiones de Material 3. El aviso dice que es experimental y sugiere la anotación; sin ella, no compila. Aparece en PantallaLista, PantallaDetalle, PantallaSolicitud y PantallaSolicitudes.",
    "topic": "u3"
@@ -1927,7 +2085,11 @@
    "n": 148,
    "type": "vf",
    "text": "El códec y el contenedor son lo mismo: un archivo MP4 siempre lleva vídeo H.264.",
-   "code": null,
+   "code": [
+    "MP4            -> contenedor (metadatos + pistas)",
+    "H.264 / AV1    -> códec de vídeo",
+    "AAC / Opus     -> códec de audio"
+   ],
    "answer": false,
    "why": "El contenedor (MP4, WebM) agrupa las pistas y el códec (H.264, VP9, AAC) dice cómo está comprimida cada una. Un MP4 puede llevar distintos códecs; por eso un reproductor puede abrir el archivo y no poder decodificar una pista.",
    "topic": "u5"
@@ -1936,7 +2098,10 @@
    "n": 149,
    "type": "vf",
    "text": "SoundPool es para efectos cortos que tienen que sonar al instante, varias veces y a la vez; MediaPlayer (o Media3) para audio largo y vídeo.",
-   "code": null,
+   "code": [
+    "val efectos = SoundPool.Builder().setMaxStreams(4).build()",
+    "val musica = MediaPlayer.create(context, R.raw.adoptado)"
+   ],
    "answer": true,
    "why": "SoundPool carga los sonidos en memoria y los dispara con baja latencia, perfecto para clics o avisos; para una canción o un vídeo hace falta un reproductor con estado, buffering y controles. En el proyecto, al enviar la solicitud se reproduce R.raw.adoptado con MediaPlayer.",
    "topic": "u5"
@@ -1954,7 +2119,13 @@
    "n": 151,
    "type": "vf",
    "text": "rememberInfiniteTransition permite animar un valor sin fin, y con infiniteRepeatable(tween(800), RepeatMode.Reverse) el valor va y vuelve cada 800 ms.",
-   "code": null,
+   "code": [
+    "val transicion = rememberInfiniteTransition()",
+    "val escala by transicion.animateFloat(",
+    "    initialValue = 1f, targetValue = 1.2f,",
+    "    animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse)",
+    ")"
+   ],
    "answer": true,
    "why": "Es la animación del aviso «Adopción urgente»: la transparencia baja de 1 a 0,3 y vuelve. RepeatMode.Restart empezaría de nuevo desde el valor inicial; Reverse hace el camino de vuelta. La animación debe usarse con moderación y respetar la accesibilidad.",
    "topic": "u5"
@@ -1972,7 +2143,10 @@
    "n": 153,
    "type": "vf",
    "text": "En Logcat, w y e son el mismo nivel: los dos son errores.",
-   "code": null,
+   "code": [
+    "Log.w(TAG, \"aviso\")   // W: advertencia, la app sigue",
+    "Log.e(TAG, \"error\")   // E: error"
+   ],
    "answer": false,
    "why": "w es un aviso (algo va mal pero la app sigue) y e es un error. d es depuración e i información. El nivel sirve para filtrar: al buscar un fallo se mira sobre todo e y las FATAL EXCEPTION.",
    "topic": "u5"
@@ -1981,7 +2155,12 @@
    "n": 154,
    "type": "vf",
    "text": "En Flutter, un widget es cada elemento de la interfaz (texto, botón, fila, pantalla) y se anidan unos dentro de otros formando un árbol.",
-   "code": null,
+   "code": [
+    "Column(children: [",
+    "  Text('Valora'),",
+    "  ElevatedButton(onPressed: ..., child: Text('Empezar')),",
+    "])"
+   ],
    "answer": true,
    "why": "La interfaz se describe componiendo widgets: un Scaffold con un AppBar y un cuerpo, dentro del cuerpo una Column con Texts, etc. El equivalente en Compose es el composable. Flutter dibuja ese árbol en la pantalla y lo reconstruye cuando cambia el estado.",
    "topic": "u6"
@@ -1999,7 +2178,13 @@
    "n": 156,
    "type": "vf",
    "text": "MaterialApp puede declarar las pantallas en routes con su ruta («/», «/nota») y una initialRoute; se navega con Navigator.pushNamed y se vuelve con Navigator.pop.",
-   "code": null,
+   "code": [
+    "MaterialApp(",
+    "  initialRoute: '/',",
+    "  routes: {'/': (_) => PantallaValora(), '/nota': (_) => PantallaNota()},",
+    ")",
+    "Navigator.pushNamed(context, '/nota')"
+   ],
    "answer": true,
    "why": "En ValoraFlutter, MaterialApp define initialRoute: '/' y routes con PantallaValora y PantallaNota. Navigator.pushNamed(context, '/nota') apila la pantalla nueva, y el AppBar pone solo la flecha de volver, que hace Navigator.pop. Es el equivalente a NavHost y navigate/popBackStack de Compose.",
    "topic": "u6"
@@ -2026,7 +2211,13 @@
    "n": 159,
    "type": "vf",
    "text": "initState se ejecuta una sola vez, al crear la pantalla, y es el sitio para lanzar la primera descarga; por eso en ValoraFlutter _carga = cargarEvaluaciones() está allí.",
-   "code": null,
+   "code": [
+    "@override",
+    "void initState() {",
+    "  super.initState();",
+    "  _carga = api.evaluaciones();   // una sola vez, al crear la pantalla",
+    "}"
+   ],
    "answer": true,
    "why": "El campo se declara como late Future<List<Evaluacion>> y se asigna en initState. Si la descarga se lanzara en build, se repetiría en cada reconstrucción y se multiplicarían las peticiones. build se ejecuta muchas veces; initState, una.",
    "topic": "u6"
@@ -2101,7 +2292,10 @@
    "text": "Si minSdk es 24, la app se puede instalar en un móvil con Android 6 (API 23).",
    "answer": false,
    "why": "No: minSdk marca el mínimo. Un móvil con API 23 no deja instalar el APK y Play Store tampoco se lo ofrece. Para que funcionara habría que bajar minSdk.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "minSdk = 24        // Android 7.0: en un móvil con API 23 no se instala"
+   ]
   },
   {
    "n": 164,
@@ -2117,7 +2311,14 @@
    "text": "El archivo build.gradle.kts de la app solo sirve para declarar dependencias; la versión de Android y el nombre del paquete van en el manifiesto.",
    "answer": false,
    "why": "El manifiesto no fija ninguna de las dos cosas: namespace, compileSdk, minSdk, targetSdk, versionCode y versionName se declaran en el bloque android { } de app/build.gradle.kts.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "android {",
+    "    namespace = \"com.example.centroacogida\"",
+    "    compileSdk = 36",
+    "    defaultConfig { minSdk = 24; targetSdk = 36 }",
+    "}"
+   ]
   },
   {
    "n": 166,
@@ -2133,7 +2334,11 @@
    "text": "El catálogo libs.versions.toml sustituye a build.gradle.kts, así que con él ya no hace falta ese archivo.",
    "answer": false,
    "why": "No lo sustituye: el catálogo solo guarda versiones y alias. El build sigue declarando plugins, android { } y dependencias, pero usando libs.androidx.room.runtime en vez de la versión escrita a mano.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "implementation(\"androidx.room:room-runtime:2.8.4\")   // escrito a mano",
+    "implementation(libs.room.runtime)                     // desde el catálogo"
+   ]
   },
   {
    "n": 168,
@@ -2173,7 +2378,12 @@
    "text": "Un composable con @Preview se puede ver en el panel de diseño de Android Studio sin ejecutar la app ni el emulador.",
    "answer": true,
    "why": "El panel ejecuta esa función con los parámetros del @Preview. Sirve para ajustar tamaños y colores rápido; no sustituye a probar en el emulador o en el móvil.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "@Preview(showBackground = true)",
+    "@Composable",
+    "private fun TarjetaPreview() { TarjetaAnimal(animalDePrueba) }"
+   ]
   },
   {
    "n": 173,
@@ -2213,7 +2423,10 @@
    "text": "El nombre que se ve debajo del icono se pone en versionName del build.gradle.kts, porque android:label no existe.",
    "answer": false,
    "why": "android:label sí existe y es lo que se muestra bajo el icono; en el manifiesto del proyecto es android:label=\"CentroAcogida\". versionName es otra cosa: el número de versión.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "<application android:label=\"@string/app_name\" ...>"
+   ]
   },
   {
    "n": 178,
@@ -2229,7 +2442,12 @@
    "text": "En Compose, Column apila los elementos en vertical, Row en horizontal y Box los superpone.",
    "answer": true,
    "why": "Son los tres contenedores básicos: Column para listas y formularios, Row para el icono al lado del texto, Box para poner una insignia encima de la imagen.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "Column { Text(\"A\"); Text(\"B\") }   // uno debajo de otro",
+    "Row { Text(\"A\"); Text(\"B\") }      // uno al lado del otro",
+    "Box { Text(\"A\") }                 // superpuesto"
+   ]
   },
   {
    "n": 180,
@@ -2237,7 +2455,11 @@
    "text": "Modifier.padding() hace que el elemento ocupe todo el ancho disponible de la pantalla.",
    "answer": false,
    "why": "padding() deja espacio alrededor del elemento. Para ocupar el ancho está fillMaxWidth(); para un ancho máximo concreto, widthIn(max = 600.dp), como en el detalle del proyecto.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "Modifier.padding(16.dp)    // espacio alrededor",
+    "Modifier.fillMaxWidth()    // ocupa todo el ancho disponible"
+   ]
   },
   {
    "n": 181,
@@ -2245,7 +2467,10 @@
    "text": "Un ViewModel sobrevive al giro de la pantalla: la actividad se destruye y se recrea, pero el ViewModel sigue con su estado.",
    "answer": true,
    "why": "Por eso el estado de la lista y del formulario no se guarda en la actividad. El ViewModel vive mientras la pantalla siga en la pila de navegación.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "val viewModel: AcogidaViewModel = viewModel()   // el mismo objeto tras el giro"
+   ]
   },
   {
    "n": 182,
@@ -2253,7 +2478,11 @@
    "text": "LaunchedEffect(Unit) ejecuta su bloque una sola vez, la primera vez que aparece el composable.",
    "answer": true,
    "why": "Con Unit la clave no cambia, así que no se repite en cada recomposición. Es el sitio para cargar datos o lanzar un sonido al entrar en la pantalla.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "LaunchedEffect(Unit) { viewModel.cargarAnimales() }   // una vez al aparecer",
+    "LaunchedEffect(viewModel.uiState) { ... }             // cada vez que cambia"
+   ]
   },
   {
    "n": 183,
@@ -2294,7 +2523,14 @@
    "text": "Un object es una única instancia (singleton) y un companion object guarda los miembros que en Java serían estáticos.",
    "answer": true,
    "why": "object Config { } se crea una sola vez, sin constructor. El companion object va dentro de una clase y se usa como Animal.crearDesdeJson(), sin instanciar nada.",
-   "topic": "u2"
+   "topic": "u2",
+   "code": [
+    "object Config { const val URL = \"https://...\" }",
+    "",
+    "class Contador {",
+    "    companion object { var total = 0 }   // compartido por todas las instancias",
+    "}"
+   ]
   },
   {
    "n": 187,
@@ -2314,7 +2550,11 @@
    "text": "groupBy devuelve un Map con una lista por cada valor de la clave: animales.groupBy { it.especie } da \"Perro\" -> [Toby, Bruno].",
    "answer": true,
    "why": "Es la forma de agrupar sin escribir bucles: la clave es el resultado de la lambda y el valor, la lista de elementos que la produjeron.",
-   "topic": "u2"
+   "topic": "u2",
+   "code": [
+    "animales.groupBy { it.especie }",
+    "// {\"Perro\": [Toby, Bruno], \"Gato\": [Luna, Nala]}"
+   ]
   },
   {
    "n": 189,
@@ -2378,7 +2618,15 @@
    "text": "Una enum class tiene un número fijo de valores y una sealed class permite que cada subtipo tenga sus propios datos.",
    "answer": true,
    "why": "enum sirve para estados simples (Urgente, Normal); sealed class para casos con campos distintos (Perro(nombre), Gato(nombre, vidas)), con un when exhaustivo.",
-   "topic": "u2"
+   "topic": "u2",
+   "code": [
+    "enum class Especie { PERRO, GATO }",
+    "",
+    "sealed class Estado {",
+    "    object Cargando : Estado()",
+    "    data class Datos(val lista: List<Animal>) : Estado()",
+    "}"
+   ]
   },
   {
    "n": 195,
@@ -2402,7 +2650,14 @@
    "text": "settings.gradle.kts sirve para declarar las dependencias de la app; los módulos del proyecto se declaran en build.gradle.kts.",
    "answer": false,
    "why": "Al revés: settings.gradle.kts declara los módulos con include(\":app\") y los repositorios con dependencyResolutionManagement. Las dependencias van en el build.gradle.kts de cada módulo.",
-   "topic": "s1"
+   "topic": "s1",
+   "code": [
+    "// settings.gradle.kts",
+    "include(\":app\")",
+    "dependencyResolutionManagement {",
+    "    repositories { google(); mavenCentral() }",
+    "}"
+   ]
   },
   {
    "n": 198,
@@ -2410,7 +2665,13 @@
    "text": "En el bloque plugins { } de app/build.gradle.kts se aplican com.android.application, el plugin de Kotlin y el de Compose.",
    "answer": true,
    "why": "Cada uno aporta una parte: el empaquetado de Android, la compilación de Kotlin (.kt) y el compilador de Compose. Si falta el de Compose, los @Composable no compilan.",
-   "topic": "s1"
+   "topic": "s1",
+   "code": [
+    "plugins {",
+    "    alias(libs.plugins.android.application)",
+    "    alias(libs.plugins.kotlin.compose)",
+    "}"
+   ]
   },
   {
    "n": 199,
@@ -2442,7 +2703,10 @@
    "text": "buildFeatures { compose = true } activa el compilador de Compose en el módulo; sin esa línea los @Composable no compilan.",
    "answer": true,
    "why": "Ese interruptor conecta el plugin de Compose con el módulo. En el mismo bloque se activan buildConfig o viewBinding cuando se necesitan.",
-   "topic": "s1"
+   "topic": "s1",
+   "code": [
+    "buildFeatures { compose = true }   // sin esto los @Composable no compilan"
+   ]
   },
   {
    "n": 203,
@@ -2482,7 +2746,14 @@
    "text": "@SerialName cambia el nombre de la clase en Kotlin; para renombrar una clave del JSON se usa @Transient.",
    "answer": false,
    "why": "@SerialName(\"nombre_completo\") empareja una clave del JSON con una propiedad de nombre distinto. @Transient excluye la propiedad de la serialización: no se escribe ni se espera en el JSON.",
-   "topic": "s8"
+   "topic": "s8",
+   "code": [
+    "@Serializable",
+    "data class Animal(",
+    "    val id: Int,",
+    "    @SerialName(\"nombre_comun\") val nombre: String",
+    ")"
+   ]
   },
   {
    "n": 208,
@@ -2490,7 +2761,14 @@
    "text": "KSP genera el código de Room al compilar; sin el plugin ksp y la dependencia ksp(room-compiler) no existen las implementaciones del DAO.",
    "answer": true,
    "why": "Room escribe clases generadas (SolicitudDao_Impl) con el procesador en tiempo de compilación. Sin ese paso, el @Dao se queda sin implementación y el proyecto no compila.",
-   "topic": "s5"
+   "topic": "s5",
+   "code": [
+    "plugins { alias(libs.plugins.ksp) }",
+    "dependencies {",
+    "    implementation(libs.androidx.room.runtime)",
+    "    ksp(libs.androidx.room.compiler)",
+    "}"
+   ]
   },
   {
    "n": 209,
@@ -2498,7 +2776,15 @@
    "text": "El tema de Compose se define en Kotlin (Theme.kt con MaterialTheme y colorScheme), no en res/values/themes.xml.",
    "answer": true,
    "why": "La plantilla de Compose genera ui/theme/Theme.kt, Color.kt y Type.kt. themes.xml solo queda para el arranque de la actividad y el splash, no para los colores de los composables.",
-   "topic": "u3"
+   "topic": "u3",
+   "code": [
+    "// ui/theme/Theme.kt",
+    "private val Colors = lightColorScheme(primary = Teal)",
+    "@Composable",
+    "fun CentroAcogidaTheme(content: @Composable () -> Unit) {",
+    "    MaterialTheme(colorScheme = Colors, content = content)",
+    "}"
+   ]
   },
   {
    "n": 210,
@@ -2514,7 +2800,13 @@
    "text": "La carpeta res se organiza por tipo (drawable, values, raw) y Android elige values-es o values-night según el idioma y el tema.",
    "answer": true,
    "why": "Los sufijos de carpeta son configuración: values-es para español, values-night para modo oscuro, drawable-xxhdpi para densidad alta. Android elige la variante al vuelo, sin código.",
-   "topic": "u1b"
+   "topic": "u1b",
+   "code": [
+    "res/values/strings.xml       -> textos (values-es para español)",
+    "res/values-night/themes.xml  -> variante en modo oscuro",
+    "res/drawable/                -> imágenes",
+    "res/raw/                     -> sonidos"
+   ]
   },
   {
    "n": 212,
@@ -2530,7 +2822,12 @@
    "text": "@Preview se puede repetir varias veces sobre el mismo composable para verlo con otro nombre, tamaño o tema.",
    "answer": true,
    "why": "Cada @Preview dibuja una variante en el panel de diseño: se puede tener PreviewMóvil, PreviewTableta y PreviewOscuro del mismo composable, cada una con sus parámetros.",
-   "topic": "u3"
+   "topic": "u3",
+   "code": [
+    "@Preview(name = \"Móvil\", widthDp = 360, heightDp = 800)",
+    "@Preview(name = \"Tableta\", widthDp = 840, heightDp = 1200)",
+    "@Composable private fun ListaPreview() { ... }"
+   ]
   },
   {
    "n": 214,
