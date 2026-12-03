@@ -2335,21 +2335,13 @@
   {
    "n": 191,
    "type": "vf",
-   "text": "Si aparece un error de Gradle, lo normal es volver a pulsar Run varias veces hasta que desaparezca solo.",
-   "answer": false,
-   "why": "Los errores de Gradle no se arreglan solos: hay que leer la primera línea del mensaje (falta una dependencia, una versión, un permiso…) y corregirla. Repetir Run solo pierde tiempo.",
-   "topic": "u1b"
-  },
-  {
-   "n": 192,
-   "type": "vf",
    "text": "Un filtro de Logcat como package:com.example.centroacogida deja solo los mensajes de la app y esconde el ruido del sistema.",
    "answer": true,
    "why": "Con cientos de líneas por segundo, el filtro por paquete o por etiqueta es lo que hace legible Logcat. También se puede filtrar por nivel para ver solo errores.",
    "topic": "u1b"
   },
   {
-   "n": 193,
+   "n": 192,
    "type": "vf",
    "text": "En Compose, Column apila los elementos en vertical, Row en horizontal y Box los superpone.",
    "answer": true,
@@ -2357,7 +2349,7 @@
    "topic": "u1b"
   },
   {
-   "n": 194,
+   "n": 193,
    "type": "vf",
    "text": "Modifier.padding() hace que el elemento ocupe todo el ancho disponible de la pantalla.",
    "answer": false,
@@ -2365,7 +2357,7 @@
    "topic": "u1b"
   },
   {
-   "n": 195,
+   "n": 194,
    "type": "vf",
    "text": "remember guarda un valor también al girar la pantalla, así que no hace falta rememberSaveable.",
    "answer": false,
@@ -2373,7 +2365,7 @@
    "topic": "u1b"
   },
   {
-   "n": 196,
+   "n": 195,
    "type": "vf",
    "text": "Un ViewModel sobrevive al giro de la pantalla: la actividad se destruye y se recrea, pero el ViewModel sigue con su estado.",
    "answer": true,
@@ -2381,7 +2373,7 @@
    "topic": "u1b"
   },
   {
-   "n": 197,
+   "n": 196,
    "type": "vf",
    "text": "collectAsState() convierte un StateFlow del ViewModel en un State que Compose puede leer y observar.",
    "answer": true,
@@ -2389,7 +2381,7 @@
    "topic": "u1b"
   },
   {
-   "n": 198,
+   "n": 197,
    "type": "vf",
    "text": "LaunchedEffect(Unit) ejecuta su bloque una sola vez, la primera vez que aparece el composable.",
    "answer": true,
@@ -2397,7 +2389,7 @@
    "topic": "u1b"
   },
   {
-   "n": 199,
+   "n": 198,
    "type": "vf",
    "text": "En Navigation Compose, startDestination indica la pantalla a la que se vuelve al pulsar atrás.",
    "answer": false,
@@ -2405,7 +2397,7 @@
    "topic": "u1b"
   },
   {
-   "n": 200,
+   "n": 199,
    "type": "vf",
    "text": "Una función de extensión añade funciones a una clase sin modificarla, así que luna.ficha() funciona aunque Animal no tenga ese método.",
    "answer": true,
@@ -2418,7 +2410,7 @@
    ]
   },
   {
-   "n": 201,
+   "n": 200,
    "type": "vf",
    "text": "lateinit sirve para cualquier propiedad, también para un val que se inicializa más tarde.",
    "answer": false,
@@ -2430,7 +2422,7 @@
    ]
   },
   {
-   "n": 202,
+   "n": 201,
    "type": "vf",
    "text": "Un object es una única instancia (singleton) y un companion object guarda los miembros que en Java serían estáticos.",
    "answer": true,
@@ -2438,7 +2430,7 @@
    "topic": "u2"
   },
   {
-   "n": 203,
+   "n": 202,
    "type": "vf",
    "text": "Una sealed class limita sus subtipos al mismo archivo, así que un when sobre ella puede cubrir todos los casos sin else.",
    "answer": true,
@@ -2446,7 +2438,7 @@
    "topic": "u2"
   },
   {
-   "n": 204,
+   "n": 203,
    "type": "vf",
    "text": "sortedBy ordena la lista original en su sitio, igual que sortBy.",
    "answer": false,
@@ -2458,7 +2450,7 @@
    ]
   },
   {
-   "n": 205,
+   "n": 204,
    "type": "vf",
    "text": "groupBy devuelve un Map con una lista por cada valor de la clave: animales.groupBy { it.especie } da \"Perro\" -> [Toby, Bruno].",
    "answer": true,
@@ -2466,7 +2458,7 @@
    "topic": "u2"
   },
   {
-   "n": 206,
+   "n": 205,
    "type": "vf",
    "text": "first() devuelve null cuando no encuentra nada, por eso no hace falta firstOrNull().",
    "answer": false,
@@ -2478,7 +2470,7 @@
    ]
   },
   {
-   "n": 207,
+   "n": 206,
    "type": "vf",
    "text": "En una lambda con varias líneas, el valor que devuelve es el de la última expresión.",
    "answer": true,
@@ -2492,7 +2484,7 @@
    ]
   },
   {
-   "n": 208,
+   "n": 207,
    "type": "vf",
    "text": "Una función con cuerpo entre llaves y sin tipo de retorno declarado devuelve Unit, aunque la última línea sea un número.",
    "answer": true,
@@ -2507,7 +2499,7 @@
    ]
   },
   {
-   "n": 209,
+   "n": 208,
    "type": "vf",
    "text": "En Kotlin, == compara referencias y === compara contenido, igual que en Java.",
    "answer": false,
@@ -2521,7 +2513,7 @@
    ]
   },
   {
-   "n": 210,
+   "n": 209,
    "type": "vf",
    "text": "Una función suspend solo se puede llamar desde otra corrutina o desde un builder como launch.",
    "answer": true,
@@ -2529,7 +2521,7 @@
    "topic": "u2"
   },
   {
-   "n": 211,
+   "n": 210,
    "type": "vf",
    "text": "runBlocking es la forma recomendada de llamar a una función suspend desde un composable, porque no bloquea.",
    "answer": false,
@@ -2537,7 +2529,7 @@
    "topic": "u2"
   },
   {
-   "n": 212,
+   "n": 211,
    "type": "vf",
    "text": "Una enum class tiene un número fijo de valores y una sealed class permite que cada subtipo tenga sus propios datos.",
    "answer": true,
@@ -2545,7 +2537,7 @@
    "topic": "u2"
   },
   {
-   "n": 213,
+   "n": 212,
    "type": "vf",
    "text": "En Kotlin las clases y las funciones son abiertas por defecto, así que cualquier clase se puede heredar sin poner open.",
    "answer": false,
@@ -2553,7 +2545,7 @@
    "topic": "u2"
   },
   {
-   "n": 214,
+   "n": 213,
    "type": "vf",
    "text": "El archivo gradle/wrapper/gradle-wrapper.properties fija la versión de Gradle del proyecto y gradlew es el script que la descarga y la usa.",
    "answer": true,
@@ -2561,7 +2553,7 @@
    "topic": "s1"
   },
   {
-   "n": 215,
+   "n": 214,
    "type": "vf",
    "text": "settings.gradle.kts sirve para declarar las dependencias de la app; los módulos del proyecto se declaran en build.gradle.kts.",
    "answer": false,
@@ -2569,7 +2561,7 @@
    "topic": "s1"
   },
   {
-   "n": 216,
+   "n": 215,
    "type": "vf",
    "text": "En el bloque plugins { } de app/build.gradle.kts se aplican com.android.application, el plugin de Kotlin y el de Compose.",
    "answer": true,
@@ -2577,7 +2569,7 @@
    "topic": "s1"
   },
   {
-   "n": 217,
+   "n": 216,
    "type": "vf",
    "text": "El bloque buildTypes solo sirve para firmar el APK; minifyEnabled y R8 no se configuran ahí.",
    "answer": false,
@@ -2585,7 +2577,7 @@
    "topic": "s1"
   },
   {
-   "n": 218,
+   "n": 217,
    "type": "vf",
    "text": "namespace fija el paquete de la clase R y applicationId el identificador con el que se instala y se publica la app; pueden ser distintos.",
    "answer": true,
@@ -2593,7 +2585,7 @@
    "topic": "s1"
   },
   {
-   "n": 219,
+   "n": 218,
    "type": "vf",
    "text": "El texto de los botones se escribe directamente en el composable; strings.xml solo se usa en las apps con layouts XML.",
    "answer": false,
@@ -2601,7 +2593,7 @@
    "topic": "s1"
   },
   {
-   "n": 220,
+   "n": 219,
    "type": "vf",
    "text": "buildFeatures { compose = true } activa el compilador de Compose en el módulo; sin esa línea los @Composable no compilan.",
    "answer": true,
@@ -2609,7 +2601,7 @@
    "topic": "s1"
   },
   {
-   "n": 221,
+   "n": 220,
    "type": "vf",
    "text": "debugImplementation y implementation hacen lo mismo, así que se pueden usar indistintamente.",
    "answer": false,
@@ -2617,7 +2609,7 @@
    "topic": "s1"
   },
   {
-   "n": 222,
+   "n": 221,
    "type": "vf",
    "text": "Desde Android 12, la actividad que abre la app desde el lanzador tiene que declarar android:exported=\"true\" en el manifiesto.",
    "answer": true,
@@ -2625,7 +2617,7 @@
    "topic": "s1"
   },
   {
-   "n": 223,
+   "n": 222,
    "type": "vf",
    "text": "La etiqueta uses-permission va dentro de <application>, justo después de android:label.",
    "answer": false,
@@ -2633,7 +2625,7 @@
    "topic": "s1"
   },
   {
-   "n": 224,
+   "n": 223,
    "type": "vf",
    "text": "En Room, si cambias las columnas de una entidad hay que subir version y añadir un Migration, o la app falla al abrir la base de datos.",
    "answer": true,
@@ -2641,7 +2633,7 @@
    "topic": "s5"
   },
   {
-   "n": 225,
+   "n": 224,
    "type": "vf",
    "text": "En Retrofit, baseUrl tiene que terminar en / y @GET(\"animales.json\") va sin / delante, porque las dos partes se concatenan.",
    "answer": true,
@@ -2649,7 +2641,7 @@
    "topic": "s8"
   },
   {
-   "n": 226,
+   "n": 225,
    "type": "vf",
    "text": "@SerialName cambia el nombre de la clase en Kotlin; para renombrar una clave del JSON se usa @Transient.",
    "answer": false,
@@ -2657,7 +2649,7 @@
    "topic": "s8"
   },
   {
-   "n": 227,
+   "n": 226,
    "type": "vf",
    "text": "KSP genera el código de Room al compilar; sin el plugin ksp y la dependencia ksp(room-compiler) no existen las implementaciones del DAO.",
    "answer": true,
@@ -2665,7 +2657,7 @@
    "topic": "s5"
   },
   {
-   "n": 228,
+   "n": 227,
    "type": "vf",
    "text": "En Compose, cada recomposición crea de nuevo todos los objetos del composable, por eso no se usa remember.",
    "answer": false,
@@ -2673,7 +2665,7 @@
    "topic": "u3"
   },
   {
-   "n": 229,
+   "n": 228,
    "type": "vf",
    "text": "El tema de Compose se define en Kotlin (Theme.kt con MaterialTheme y colorScheme), no en res/values/themes.xml.",
    "answer": true,
@@ -2681,7 +2673,7 @@
    "topic": "u3"
   },
   {
-   "n": 230,
+   "n": 229,
    "type": "vf",
    "text": "Los tests de app/src/test se ejecutan en el emulador y los de app/src/androidTest en el ordenador.",
    "answer": false,
@@ -2689,7 +2681,7 @@
    "topic": "u1b"
   },
   {
-   "n": 231,
+   "n": 230,
    "type": "vf",
    "text": "La carpeta res se organiza por tipo (drawable, values, raw) y Android elige values-es o values-night según el idioma y el tema.",
    "answer": true,
@@ -2697,7 +2689,7 @@
    "topic": "u1b"
   },
   {
-   "n": 232,
+   "n": 231,
    "type": "vf",
    "text": "El plugin com.android.application genera el APK instalable; com.android.library crea un módulo que otra app importa y que no se instala por sí solo.",
    "answer": true,
@@ -2705,7 +2697,7 @@
    "topic": "s1"
   },
   {
-   "n": 233,
+   "n": 232,
    "type": "vf",
    "text": "@Preview se puede repetir varias veces sobre el mismo composable para verlo con otro nombre, tamaño o tema.",
    "answer": true,
@@ -2713,7 +2705,7 @@
    "topic": "u3"
   },
   {
-   "n": 234,
+   "n": 233,
    "type": "vf",
    "text": "El idioma del emulador y el tamaño de letra del sistema se cambian en Ajustes, y sirven para probar los sp y las traducciones.",
    "answer": true,
@@ -2721,7 +2713,7 @@
    "topic": "u1b"
   },
   {
-   "n": 235,
+   "n": 234,
    "type": "vf",
    "text": "Un proyecto de Compose necesita una actividad por pantalla, como en el modelo clásico con layouts XML.",
    "answer": false,
@@ -2729,7 +2721,7 @@
    "topic": "u3"
   },
   {
-   "n": 236,
+   "n": 235,
    "type": "vf",
    "text": "El manifiesto sigue declarando la MainActivity con el intent-filter MAIN y LAUNCHER, aunque la app tenga varias pantallas en Compose.",
    "answer": true,
@@ -2737,7 +2729,7 @@
    "topic": "u3"
   },
   {
-   "n": 237,
+   "n": 236,
    "type": "vf",
    "text": "En dependencies se escribe siempre el grupo, el artefacto y la versión a mano: el catálogo solo sirve para documentar.",
    "answer": false,
