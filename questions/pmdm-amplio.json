@@ -2551,6 +2551,198 @@
    "answer": false,
    "why": "Son finales por defecto: para heredar hay que marcar la clase con open, y cada función que se sobrescriba también. Es lo contrario que en Java, y evita herencias no previstas.",
    "topic": "u2"
+  },
+  {
+   "n": 214,
+   "type": "vf",
+   "text": "El archivo gradle/wrapper/gradle-wrapper.properties fija la versión de Gradle del proyecto y gradlew es el script que la descarga y la usa.",
+   "answer": true,
+   "why": "wrapper.properties apunta a la distribución que hay que usar y gradlew la descarga la primera vez. Por eso el proyecto compila igual en cualquier ordenador, sin instalar Gradle a mano.",
+   "topic": "s1"
+  },
+  {
+   "n": 215,
+   "type": "vf",
+   "text": "settings.gradle.kts sirve para declarar las dependencias de la app; los módulos del proyecto se declaran en build.gradle.kts.",
+   "answer": false,
+   "why": "Al revés: settings.gradle.kts declara los módulos con include(\":app\") y los repositorios con dependencyResolutionManagement. Las dependencias van en el build.gradle.kts de cada módulo.",
+   "topic": "s1"
+  },
+  {
+   "n": 216,
+   "type": "vf",
+   "text": "En el bloque plugins { } de app/build.gradle.kts se aplican com.android.application, el plugin de Kotlin y el de Compose.",
+   "answer": true,
+   "why": "Cada uno aporta una parte: el empaquetado de Android, la compilación de Kotlin (.kt) y el compilador de Compose. Si falta el de Compose, los @Composable no compilan.",
+   "topic": "s1"
+  },
+  {
+   "n": 217,
+   "type": "vf",
+   "text": "El bloque buildTypes solo sirve para firmar el APK; minifyEnabled y R8 no se configuran ahí.",
+   "answer": false,
+   "why": "buildTypes { debug { } release { isMinifyEnabled = true } } dice qué cambia entre variantes: minificar y ofuscar con R8, firmar, activar o no depuración. La firma es una de esas diferencias.",
+   "topic": "s1"
+  },
+  {
+   "n": 218,
+   "type": "vf",
+   "text": "namespace fija el paquete de la clase R y applicationId el identificador con el que se instala y se publica la app; pueden ser distintos.",
+   "answer": true,
+   "why": "Por eso se puede desarrollar con namespace \"com.example.centroacogida\" y publicar con otro id (o tener una versión de pruebas) sin tocar el código. applicationId es lo que ve el móvil y Play Store.",
+   "topic": "s1"
+  },
+  {
+   "n": 219,
+   "type": "vf",
+   "text": "El texto de los botones se escribe directamente en el composable; strings.xml solo se usa en las apps con layouts XML.",
+   "answer": false,
+   "why": "En Compose también: stringResource(R.string.enviar) da el texto y permite traducirlo con values-en/strings.xml sin tocar el código. Escribir el literal en el composable es lo que evita el sistema de recursos.",
+   "topic": "s1"
+  },
+  {
+   "n": 220,
+   "type": "vf",
+   "text": "buildFeatures { compose = true } activa el compilador de Compose en el módulo; sin esa línea los @Composable no compilan.",
+   "answer": true,
+   "why": "Ese interruptor conecta el plugin de Compose con el módulo. En el mismo bloque se activan buildConfig o viewBinding cuando se necesitan.",
+   "topic": "s1"
+  },
+  {
+   "n": 221,
+   "type": "vf",
+   "text": "debugImplementation y implementation hacen lo mismo, así que se pueden usar indistintamente.",
+   "answer": false,
+   "why": "debugImplementation solo entra en la variante debug: así el ui-tooling y los inspectores de Compose no acaban en el APK de release. Sirve para herramientas que solo se usan desarrollando.",
+   "topic": "s1"
+  },
+  {
+   "n": 222,
+   "type": "vf",
+   "text": "Desde Android 12, la actividad que abre la app desde el lanzador tiene que declarar android:exported=\"true\" en el manifiesto.",
+   "answer": true,
+   "why": "exported indica si otra aplicación puede lanzarla, y el lanzador es otra aplicación. Sin ese atributo la instalación falla en Android 12 o superior.",
+   "topic": "s1"
+  },
+  {
+   "n": 223,
+   "type": "vf",
+   "text": "La etiqueta uses-permission va dentro de <application>, justo después de android:label.",
+   "answer": false,
+   "why": "uses-permission es hija directa de <manifest>, antes de <application>. <application> contiene los componentes (activity, service, receiver), no los permisos; si va dentro, no se procesa.",
+   "topic": "s1"
+  },
+  {
+   "n": 224,
+   "type": "vf",
+   "text": "En Room, si cambias las columnas de una entidad hay que subir version y añadir un Migration, o la app falla al abrir la base de datos.",
+   "answer": true,
+   "why": "Room guarda el esquema y compara: si la versión sube sin migración lanza IllegalStateException y la app se cierra al abrir la base de datos. Con fallbackToDestructiveMigration se borra y se recrea, perdiendo los datos.",
+   "topic": "s5"
+  },
+  {
+   "n": 225,
+   "type": "vf",
+   "text": "En Retrofit, baseUrl tiene que terminar en / y @GET(\"animales.json\") va sin / delante, porque las dos partes se concatenan.",
+   "answer": true,
+   "why": "Retrofit lanza IllegalArgumentException si baseUrl no acaba en /. Si @GET empieza por /, se descarta la ruta base y la petición va a otro sitio: la URL final es baseUrl + ruta, tal cual.",
+   "topic": "s8"
+  },
+  {
+   "n": 226,
+   "type": "vf",
+   "text": "@SerialName cambia el nombre de la clase en Kotlin; para renombrar una clave del JSON se usa @Transient.",
+   "answer": false,
+   "why": "@SerialName(\"nombre_completo\") empareja una clave del JSON con una propiedad de nombre distinto. @Transient excluye la propiedad de la serialización: no se escribe ni se espera en el JSON.",
+   "topic": "s8"
+  },
+  {
+   "n": 227,
+   "type": "vf",
+   "text": "KSP genera el código de Room al compilar; sin el plugin ksp y la dependencia ksp(room-compiler) no existen las implementaciones del DAO.",
+   "answer": true,
+   "why": "Room escribe clases generadas (SolicitudDao_Impl) con el procesador en tiempo de compilación. Sin ese paso, el @Dao se queda sin implementación y el proyecto no compila.",
+   "topic": "s5"
+  },
+  {
+   "n": 228,
+   "type": "vf",
+   "text": "En Compose, cada recomposición crea de nuevo todos los objetos del composable, por eso no se usa remember.",
+   "answer": false,
+   "why": "Se puede recomponer muchas veces, y remember existe justo para no recrear lo que debe sobrevivir (el estado, un objeto caro de construir). Sin remember, el estado se reiniciaría en cada recomposición.",
+   "topic": "u3"
+  },
+  {
+   "n": 229,
+   "type": "vf",
+   "text": "El tema de Compose se define en Kotlin (Theme.kt con MaterialTheme y colorScheme), no en res/values/themes.xml.",
+   "answer": true,
+   "why": "La plantilla de Compose genera ui/theme/Theme.kt, Color.kt y Type.kt. themes.xml solo queda para el arranque de la actividad y el splash, no para los colores de los composables.",
+   "topic": "u3"
+  },
+  {
+   "n": 230,
+   "type": "vf",
+   "text": "Los tests de app/src/test se ejecutan en el emulador y los de app/src/androidTest en el ordenador.",
+   "answer": false,
+   "why": "Al revés: app/src/test son tests unitarios de JVM, rápidos y sin Android; app/src/androidTest son instrumentados y necesitan emulador o móvil porque usan la API de Android.",
+   "topic": "u1b"
+  },
+  {
+   "n": 231,
+   "type": "vf",
+   "text": "La carpeta res se organiza por tipo (drawable, values, raw) y Android elige values-es o values-night según el idioma y el tema.",
+   "answer": true,
+   "why": "Los sufijos de carpeta son configuración: values-es para español, values-night para modo oscuro, drawable-xxhdpi para densidad alta. Android elige la variante al vuelo, sin código.",
+   "topic": "u1b"
+  },
+  {
+   "n": 232,
+   "type": "vf",
+   "text": "El plugin com.android.application genera el APK instalable; com.android.library crea un módulo que otra app importa y que no se instala por sí solo.",
+   "answer": true,
+   "why": "library empaqueta código y recursos para que los consuma otro módulo; application es el que produce el APK/AAB y el que se instala. Un proyecto puede tener varios library y un solo application.",
+   "topic": "s1"
+  },
+  {
+   "n": 233,
+   "type": "vf",
+   "text": "@Preview se puede repetir varias veces sobre el mismo composable para verlo con otro nombre, tamaño o tema.",
+   "answer": true,
+   "why": "Cada @Preview dibuja una variante en el panel de diseño: se puede tener PreviewMóvil, PreviewTableta y PreviewOscuro del mismo composable, cada una con sus parámetros.",
+   "topic": "u3"
+  },
+  {
+   "n": 234,
+   "type": "vf",
+   "text": "El idioma del emulador y el tamaño de letra del sistema se cambian en Ajustes, y sirven para probar los sp y las traducciones.",
+   "answer": true,
+   "why": "Son ajustes del propio Android virtual: al subir el tamaño de letra se ve si un texto rompe el diseño, y al cambiar de idioma si falta una traducción en values-xx.",
+   "topic": "u1b"
+  },
+  {
+   "n": 235,
+   "type": "vf",
+   "text": "Un proyecto de Compose necesita una actividad por pantalla, como en el modelo clásico con layouts XML.",
+   "answer": false,
+   "why": "Con Compose lo normal es una sola MainActivity con un NavHost; las pantallas son composables, no actividades, así que no hay que registrarlas en el manifiesto.",
+   "topic": "u3"
+  },
+  {
+   "n": 236,
+   "type": "vf",
+   "text": "El manifiesto sigue declarando la MainActivity con el intent-filter MAIN y LAUNCHER, aunque la app tenga varias pantallas en Compose.",
+   "answer": true,
+   "why": "Esa actividad es la única que el lanzador ve; dentro, el NavHost cambia de pantalla sin tocar el manifiesto. MAIN indica la acción y LAUNCHER que aparece en el cajón de apps.",
+   "topic": "u3"
+  },
+  {
+   "n": 237,
+   "type": "vf",
+   "text": "En dependencies se escribe siempre el grupo, el artefacto y la versión a mano: el catálogo solo sirve para documentar.",
+   "answer": false,
+   "why": "Justo lo que evita el catálogo: implementation(libs.androidx.room.runtime) resuelve grupo, artefacto y versión desde [libraries] de libs.versions.toml. Escribirlos a mano es lo que el catálogo sustituye.",
+   "topic": "s1"
   }
  ]
 }
