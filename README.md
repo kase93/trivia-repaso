@@ -11,7 +11,7 @@ Todo lo necesario para empezar —material, duración y tema— cabe en la prime
 Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo con doble clic. También puedes clonar el repo y ejecutar `abrir-trivia.bat`.
 
 - **105 preguntas** de Desarrollo de Interfaces.
-- **186 preguntas** de Programación Multimedia en un único material (PMDM AMPLIO): repaso simple, proyecto «Centro de acogida» y ampliación del temario.
+- **179 preguntas** de Programación Multimedia en un único material (PMDM AMPLIO): repaso simple, proyecto «Centro de acogida» y ampliación del temario.
 - Partidas de 10, 20 o todas las preguntas, con filtro por tema.
 - Preguntas de verdadero/falso y de unir pares, con explicación tras cada respuesta.
 - Animación al encadenar 3 aciertos (y cada 5 después).
