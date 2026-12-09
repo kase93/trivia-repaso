@@ -1,6 +1,6 @@
 # TriviaRepaso — 2.º DAM
 
-Juego de trivia autocontenido para repasar los bancos de preguntas de **Desarrollo de Interfaces** y **Programación Multimedia** (2.º DAM).
+Juego de trivia autocontenido para repasar los bancos de preguntas de **Desarrollo de Interfaces**, **Programación Multimedia** y **Acceso a Datos · Tema 3** (2.º DAM).
 
 ## Jugar
 
@@ -13,17 +13,20 @@ Al abrir el juego, elige el **material** en la portada:
 
 - **Desarrollo de Interfaces:** 105 preguntas.
 - **PMDM AMPLIO:** 203 preguntas en un solo material; unifican el repaso simple, el proyecto «Centro de acogida» y la ampliación del temario y de Flutter.
+- **Acceso a Datos · Tema 3:** 147 preguntas de estilo simulacro sobre ORM, JPA e Hibernate (entidades, relaciones, herencia, ciclo de vida, consultas y código con huecos).
 
 ### Cómo se juega
 
 - Elige **10**, **20** o **todas** las preguntas del material, y opcionalmente filtra por tema.
 - **Verdadero/falso:** responde con `V` / `F` o `1` / `2`.
-- **Unir pares:** aparecen cinco elementos a la izquierda y seis respuestas posibles. Elige una letra para cada elemento y pulsa **Comprobar parejas**.
+- **Test de 3 opciones:** elige una de las tres respuestas; solo una es correcta. Es el formato principal de AD Tema 3, junto a V/F y código.
+- **Unir pares (otros materiales):** aparecen varios elementos a la izquierda y una lista de respuestas (con alguna de más). Elige una letra para cada elemento y pulsa **Comprobar parejas**.
+- **Completar código:** cada hueco `[[n]]` se convierte en un desplegable con 3 opciones. Elige una opción por hueco y pulsa **Comprobar código**.
 - Pulsa `Enter` o `Espacio` para pasar a la siguiente pregunta una vez comprobada.
 - Al encadenar 3 aciertos (y cada 5 después) se celebra la racha con una animación breve.
 - Si una pregunta cita otra («pregunta 34», «preguntas 83 y 92»), aparece un bloque **Contexto** con el enunciado y el código de la pregunta citada.
-- Cada respuesta muestra la explicación del banco y, en las de unir pares, las cinco parejas completas.
-- Puntuación: 10 puntos por pregunta acertada + 2 por cada acierto consecutivo extra (máximo 20 por pregunta). En las de unir pares hay que acertar las cuatro parejas para sumar.
+- Cada respuesta muestra la explicación del banco; en las de test, la opción correcta; en las de unir pares, todas las parejas completas; y en las de código, el fragmento correcto de cada hueco.
+- Puntuación: 10 puntos por pregunta acertada + 2 por cada acierto consecutivo extra (máximo 20 por pregunta). En las de unir pares hay que acertar todas las parejas para sumar; en las de código, todos los huecos; en V/F y test, basta con elegir la respuesta correcta.
 - El récord de precisión (por material), el material elegido y el tema claro/oscuro se guardan en el navegador (`localStorage`).
 
 ## Archivos
@@ -36,11 +39,14 @@ Al abrir el juego, elige el **material** en la portada:
 | `questions/` | Un JSON por material; el build los lee todos. |
 | `questions/desarrollo-interfaces.json` | Banco DI: 105 preguntas y sus temas. |
 | `questions/pmdm-amplio.json` | Banco PMDM AMPLIO: 203 preguntas y 18 temas (repaso simple, proyecto y ampliación). |
+| `questions/acceso-datos-tema3.json` | Simulacro AD Tema 3: 147 preguntas y 13 temas (V/F, test de 3 opciones y código con huecos; sin unir pares). |
 | `build_trivia.py` | Inyecta todos los JSON de `questions/` en la plantilla y genera `trivia-DI.html`. |
 | `extract_banco.py` | Reextrae DI desde su PDF y escribe `questions/desarrollo-interfaces.json`. |
 | `extract_pmdm.py` | Reextrae Programación Multimedia desde su PDF (material antiguo, ya no se usa). |
 | `banco-preguntas-solucion.pdf` | Copia del PDF de DI. |
 | `banco-preguntas-pmdm.pdf` | Copia del PDF de Programación Multimedia. |
+| `AD_Tema3_Simulacro_Examen_ALUMNADO_Nortempo.pdf` | Simulacro original de Acceso a Datos, Tema 3. |
+| `AD_Tema3_Cuaderno_de_estudio_Nortempo.pdf` | Cuaderno de estudio del Tema 3. |
 
 `questions.json` y `apuntes.json` en la raíz son la salida intermedia antigua de `extract_banco.py`; el juego ya no los usa directamente.
 
@@ -96,7 +102,22 @@ Cada pregunta puede ser de verdadero/falso:
 { "n": 1, "type": "vf", "text": "Enunciado", "code": null, "answer": true, "why": "Explicación", "apunte": null, "topic": "1" }
 ```
 
-o de unir pares:
+de test con 3 opciones (solo una correcta; `answer` es el índice 0–2):
+
+```json
+{
+  "n": 2,
+  "type": "choice",
+  "text": "¿Qué componente implementa JPA?",
+  "options": ["Hibernate", "Maven", "El conector JDBC"],
+  "answer": 0,
+  "code": null,
+  "why": "Hibernate es una implementación de JPA.",
+  "topic": "1"
+}
+```
+
+o de unir pares (los materiales que aún usan ese modo):
 
 ```json
 {
@@ -119,5 +140,47 @@ o de unir pares:
   "topic": "1"
 }
 ```
+
+o de completar código:
+
+```json
+{
+  "n": 3,
+  "type": "code",
+  "text": "Completa el mapeo de la entidad.",
+  "code": [
+    "@Entity",
+    "public class Equipo {",
+    "    [[1]]",
+    "    private Long id;",
+    "    [[2]]",
+    "    private String nombre;",
+    "}"
+  ],
+  "blanks": [
+    {
+      "id": "1",
+      "options": [
+        { "value": "0", "text": "@Id" },
+        { "value": "1", "text": "@Column" },
+        { "value": "2", "text": "@Transient" }
+      ]
+    },
+    {
+      "id": "2",
+      "options": [
+        { "value": "0", "text": "@Transient" },
+        { "value": "1", "text": "@Column(nullable = false)" },
+        { "value": "2", "text": "@JoinColumn(name = \"id\")" }
+      ]
+    }
+  ],
+  "answer": { "1": "0", "2": "1" },
+  "why": "Explicación",
+  "topic": "13"
+}
+```
+
+Cada `[[n]]` del código se sustituye por un desplegable con las 3 opciones de `blanks[n]`; `answer[n]` es el índice (como texto) de la opción correcta. En el juego, los huecos llevan una opción vacía inicial y luego las tres respuestas.
 
 El campo `order` del temario decide su posición en la portada (menor, antes); si falta, se ordena por nombre de archivo. El campo `topic` es opcional: si falta, se usa `apunte` como número de tema. Los campos `title`, `shortTitle`, `subtitle` y `description` de cada temario son libres y se muestran en la interfaz, así que el juego se adapta a cualquier material.

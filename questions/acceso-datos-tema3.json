@@ -1,0 +1,3354 @@
+{
+ "id": "acceso-datos-tema3",
+ "title": "Acceso a Datos · Tema 3",
+ "shortTitle": "AD3",
+ "subtitle": "Simulacro de ORM, JPA e Hibernate",
+ "description": "Simulacro de repaso del Tema 3 de Acceso a Datos: 147 preguntas de verdadero o falso, test de 3 opciones y completar código sobre ORM, entidades, relaciones, herencia, ciclo de vida y consultas.",
+ "source": "AD_Tema3_Simulacro_Examen_ALUMNADO_Nortempo.pdf · AD_Tema3_Cuaderno_de_estudio_Nortempo.pdf",
+ "order": 30,
+ "topics": [
+  {
+   "id": "1",
+   "label": "Puesta en marcha: ORM, JPA e Hibernate"
+  },
+  {
+   "id": "2",
+   "label": "Entidades y anotaciones"
+  },
+  {
+   "id": "3",
+   "label": "CRUD y transacciones"
+  },
+  {
+   "id": "4",
+   "label": "Relación 1:N"
+  },
+  {
+   "id": "5",
+   "label": "Relación N:M"
+  },
+  {
+   "id": "6",
+   "label": "Relaciones 1:1 y @MapsId"
+  },
+  {
+   "id": "7",
+   "label": "Herencia entre entidades"
+  },
+  {
+   "id": "8",
+   "label": "Ciclo de vida y contexto"
+  },
+  {
+   "id": "9",
+   "label": "Consultas JPQL"
+  },
+  {
+   "id": "10",
+   "label": "Consultas de cambio y SQL nativo"
+  },
+  {
+   "id": "11",
+   "label": "Simulacro Faro Games"
+  },
+  {
+   "id": "12",
+   "label": "Anexo: cascadas y Criteria"
+  },
+  {
+   "id": "13",
+   "label": "Simulacro: completa el código"
+  }
+ ],
+ "questions": [
+  {
+   "type": "vf",
+   "text": "JPA es la implementación que traduce las entidades a SQL, e Hibernate es la especificación que define las anotaciones.",
+   "answer": false,
+   "why": "Está al revés. JPA (Jakarta Persistence) es la especificación: define anotaciones como @Entity y la interfaz EntityManager. Hibernate es la implementación que traduce las operaciones sobre entidades a SQL. Por debajo, JDBC y el conector hablan con MariaDB. (Ficha 1.)",
+   "topic": "1",
+   "n": 1
+  },
+  {
+   "type": "vf",
+   "text": "Aunque uses Hibernate para el mapeo, el proyecto sigue necesitando el driver JDBC de MariaDB para comunicarse con el servidor.",
+   "answer": true,
+   "why": "Hibernate genera el SQL, pero no abre la conexión por su cuenta: necesita JDBC y el conector de MariaDB. Si falta esa dependencia, el arranque o la conexión fallan aunque las entidades estén bien anotadas. (Ficha 1.)",
+   "topic": "1",
+   "n": 2
+  },
+  {
+   "type": "vf",
+   "text": "El archivo persistence.xml puede colocarse en la raíz del proyecto; lo importante es que exista en alguna carpeta.",
+   "answer": false,
+   "why": "Debe estar en el classpath dentro de META-INF: en un proyecto Maven, src/main/resources/META-INF/persistence.xml. Si no está ahí, Persistence no encuentra la unidad de persistencia. (Ficha 1.)",
+   "topic": "1",
+   "n": 3
+  },
+  {
+   "type": "vf",
+   "text": "Con hibernate.hbm2ddl.auto=create, Hibernate conserva las filas que ya existen y solo añade las tablas que falten.",
+   "answer": false,
+   "why": "create recrea el esquema mapeado al arrancar y puede perder los datos. Para conservarlos y crear lo que falte en laboratorio se usa update; none no genera cambios y validate solo comprueba la correspondencia. (Ficha 1.)",
+   "topic": "1",
+   "n": 4
+  },
+  {
+   "type": "vf",
+   "text": "Si la unidad de persistencia se llama aula_pu pero el código llama a createEntityManagerFactory(\"dam_pu\"), el arranque falla aunque el XML sea correcto.",
+   "answer": true,
+   "why": "El nombre que se pasa a createEntityManagerFactory debe coincidir exactamente con el atributo name de <persistence-unit>. Si no coincide, no se encuentra la configuración. (Ficha 1.)",
+   "topic": "1",
+   "n": 5
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué componente define las anotaciones y la interfaz EntityManager?",
+   "options": [
+    "JPA / Jakarta Persistence",
+    "Hibernate",
+    "JDBC y el conector de MariaDB"
+   ],
+   "answer": 0,
+   "why": "JPA es la especificación; Hibernate la implementa; JDBC y el conector comunican con MariaDB; Maven gestiona dependencias; y la unidad de persistencia reúne la configuración y las clases mapeadas. El cliente de correo no pinta nada aquí. (Ficha 1.)",
+   "topic": "1",
+   "n": 6
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué valor de hibernate.hbm2ddl.auto recrea el esquema al arrancar y puede perder los datos?",
+   "options": [
+    "update",
+    "create",
+    "validate"
+   ],
+   "answer": 1,
+   "why": "create recrea (riesgo de pérdida); update intenta adaptar el esquema; validate comprueba sin modificar; none no hace nada. drop-and-create no es el valor que se usa en el cuaderno. (Ficha 1.)",
+   "topic": "1",
+   "n": 7
+  },
+  {
+   "type": "vf",
+   "text": "@Transient guarda el atributo en una tabla temporal de la base de datos.",
+   "answer": false,
+   "why": "@Transient deja el atributo fuera del mapeo: no se crea ninguna columna ni se guarda. La tabla temporal no existe; el valor vive solo en memoria. (Ficha 2.)",
+   "topic": "2",
+   "n": 8
+  },
+  {
+   "type": "vf",
+   "text": "En una entidad con @GeneratedValue(strategy = GenerationType.IDENTITY), el id de un objeto recién creado con new puede ser null hasta que se persiste.",
+   "answer": true,
+   "why": "El valor lo genera la base de datos con AUTO_INCREMENT al hacer el INSERT. Antes de persistir, el objeto aún no tiene identidad persistente y su id puede ser null. (Ficha 2.)",
+   "topic": "2",
+   "n": 9
+  },
+  {
+   "type": "vf",
+   "text": "Para un nombre obligatorio, que no se repita y de hasta 60 caracteres, la anotación correcta es @Column(nullable = false, unique = true, length = 60).",
+   "answer": true,
+   "why": "nullable=false crea NOT NULL, unique=true impide valores repetidos y length=60 fija VARCHAR(60). Es justo el mapeo que pide el simulacro para el nombre del equipo. (Ficha 2.)",
+   "topic": "2",
+   "n": 10
+  },
+  {
+   "type": "vf",
+   "text": "En BigDecimal, precision = 8 y scale = 2 crean DECIMAL(8,2), es decir, 8 decimales y 2 dígitos enteros.",
+   "answer": false,
+   "why": "precision es el total de dígitos y scale los que van después de la coma. DECIMAL(8,2) admite 8 dígitos en total: 6 enteros y 2 decimales. (Ficha 2.)",
+   "topic": "2",
+   "n": 11
+  },
+  {
+   "type": "vf",
+   "text": "JPA comprueba en memoria que se cumple nullable = false antes de ejecutar el INSERT y lanza una excepción si el nombre es null.",
+   "answer": false,
+   "why": "Las anotaciones configuran el mapeo y el esquema, pero no validan por sí solas cualquier objeto en memoria. La restricción real la aplica la base de datos; conviene comprobar el esquema generado. (Ficha 2.)",
+   "topic": "2",
+   "n": 12
+  },
+  {
+   "type": "vf",
+   "text": "El constructor sin argumentos de una entidad puede ser protected; JPA lo necesita para instanciar el objeto al recuperarlo.",
+   "answer": true,
+   "why": "JPA exige un constructor sin argumentos público o protegido. No hace falta que sea público: protected es suficiente y evita que el resto del código cree entidades vacías. (Ficha 2.)",
+   "topic": "2",
+   "n": 13
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué columna se espera para BigDecimal importe con precision = 8 y scale = 2?",
+   "options": [
+    "DECIMAL(2,8)",
+    "VARCHAR(8)",
+    "DECIMAL(8,2)"
+   ],
+   "answer": 2,
+   "why": "Long se mapea a BIGINT y con IDENTITY la base de datos genera la PK; length fija el VARCHAR; LocalDate va a DATE; precision y scale definen DECIMAL(8,2); y @Transient no genera columna. (Ficha 2.)",
+   "topic": "2",
+   "n": 14
+  },
+  {
+   "type": "vf",
+   "text": "find(Sala.class, 12L) devuelve null si no existe la fila 12; no lanza una excepción solo por no encontrarla.",
+   "answer": true,
+   "why": "find busca por clave primaria y devuelve null cuando no hay fila. Por eso hay que comprobar el resultado antes de usarlo. (Ficha 3.)",
+   "topic": "3",
+   "n": 15
+  },
+  {
+   "type": "vf",
+   "text": "Para modificar una entidad recuperada con find dentro de una transacción hay que llamar otra vez a persist().",
+   "answer": false,
+   "why": "La entidad recuperada está gestionada: basta con cambiar el atributo y confirmar. Hibernate detecta el cambio y genera el UPDATE; persist se usa para entidades nuevas. (Ficha 3.)",
+   "topic": "3",
+   "n": 16
+  },
+  {
+   "type": "vf",
+   "text": "Si en una transacción se insertan tres salas y la tercera viola una restricción UNIQUE, un rollback correcto deja guardadas las dos primeras.",
+   "answer": false,
+   "why": "La transacción es todo o nada: el rollback deshace también las dos inserciones anteriores. No queda ninguna de las tres. (Ficha 3.)",
+   "topic": "3",
+   "n": 17
+  },
+  {
+   "type": "vf",
+   "text": "Con IDENTITY, Hibernate puede lanzar el INSERT antes del commit para obtener la clave, pero eso no significa que la transacción esté confirmada.",
+   "answer": true,
+   "why": "El INSERT temprano sirve para que la base de datos devuelva el id generado. El cambio sigue dentro de la transacción y un rollback posterior lo revierte. (Ficha 3.)",
+   "topic": "3",
+   "n": 18
+  },
+  {
+   "type": "vf",
+   "text": "En el patrón de escritura, el catch debe comprobar si la transacción sigue activa antes de llamar a rollback(), y hacerlo antes de cerrar el EntityManager.",
+   "code": [
+    "EntityTransaction t = em.getTransaction();",
+    "try {",
+    "    t.begin();",
+    "    // operaciones",
+    "    t.commit();",
+    "} catch (RuntimeException ex) {",
+    "    if (t.isActive()) t.rollback();",
+    "    throw ex;",
+    "}"
+   ],
+   "answer": true,
+   "why": "Si el fallo ya provocó el cierre o el rollback, llamar otra vez puede fallar. El patrón seguro es if (t.isActive()) t.rollback(); y relanzar la excepción mientras el EntityManager sigue abierto. (Ficha 3.)",
+   "topic": "3",
+   "n": 19
+  },
+  {
+   "type": "vf",
+   "text": "Una lectura simple por ID en Java SE necesita siempre begin() y commit() para poder ejecutarse.",
+   "answer": false,
+   "why": "Una lectura por ID no necesita una transacción explícita en nuestro Java SE; basta con un EntityManager abierto. Las escrituras sí deben ir dentro de una transacción con commit o rollback. (Ficha 3.)",
+   "topic": "3",
+   "n": 20
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué SQL genera persist(sala) al confirmar la transacción?",
+   "options": [
+    "INSERT",
+    "SELECT por PK",
+    "UPDATE"
+   ],
+   "answer": 0,
+   "why": "persist crea, find lee por PK, modificar una entidad gestionada termina en UPDATE al confirmar, remove borra, commit confirma y rollback deshace. No hay que confundir remove con rollback. (Ficha 3.)",
+   "topic": "3",
+   "n": 21
+  },
+  {
+   "type": "vf",
+   "text": "En una relación 1:N, la clave foránea se guarda en la tabla del lado \"muchos\".",
+   "answer": true,
+   "why": "Cada fila del lado muchos apunta a una del lado uno; por eso la FK va en la tabla muchos. En Equipo–Desarrollador, id_equipo está en desarrolladores. (Ficha 4.)",
+   "topic": "4",
+   "n": 22
+  },
+  {
+   "type": "vf",
+   "text": "Si el atributo Java se llama equipo y la columna se llama id_equipo, el lado inverso debe usar mappedBy = \"id_equipo\".",
+   "answer": false,
+   "why": "mappedBy nombra el atributo Java, no la columna: sería mappedBy = \"equipo\". La columna id_equipo se indica en @JoinColumn del lado propietario. (Ficha 4.)",
+   "topic": "4",
+   "n": 23
+  },
+  {
+   "type": "vf",
+   "text": "Con la colección en LAZY, al recuperar el Equipo con find no se carga la lista de desarrolladores hasta que se recorre o se usa.",
+   "answer": true,
+   "why": "LAZY aplaza la carga de la asociación. Al recorrerla, Hibernate puede lanzar una consulta adicional; por eso el EntityManager debe seguir abierto mientras se accede. (Ficha 4.)",
+   "topic": "4",
+   "n": 24
+  },
+  {
+   "type": "vf",
+   "text": "Si solo haces equipoNuevo.getDesarrolladores().add(dev) y no cambias dev.setEquipo(...), Hibernate actualiza la FK con seguridad.",
+   "code": [
+    "equipoNuevo.getDesarrolladores().add(dev);",
+    "// No se cambia dev.equipo ni se llama a setEquipo().",
+    "t.commit();"
+   ],
+   "answer": false,
+   "why": "Estás tocando el lado inverso, que no define la FK. El lado propietario es dev.equipo; hay que cambiarlo y, además, mantener las dos colecciones coherentes en memoria. (Ficha 4.)",
+   "topic": "4",
+   "n": 25
+  },
+  {
+   "type": "vf",
+   "text": "En una relación bidireccional, imprimir en toString() las dos colecciones puede provocar consultas extra o incluso recursión.",
+   "answer": true,
+   "why": "Al imprimir se recorre la asociación (puede disparar una carga LAZY) y, si el otro lado también imprime su colección, se entra en un ciclo. Mejor no incluir colecciones recíprocas en toString(). (Ficha 4.)",
+   "topic": "4",
+   "n": 26
+  },
+  {
+   "type": "vf",
+   "text": "@ManyToOne y @OneToOne son EAGER por defecto; @OneToMany y @ManyToMany son LAZY por defecto.",
+   "answer": true,
+   "why": "Es el comportamiento por defecto de JPA. Aun así, conviene comprobarlo con un EntityManager nuevo y los logs SQL antes y después de acceder a la asociación. (Ficha 4.)",
+   "topic": "4",
+   "n": 27
+  },
+  {
+   "type": "choice",
+   "text": "En una relación 1:N, ¿qué lado define la FK?",
+   "options": [
+    "@OneToMany(mappedBy = \"equipo\") en Equipo",
+    "@ManyToOne(optional = false) en Desarrollador",
+    "La colección List en Equipo"
+   ],
+   "answer": 1,
+   "why": "El ManyToOne es el propietario y lleva la FK; el OneToMany con mappedBy es el inverso; la columna vive en la tabla muchos; LAZY aplaza y EAGER adelanta la carga; toString() con colecciones recíprocas es peligroso. (Ficha 4.)",
+   "topic": "4",
+   "n": 28
+  },
+  {
+   "type": "vf",
+   "text": "@ManyToMany necesita una tabla intermedia; no basta con colocar una FK en una de las dos tablas.",
+   "answer": true,
+   "why": "Cada pareja se representa con una fila en la tabla intermedia, que contiene dos FK. Una sola FK no puede guardar todas las combinaciones de una relación N:M. (Ficha 5.)",
+   "topic": "5",
+   "n": 29
+  },
+  {
+   "type": "vf",
+   "text": "En @JoinTable, joinColumns apunta a la entidad propietaria e inverseJoinColumns a la otra entidad.",
+   "answer": true,
+   "why": "joinColumns define la FK hacia el lado que declara el @JoinTable; inverseJoinColumns, la FK hacia el otro lado. Ambas columnas forman cada pareja de la tabla intermedia. (Ficha 5.)",
+   "topic": "5",
+   "n": 30
+  },
+  {
+   "type": "vf",
+   "text": "Quitar un equipo de la colección de un videojuego elimina también la fila de ese equipo en la tabla equipos.",
+   "answer": false,
+   "why": "Quitar la asociación solo borra la pareja de la tabla intermedia. La entidad Equipo sigue existiendo y puede estar vinculada a otros videojuegos; para borrarla habría que eliminarla explícitamente y revisar sus FK. (Ficha 5.)",
+   "topic": "5",
+   "n": 31
+  },
+  {
+   "type": "vf",
+   "text": "Para que la tabla intermedia no repita parejas, se puede usar una clave primaria compuesta o una restricción UNIQUE sobre las dos columnas.",
+   "answer": true,
+   "why": "La pareja (id_videojuego, id_equipo) debe ser única. Se consigue con una PK compuesta o con uniqueConstraints; así la misma asociación no se inserta dos veces. (Ficha 5.)",
+   "topic": "5",
+   "n": 32
+  },
+  {
+   "type": "vf",
+   "text": "En el mapeo de Videojuego–Equipo, Equipo es el lado propietario porque su colección usa mappedBy = \"equipos\".",
+   "code": [
+    "// En Videojuego.java",
+    "@ManyToMany",
+    "@JoinTable(name = \"videojuego_equipo\",",
+    "    joinColumns = @JoinColumn(name = \"id_videojuego\"),",
+    "    inverseJoinColumns = @JoinColumn(name = \"id_equipo\"))",
+    "private Collection<Equipo> equipos = new ArrayList<>();",
+    "",
+    "// En Equipo.java",
+    "@ManyToMany(mappedBy = \"equipos\")",
+    "private Collection<Videojuego> videojuegos = new ArrayList<>();"
+   ],
+   "answer": false,
+   "why": "mappedBy marca precisamente el lado inverso. El propietario es Videojuego, que declara @JoinTable y define la tabla intermedia; Equipo solo se limita a seguir el mapeo. (Ficha 5.)",
+   "topic": "5",
+   "n": 33
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué indica joinColumns dentro de @JoinTable?",
+   "options": [
+    "La FK hacia la entidad no propietaria",
+    "El nombre del atributo Java inverso",
+    "La FK hacia la entidad propietaria"
+   ],
+   "answer": 2,
+   "why": "joinColumns e inverseJoinColumns separan las dos FK; mappedBy identifica el inverso; desvincular es quitar la pareja, no borrar la entidad; y la unicidad de la pareja se protege con PK compuesta o UNIQUE. (Ficha 5.)",
+   "topic": "5",
+   "n": 34
+  },
+  {
+   "type": "vf",
+   "text": "En una relación 1:1 con identificadores independientes, la FK puede ser NULL si la entidad existe sin estar asignada.",
+   "answer": true,
+   "why": "Es el caso del portátil libre: existe aunque no tenga desarrollador. La FK id_desarrollador admite NULL; unique=true evita que dos portátiles apunten al mismo desarrollador. (Ficha 6.)",
+   "topic": "6",
+   "n": 35
+  },
+  {
+   "type": "vf",
+   "text": "En una relación 1:1, poner unique = true en la FK impide que dos tarjetas apunten al mismo trabajador.",
+   "answer": true,
+   "why": "Sin unique, la relación sería de muchos a uno disfrazada: varios portátiles podrían apuntar al mismo desarrollador. unique=true convierte esa FK en una verdadera relación 1:1. (Ficha 6.)",
+   "topic": "6",
+   "n": 36
+  },
+  {
+   "type": "vf",
+   "text": "@MapsId hace que la entidad hija tenga su propio ID autogenerado, distinto del ID del padre.",
+   "code": [
+    "@Id",
+    "private Long id;",
+    "@OneToOne(optional = false)",
+    "@MapsId",
+    "@JoinColumn(name = \"id\", nullable = false)",
+    "private Desarrollador desarrollador;"
+   ],
+   "answer": false,
+   "why": "@MapsId deriva el ID de la asociación: la hija comparte el ID del padre y no usa @GeneratedValue. En la ficha laboral, el id es el mismo que el del desarrollador. (Ficha 6.)",
+   "topic": "6",
+   "n": 37
+  },
+  {
+   "type": "vf",
+   "text": "En una ficha con @MapsId, la columna id es a la vez clave primaria y clave foránea al desarrollador.",
+   "answer": true,
+   "why": "La PK de fichas_laborales toma el valor de desarrolladores.id y, al mismo tiempo, referencia esa fila. Por eso no se genera un ID independiente. (Ficha 6.)",
+   "topic": "6",
+   "n": 38
+  },
+  {
+   "type": "vf",
+   "text": "Si se intenta guardar una segunda ficha para el mismo trabajador con ID compartido, la operación falla porque esa PK ya existe.",
+   "answer": true,
+   "why": "La PK compartida es el propio ID del trabajador. Una segunda ficha reutilizaría la misma clave y violaría la PK; además, la relación es 1:1. (Ficha 6.)",
+   "topic": "6",
+   "n": 39
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué anotación hace que la ficha comparta el ID del trabajador?",
+   "options": [
+    "@GeneratedValue",
+    "@MapsId",
+    "@JoinColumn(unique = true)"
+   ],
+   "answer": 1,
+   "why": "La tarjeta mantiene su ID y una FK unique que puede ser NULL; la ficha usa @MapsId y no genera ID; unique protege el 1:1; mappedBy permite la navegación inversa; y repetir la PK compartida no es posible. (Ficha 6.)",
+   "topic": "6",
+   "n": 40
+  },
+  {
+   "type": "vf",
+   "text": "Con SINGLE_TABLE, la columna discriminante indica de qué clase concreta es cada fila.",
+   "answer": true,
+   "why": "@DiscriminatorColumn crea esa columna y @DiscriminatorValue fija el valor de cada subclase (por ejemplo IMG o AUD). Sin ella no se sabría qué clase reconstruir. (Ficha 7.)",
+   "topic": "7",
+   "n": 41
+  },
+  {
+   "type": "vf",
+   "text": "En SINGLE_TABLE, las columnas propias de una subclase pueden quedar NULL en las filas de otras subclases.",
+   "answer": true,
+   "why": "Todos los atributos de la jerarquía viven en la misma tabla. Una fila de Imagen no usa duracion_seg, así que esa columna debe admitir NULL; si no, no se podrían insertar imágenes. (Ficha 7.)",
+   "topic": "7",
+   "n": 42
+  },
+  {
+   "type": "vf",
+   "text": "En JOINED, los atributos comunes se guardan en la tabla padre y los específicos en la tabla de cada subclase.",
+   "answer": true,
+   "why": "La tabla padre guarda id y los atributos comunes; cada subclase tiene su tabla con sus atributos propios y una PK que es FK al padre. Para reconstruir la subclase se combinan las tablas. (Ficha 7.)",
+   "topic": "7",
+   "n": 43
+  },
+  {
+   "type": "vf",
+   "text": "En JOINED, la clave primaria de la subclase es independiente y no tiene relación con la clave primaria del padre.",
+   "code": [
+    "@Entity",
+    "@Table(name = \"recursos\")",
+    "@Inheritance(strategy = InheritanceType.JOINED)",
+    "public class Recurso { /* id y titulo */ }",
+    "",
+    "@Entity",
+    "@Table(name = \"imagenes\")",
+    "@PrimaryKeyJoinColumn(name = \"id_rec\", referencedColumnName = \"id\")",
+    "public class Imagen extends Recurso { /* anchoPx */ }"
+   ],
+   "answer": false,
+   "why": "La PK de la subclase es también FK al padre: se enlaza con @PrimaryKeyJoinColumn. Así la fila de imagenes con id 12 corresponde a la fila 12 de recursos. (Ficha 7.)",
+   "topic": "7",
+   "n": 44
+  },
+  {
+   "type": "vf",
+   "text": "TABLE_PER_CLASS es la misma estrategia que JOINED, solo que con otro nombre.",
+   "answer": false,
+   "why": "Son estrategias distintas. JOINED mantiene una tabla común y tablas de subclase enlazadas por PK/FK; TABLE_PER_CLASS no se desarrolla en el manual y no debe confundirse con JOINED. (Ficha 7.)",
+   "topic": "7",
+   "n": 45
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué estrategia guarda toda la jerarquía en una sola tabla?",
+   "options": [
+    "JOINED",
+    "TABLE_PER_CLASS",
+    "SINGLE_TABLE"
+   ],
+   "answer": 2,
+   "why": "SINGLE_TABLE usa una tabla y un discriminante; @DiscriminatorColumn lo declara y @DiscriminatorValue fija el valor; JOINED separa comunes y específicos y enlaza con @PrimaryKeyJoinColumn; TABLE_PER_CLASS es otra estrategia. (Ficha 7.)",
+   "topic": "7",
+   "n": 46
+  },
+  {
+   "type": "vf",
+   "text": "Un objeto creado con new y que todavía no se ha pasado a persist está en estado transitorio.",
+   "answer": true,
+   "why": "Todavía no está asociado al contexto de persistencia. Al llamar a persist pasa a gestionado; si se separa con detach, queda detached. (Ficha 8.)",
+   "topic": "8",
+   "n": 47
+  },
+  {
+   "type": "vf",
+   "text": "merge(objeto) convierte la misma referencia original en gestionada y la devuelve.",
+   "answer": false,
+   "why": "merge copia el estado del objeto separado a una instancia gestionada y devuelve esa instancia, que puede ser distinta. La referencia original sigue separada; hay que usar la devuelta por merge. (Ficha 8.)",
+   "topic": "8",
+   "n": 48
+  },
+  {
+   "type": "vf",
+   "text": "flush() confirma la transacción y hace imposible deshacer los cambios con rollback().",
+   "answer": false,
+   "why": "flush sincroniza los cambios pendientes con la base de datos, pero no confirma. Si después se ejecuta rollback(), la transacción se revierte igualmente. Solo commit confirma. (Ficha 8.)",
+   "topic": "8",
+   "n": 49
+  },
+  {
+   "type": "vf",
+   "text": "detach(objeto) separa una entidad del contexto de persistencia y clear() separa todas.",
+   "answer": true,
+   "why": "detach afecta a una instancia; clear vacía el contexto completo. Ninguna de las dos confirma ni cierra el EntityManager. (Ficha 8.)",
+   "topic": "8",
+   "n": 50
+  },
+  {
+   "type": "vf",
+   "text": "Después de detach, si modificas el objeto y no llamas a merge, el cambio no se guarda al confirmar la transacción.",
+   "answer": true,
+   "why": "El objeto ya no está gestionado y Hibernate no vigila sus cambios. Para incorporarlos hay que llamar a merge dentro de una transacción y usar la referencia devuelta. (Ficha 8.)",
+   "topic": "8",
+   "n": 51
+  },
+  {
+   "type": "vf",
+   "text": "Tras ejecutar new, persist, detach, merge y remove en ese orden, la instancia original e vuelve a estar gestionada al final.",
+   "code": [
+    "Equipo e = new Equipo(\"QA INTERNO\"); // A",
+    "em.persist(e);                       // B",
+    "em.detach(e);                        // C",
+    "Equipo g = em.merge(e);              // D",
+    "em.remove(g);                        // E"
+   ],
+   "answer": false,
+   "why": "e se queda separada; merge(e) devuelve otra referencia g gestionada, y remove(g) marca g como eliminada. La instancia original no vuelve al contexto por sí sola. (Ficha 8.)",
+   "topic": "8",
+   "n": 52
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué estado tiene una entidad después de em.detach(e)?",
+   "options": [
+    "Gestionado",
+    "Separado (detached)",
+    "Eliminado (removed)"
+   ],
+   "answer": 1,
+   "why": "new es transitorio; persist lo hace gestionado; detach lo separa; remove lo marca para borrar; flush sincroniza sin confirmar; refresh recarga y puede pisar cambios no sincronizados. (Ficha 8.)",
+   "topic": "8",
+   "n": 53
+  },
+  {
+   "type": "vf",
+   "text": "JPQL utiliza los nombres físicos de las tablas y columnas, igual que SQL.",
+   "answer": false,
+   "why": "JPQL usa los nombres de las entidades y de sus atributos Java; SQL usa tablas y columnas físicas. Por eso JPQL sigue funcionando si cambia el nombre de la tabla y se actualiza el mapeo. (Ficha 9.)",
+   "topic": "9",
+   "n": 54
+  },
+  {
+   "type": "vf",
+   "text": "En JPQL, :nom es un parámetro con nombre y se enlaza con setParameter(\"nom\", valor), sin incluir los dos puntos.",
+   "answer": true,
+   "why": "Los dos puntos forman parte de la consulta, no del nombre del parámetro. Al llamar a setParameter se pasa solo \"nom\". (Ficha 9.)",
+   "topic": "9",
+   "n": 55
+  },
+  {
+   "type": "vf",
+   "text": "getSingleResult() lanza NoResultException si no hay resultados y NonUniqueResultException si hay más de uno.",
+   "answer": true,
+   "why": "Es el método para cuando se espera exactamente un resultado. Si la consulta puede devolver cero o varios, conviene getResultList() y comprobar la lista. (Ficha 9.)",
+   "topic": "9",
+   "n": 56
+  },
+  {
+   "type": "vf",
+   "text": "setFirstResult(0) empieza en la primera fila y setMaxResults(5) limita el resultado a cinco filas.",
+   "answer": true,
+   "why": "La paginación de JPQL empieza en cero: setFirstResult(0) es la primera posición y setMaxResults(5) pide como máximo cinco resultados. (Ficha 9.)",
+   "topic": "9",
+   "n": 57
+  },
+  {
+   "type": "vf",
+   "text": "La consulta SELECT d FROM Desarrollador d WHERE d.equipo.nombre = :nom ORDER BY d.nombre devuelve desarrolladores ordenados por nombre ascendente.",
+   "code": [
+    "TypedQuery<Desarrollador> q = em.createQuery(",
+    "    \"SELECT d FROM Desarrollador d \" +",
+    "    \"WHERE d.equipo.nombre = :nom \" +",
+    "    \"ORDER BY d.nombre\",",
+    "    Desarrollador.class);",
+    "q.setParameter(\"nom\", nombreEquipo);",
+    "List<Desarrollador> lista = q.getResultList();"
+   ],
+   "answer": true,
+   "why": "ORDER BY sin DESC es ascendente. Además, d.equipo.nombre navega la asociación y :nom se enlaza con setParameter. (Ficha 9.)",
+   "topic": "9",
+   "n": 58
+  },
+  {
+   "type": "vf",
+   "text": "Una proyección de dos atributos en JPQL devuelve una lista de Object[] y COUNT devuelve un Long.",
+   "answer": true,
+   "why": "Al seleccionar dos atributos, cada fila es un Object[] con las columnas en el orden del SELECT. COUNT es una función de agregación y su resultado es Long. (Ficha 9.)",
+   "topic": "9",
+   "n": 59
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué ocurre si getSingleResult() no encuentra ninguna fila?",
+   "options": [
+    "Devuelve null",
+    "Lanza NoResultException",
+    "Devuelve una lista vacía"
+   ],
+   "answer": 1,
+   "why": "getResultList admite cero o muchos; getSingleResult exige uno; setFirstResult y setMaxResults paginan; IS EMPTY filtra colecciones vacías; COUNT devuelve Long. (Ficha 9.)",
+   "topic": "9",
+   "n": 60
+  },
+  {
+   "type": "vf",
+   "text": "executeUpdate() devuelve el número de entidades afectadas por un UPDATE o DELETE JPQL.",
+   "answer": true,
+   "why": "El int que devuelve indica cuántas filas o entidades se han visto afectadas. Sirve tanto para UPDATE como para DELETE masivos. (Ficha 10.)",
+   "topic": "10",
+   "n": 61
+  },
+  {
+   "type": "vf",
+   "text": "Un UPDATE masivo JPQL actualiza automáticamente el estado en memoria de las entidades que ya estaban cargadas en el contexto.",
+   "answer": false,
+   "why": "Las operaciones masivas no sincronizan automáticamente las entidades ya cargadas. Pueden seguir mostrando el valor antiguo; hay que usar un contexto nuevo o hacer clear() y volver a recuperarlas. (Ficha 10.)",
+   "topic": "10",
+   "n": 62
+  },
+  {
+   "type": "vf",
+   "text": "Para evitar datos obsoletos después de un cambio masivo, puedes usar un EntityManager nuevo o hacer clear() y volver a recuperar la entidad.",
+   "answer": true,
+   "why": "Ambas opciones obligan a leer de nuevo desde la base de datos. Si reutilizas el contexto con la entidad antigua, puedes seguir viendo el estado anterior. (Ficha 10.)",
+   "topic": "10",
+   "n": 63
+  },
+  {
+   "type": "vf",
+   "text": "En createNativeQuery, el orden de Object[] es el de la lista SELECT y empieza en cero.",
+   "code": [
+    "String sql = \"SELECT d.nombre, e.nombre \" +",
+    "             \"FROM desarrolladores d \" +",
+    "             \"JOIN equipos e ON d.id_equipo = e.id\";",
+    "List<Object[]> filas = em.createNativeQuery(sql).getResultList();",
+    "for (Object[] fila : filas) {",
+    "    System.out.println(fila[0] + \" - \" + fila[1]);",
+    "}"
+   ],
+   "answer": true,
+   "why": "La primera columna del SELECT queda en fila[0], la segunda en fila[1], etc. No depende del nombre de la columna, sino del orden en que se seleccionan. (Ficha 10.)",
+   "topic": "10",
+   "n": 64
+  },
+  {
+   "type": "vf",
+   "text": "Si cambia el nombre físico de una tabla, JPQL deja de funcionar aunque se actualice el mapeo de la entidad.",
+   "answer": false,
+   "why": "JPQL trabaja con el modelo de entidades: si se actualiza el mapeo, sigue funcionando. El que depende directamente del nombre físico de la tabla es el SQL nativo, que habría que revisar. (Ficha 10.)",
+   "topic": "10",
+   "n": 65
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué método ejecuta un UPDATE JPQL y devuelve el número de filas afectadas?",
+   "options": [
+    "getResultList()",
+    "executeUpdate()",
+    "getSingleResult()"
+   ],
+   "answer": 1,
+   "why": "executeUpdate ejecuta y devuelve el número de afectados; createNativeQuery permite SQL físico; las columnas se leen por índice desde cero; el nombre físico afecta al SQL nativo; y las entidades cargadas pueden quedar obsoletas. (Ficha 10.)",
+   "topic": "10",
+   "n": 66
+  },
+  {
+   "type": "vf",
+   "text": "En el proyecto Faro Games, con hibernate.hbm2ddl.auto=create se conservan los datos entre ejecuciones.",
+   "answer": false,
+   "why": "create recrea el esquema al arrancar y puede perder los datos. Para conservarlos y permitir que Hibernate cree tablas que falten en las prácticas se elige update. (Simulacro, ejercicio 1.)",
+   "topic": "11",
+   "n": 67
+  },
+  {
+   "type": "vf",
+   "text": "Para un equipo con id Long autogenerado por MariaDB y un nombre obligatorio, único y de hasta 60 caracteres, se usa @GeneratedValue(IDENTITY) y @Column(nullable = false, unique = true, length = 60).",
+   "answer": true,
+   "why": "IDENTITY deja que MariaDB genere el AUTO_INCREMENT; nullable=false, unique=true y length=60 definen el nombre. La nota de pantalla se marca con @Transient. (Simulacro, ejercicio 2.)",
+   "topic": "11",
+   "n": 68
+  },
+  {
+   "type": "vf",
+   "text": "Si se crean dos equipos nuevos con el mismo nombre, la segunda inserción falla por UNIQUE y se hace rollback, queda guardado el primero porque su INSERT ya se había emitido.",
+   "answer": false,
+   "why": "El rollback deshace toda la transacción, incluidas las inserciones anteriores. No queda ninguno de los dos equipos nuevos. (Simulacro, ejercicio 2.)",
+   "topic": "11",
+   "n": 69
+  },
+  {
+   "type": "vf",
+   "text": "En la relación Equipo–Desarrollador, el lado propietario es Desarrollador porque contiene la FK id_equipo.",
+   "answer": true,
+   "why": "Desarrollador lleva @ManyToOne y @JoinColumn(name = \"id_equipo\"); Equipo lleva @OneToMany(mappedBy = \"equipo\"). Solo el propietario determina la FK. (Simulacro, ejercicio 3.)",
+   "topic": "11",
+   "n": 70
+  },
+  {
+   "type": "choice",
+   "text": "La unidad de persistencia usa hbm2ddl.auto=create y quieres conservar los datos. ¿Qué valor pones?",
+   "options": [
+    "update",
+    "none",
+    "validate"
+   ],
+   "answer": 0,
+   "why": "update conserva datos; sin conector no hay conexión; @MapsId comparte el ID 42; JOINED guarda el ID en padre y subclase; desvincular no borra la entidad; y getSingleResult sin filas lanza NoResultException. (Simulacro, ejercicios 1–9.)",
+   "topic": "11",
+   "n": 71
+  },
+  {
+   "type": "vf",
+   "text": "En una jerarquía Recurso/Imagen/Audio con SINGLE_TABLE, la columna duracion_seg debe admitir NULL porque las filas de imagen no la usan.",
+   "answer": true,
+   "why": "Todas las clases comparten una tabla, así que las columnas específicas de una subclase quedan nulas en las filas de las demás. Si duracion_seg fuera NOT NULL, no se podrían insertar imágenes. (Simulacro, ejercicio 6.)",
+   "topic": "11",
+   "n": 72
+  },
+  {
+   "type": "vf",
+   "text": "Al recuperar un Equipo y recorrer su colección LAZY, la consulta adicional puede aparecer en ese momento; si el EntityManager ya está cerrado, el acceso puede fallar.",
+   "answer": true,
+   "why": "LAZY aplaza la carga hasta que se usa la colección. Hay que mantener abierto el EntityManager mientras se accede; si se cierra antes, Hibernate no puede lanzar la consulta adicional. (Simulacro, ejercicio 3.)",
+   "topic": "11",
+   "n": 73
+  },
+  {
+   "type": "vf",
+   "text": "Configurar CascadeType.REMOVE en un ManyToMany entre Videojuego y Equipo borra también los equipos, incluso los compartidos con otros videojuegos.",
+   "answer": true,
+   "why": "La cascada propaga el borrado a las entidades relacionadas. Si los equipos se comparten, eliminarlos desde un videojuego afecta a los demás. No hay que activar todas las cascadas por defecto. (Anexo.)",
+   "topic": "12",
+   "n": 74
+  },
+  {
+   "type": "vf",
+   "text": "Eliminar una asociación de una colección es lo mismo que eliminar la entidad relacionada.",
+   "answer": false,
+   "why": "Son operaciones distintas: quitar la pareja solo rompe la relación; la entidad sigue existiendo y puede estar vinculada a otros objetos. La cascada REMOVE sí propaga el borrado, y por eso es peligrosa en N:M. (Anexo.)",
+   "topic": "12",
+   "n": 75
+  },
+  {
+   "type": "vf",
+   "text": "Criteria construye la consulta con Java, por ejemplo cb.equal(root.get(\"nombre\"), valor), y permite filtros programáticos.",
+   "answer": true,
+   "why": "CriteriaBuilder crea la consulta y Root da acceso a los atributos. Es útil cuando el filtro se decide en tiempo de ejecución; JPQL suele ser más breve para consultas fijas. (Anexo.)",
+   "topic": "12",
+   "n": 76
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué cascada propaga el borrado y resulta peligrosa en una relación N:M?",
+   "options": [
+    "CascadeType.PERSIST",
+    "CascadeType.REMOVE",
+    "CascadeType.MERGE"
+   ],
+   "answer": 1,
+   "why": "PERSIST propaga el alta; REMOVE el borrado y es arriesgado en N:M; ALL agrupa todas; CriteriaBuilder fabrica la consulta; Root da los atributos; y em.createQuery(cq) la ejecuta. (Anexo.)",
+   "topic": "12",
+   "n": 77
+  },
+  {
+   "type": "vf",
+   "text": "En una biblioteca, guardar un Pedido con sus Líneas como un único objeto Java dentro de una fila no encaja con el modelo relacional; el ORM se encarga de traducir esa estructura de objetos a filas y relaciones.",
+   "answer": true,
+   "why": "El problema que resuelve el ORM es la diferencia entre el modelo de objetos (referencias, colecciones, herencia) y el relacional (filas y claves). JPA define el contrato y Hibernate lo implementa traduciendo a SQL; JDBC sigue haciendo la conexión. (Simulacro, ejercicio 1a, con otro contexto.)",
+   "topic": "11",
+   "n": 78
+  },
+  {
+   "type": "vf",
+   "text": "El proyecto incluye Hibernate y las entidades están bien anotadas, pero no está el conector JDBC de MariaDB. Aun así Hibernate podrá conectar con la base de datos porque él mismo genera el SQL.",
+   "answer": false,
+   "why": "Hibernate genera SQL, pero necesita JDBC y el driver del motor para abrir la conexión. Sin mariadb-java-client no hay comunicación real con MariaDB. (Simulacro, ejercicio 1b.)",
+   "topic": "11",
+   "n": 79
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué método inicia la transacción?",
+   "options": [
+    "commit()",
+    "begin()",
+    "rollback()"
+   ],
+   "answer": 1,
+   "why": "El orden típico es em.getTransaction(), t.begin(), em.persist(e), t.commit(); en el catch se comprueba t.isActive() antes de t.rollback(). (Simulacro, ejercicio 2b.)",
+   "topic": "11",
+   "n": 80
+  },
+  {
+   "type": "vf",
+   "text": "Después de cambiar el nombre de un equipo que ya está gestionado, hay que llamar otra vez a persist() para que Hibernate ejecute el UPDATE.",
+   "answer": false,
+   "why": "La entidad gestionada se sincroniza al confirmar; persist solo es para entidades nuevas. Volver a llamar a persist sobre una entidad ya gestionada no es el mecanismo para actualizarla. (Simulacro, ejercicio 2c.)",
+   "topic": "11",
+   "n": 81
+  },
+  {
+   "type": "choice",
+   "text": "En @OneToMany(mappedBy = ...) de Equipo, ¿qué valor debe llevar mappedBy?",
+   "options": [
+    "\"id_equipo\"",
+    "\"equipo\"",
+    "\"desarrolladores\""
+   ],
+   "answer": 1,
+   "why": "El ManyToOne con JoinColumn es el propietario; el OneToMany con mappedBy es el inverso; mappedBy usa el nombre del atributo Java; la FK vive en la tabla muchos. (Simulacro, ejercicio 3a.)",
+   "topic": "11",
+   "n": 82
+  },
+  {
+   "type": "vf",
+   "text": "En una biblioteca, si añades un Libro a la colección de una Seccion nueva pero no cambias libro.setSeccion(...), la FK puede quedarse apuntando a la sección anterior.",
+   "answer": true,
+   "why": "La colección es el lado inverso y no decide la FK. El lado propietario es libro.seccion; hasta que no lo cambies, la columna id_seccion no se actualiza. (Simulacro, ejercicio 3b, con otros datos.)",
+   "topic": "11",
+   "n": 83
+  },
+  {
+   "type": "vf",
+   "text": "Cambiar una colección de LAZY a EAGER hace que la asociación esté disponible al recuperar la entidad, pero no garantiza que Hibernate resuelva todo con un único JOIN.",
+   "answer": true,
+   "why": "EAGER indica que la asociación debe estar disponible al recuperar; Hibernate puede usar un JOIN u otras consultas. LAZY, en cambio, aplaza la carga hasta que se usa. (Simulacro, ejercicio 3d.)",
+   "topic": "11",
+   "n": 84
+  },
+  {
+   "type": "vf",
+   "text": "Imprimir en toString() la colección de desarrolladores y, desde cada desarrollador, su equipo puede acabar en una recursión y en consultas extra.",
+   "answer": true,
+   "why": "Al imprimir se recorren las asociaciones y se pueden disparar cargas LAZY; si los dos lados se imprimen mutuamente, se entra en un ciclo. Mejor no incluir colecciones recíprocas en toString(). (Simulacro, ejercicio 3d.)",
+   "topic": "11",
+   "n": 85
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué indica inverseJoinColumns en @JoinTable?",
+   "options": [
+    "La FK hacia la entidad propietaria",
+    "La FK hacia la entidad inversa",
+    "El nombre de la tabla intermedia"
+   ],
+   "answer": 1,
+   "why": "El propietario declara el ManyToMany y el JoinTable; joinColumns e inverseJoinColumns son las dos FK; mappedBy marca el inverso; y uniqueConstraints protege la pareja. (Simulacro, ejercicio 4a.)",
+   "topic": "11",
+   "n": 86
+  },
+  {
+   "type": "vf",
+   "text": "Con estas asignaciones, la tabla intermedia tendrá cinco filas: Juego 1 con Salas 10 y 20, Juego 2 con Sala 20 y Juego 3 con Salas 10 y 30.",
+   "code": [
+    "Juego 1 -> Salas 10, 20",
+    "Juego 2 -> Sala 20",
+    "Juego 3 -> Salas 10, 30"
+   ],
+   "answer": true,
+   "why": "Las parejas son (1,10), (1,20), (2,20), (3,10) y (3,30). Cada pareja es una fila de la tabla intermedia; el Juego 2 solo comparte la Sala 20. (Simulacro, ejercicio 4b, con otros datos.)",
+   "topic": "11",
+   "n": 87
+  },
+  {
+   "type": "vf",
+   "text": "Para quitar la Sala 20 únicamente del Juego 1, hay que eliminar la entidad Sala 20 de la base de datos.",
+   "answer": false,
+   "why": "Solo hay que quitar la asociación de la colección propietaria del Juego 1; la Sala 20 sigue existiendo y puede estar en otros juegos. Eliminar la entidad es otra operación. (Simulacro, ejercicio 4c, con otros datos.)",
+   "topic": "11",
+   "n": 88
+  },
+  {
+   "type": "vf",
+   "text": "En un portátil que puede estar libre, @OneToOne + @JoinColumn(name = \"id_desarrollador\", unique = true) permite que la FK sea NULL y evita que un desarrollador tenga dos portátiles.",
+   "answer": true,
+   "why": "unique=true protege el 1:1; si no se pone optional=false ni nullable=false, la FK puede quedar NULL para un portátil sin asignar. (Simulacro, ejercicio 5a.)",
+   "topic": "11",
+   "n": 89
+  },
+  {
+   "type": "vf",
+   "text": "En una ficha laboral con ID compartido, @MapsId toma el ID del desarrollador y @Column(precision = 10, scale = 2) crea DECIMAL(10,2) para el salario.",
+   "answer": true,
+   "why": "No se usa @GeneratedValue en la ficha; @MapsId deriva la PK de la asociación. precision=10 y scale=2 significan 10 dígitos totales y 2 decimales. (Simulacro, ejercicio 5b.)",
+   "topic": "11",
+   "n": 90
+  },
+  {
+   "type": "vf",
+   "text": "Si el desarrollador tiene ID 42 y su portátil tiene ID 8, la ficha laboral tendrá ID 8 porque comparte el identificador con el portátil.",
+   "answer": false,
+   "why": "La ficha comparte el ID con el desarrollador, no con el portátil. Tendrá ID 42; el portátil tiene su propio ID independiente. (Simulacro, ejercicio 5c.)",
+   "topic": "11",
+   "n": 91
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué anotación deriva el ID de la ficha de la asociación con el trabajador?",
+   "options": [
+    "@GeneratedValue",
+    "@JoinColumn(unique = true)",
+    "@MapsId"
+   ],
+   "answer": 2,
+   "why": "La ficha toma el ID del desarrollador y su columna id es PK y FK; un portátil libre deja la FK NULL; unique impide duplicados; @MapsId deriva el ID; y repetir la PK compartida no es posible. (Simulacro, ejercicio 5c.)",
+   "topic": "11",
+   "n": 92
+  },
+  {
+   "type": "vf",
+   "text": "En SINGLE_TABLE, @DiscriminatorColumn(name = \"tipo_recurso\") en Recurso y @DiscriminatorValue(\"IMG\") en Imagen permiten saber qué filas son imágenes.",
+   "answer": true,
+   "why": "El discriminante es la columna que guarda el tipo; cada subclase fija su valor. Así se reconstruye la clase correcta al leer la tabla única. (Simulacro, ejercicio 6a.)",
+   "topic": "11",
+   "n": 93
+  },
+  {
+   "type": "vf",
+   "text": "En JOINED, un Audio con ID 7 guarda titulo en recursos y duracion_seg en audios; su ID aparece en las dos tablas.",
+   "answer": true,
+   "why": "La tabla padre guarda los atributos comunes y la subclase los específicos; la PK de audios es también FK a recursos. Para reconstruir el Audio se combinan ambas filas. (Simulacro, ejercicio 6c, con otros datos.)",
+   "topic": "11",
+   "n": 94
+  },
+  {
+   "type": "vf",
+   "text": "Tras detach(original) y merge(original), la referencia que sigue gestionada es la devuelta por merge; la original continúa separada.",
+   "answer": true,
+   "why": "merge copia el estado a una instancia gestionada y la devuelve. Modificar la original después de detach no basta si no se vuelve a mergear. (Simulacro, ejercicio 7b.)",
+   "topic": "11",
+   "n": 95
+  },
+  {
+   "type": "vf",
+   "text": "En una clínica se ejecuta flush() y después rollback() antes del commit. Los cambios quedan confirmados porque flush ya escribió el SQL.",
+   "answer": false,
+   "why": "flush sincroniza el SQL pendiente, pero no confirma. El rollback posterior revierte la transacción; solo commit confirma. (Simulacro, ejercicio 7c, con otro contexto.)",
+   "topic": "11",
+   "n": 96
+  },
+  {
+   "type": "vf",
+   "text": "En JPQL, para buscar citas por el nombre de su médico y ordenarlas por fecha, la consulta SELECT c FROM Cita c WHERE c.medico.nombre = :nom ORDER BY c.fecha es correcta.",
+   "answer": true,
+   "why": "Usa entidad y atributos Java, navega la asociación y ordena ascendente. Luego se enlaza :nom con setParameter y se ejecuta con getResultList. (Simulacro, ejercicio 8a, con otros datos.)",
+   "topic": "11",
+   "n": 97
+  },
+  {
+   "type": "vf",
+   "text": "Si getSingleResult() se usa para una ficha laboral y la consulta devuelve dos fichas, se lanza NonUniqueResultException.",
+   "answer": true,
+   "why": "getSingleResult exige exactamente una; si hay más, NonUniqueResultException. Si no hay ninguna, NoResultException. (Simulacro, ejercicio 8b.)",
+   "topic": "11",
+   "n": 98
+  },
+  {
+   "type": "vf",
+   "text": "executeUpdate() devuelve cuántos equipos se renombraron; si uno de los afectados ya estaba cargado en el contexto, su estado en memoria puede seguir mostrando el nombre antiguo.",
+   "answer": true,
+   "why": "El cambio masivo no sincroniza automáticamente las entidades cargadas. Para evitar datos obsoletos, usa un EntityManager nuevo o clear() y vuelve a consultar. (Simulacro, ejercicio 8c.)",
+   "topic": "11",
+   "n": 99
+  },
+  {
+   "type": "vf",
+   "text": "Con una consulta nativa SELECT p.nombre, s.nombre FROM profesores p JOIN salas s ..., fila[0] es el nombre del profesor y fila[1] el de la sala; si la tabla salas cambia de nombre físico, hay que revisar ese SQL.",
+   "answer": true,
+   "why": "createNativeQuery devuelve Object[] en el orden del SELECT, desde cero. El SQL nativo depende de los nombres físicos; JPQL dependería del mapeo de la entidad. (Simulacro, ejercicio 9, con otros datos.)",
+   "topic": "11",
+   "n": 100
+  },
+  {
+   "type": "code",
+   "text": "Completa el mapeo de Equipo: clave primaria autogenerada, nombre obligatorio y relación 1:N con Desarrollador.",
+   "code": [
+    "@Entity",
+    "@Table(name = [[1]])",
+    "public class Equipo {",
+    "    [[2]]",
+    "    [[3]]",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false)",
+    "    private String nombre;",
+    "",
+    "    @OneToMany([[4]] = \"equipo\")",
+    "    private List<Desarrollador> desarrolladores;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "\"Equipo\""
+      },
+      {
+       "value": "1",
+       "text": "\"equipos\""
+      },
+      {
+       "value": "2",
+       "text": "\"equipo\""
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "@Column"
+      },
+      {
+       "value": "1",
+       "text": "@Id"
+      },
+      {
+       "value": "2",
+       "text": "@OneToMany"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "@Column(nullable = false)"
+      },
+      {
+       "value": "1",
+       "text": "@GeneratedValue(strategy = GenerationType.IDENTITY)"
+      },
+      {
+       "value": "2",
+       "text": "@JoinColumn(name = \"equipo_id\")"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "mappedBy"
+      },
+      {
+       "value": "1",
+       "text": "name"
+      },
+      {
+       "value": "2",
+       "text": "cascade"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "1",
+    "2": "1",
+    "3": "1",
+    "4": "0"
+   },
+   "why": "El id lleva @Id y @GeneratedValue(IDENTITY); el nombre, @Column(nullable=false). En el lado 1:N, @OneToMany con mappedBy apunta al atributo Java equipo del lado muchos, y la FK vive en desarrolladores. (Ficha 4 y simulacro, ejercicio 4.)",
+   "topic": "13",
+   "n": 101
+  },
+  {
+   "type": "code",
+   "text": "Completa la transacción: obtenerla, abrirla, persistir, confirmar y revertir si algo falla.",
+   "code": [
+    "EntityManager em = emf.createEntityManager();",
+    "EntityTransaction tx = em.[[1]]();",
+    "try {",
+    "    tx.[[2]]();",
+    "    em.[[3]](equipo);",
+    "    tx.[[4]]();",
+    "} catch (RuntimeException e) {",
+    "    if (tx != null && tx.[[5]]()) {",
+    "        tx.[[6]]();",
+    "    }",
+    "} finally {",
+    "    em.close();",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "createTransaction()"
+      },
+      {
+       "value": "1",
+       "text": "getTransaction()"
+      },
+      {
+       "value": "2",
+       "text": "getEntityTransaction()"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "commit()"
+      },
+      {
+       "value": "1",
+       "text": "begin()"
+      },
+      {
+       "value": "2",
+       "text": "rollback()"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "merge()"
+      },
+      {
+       "value": "1",
+       "text": "persist()"
+      },
+      {
+       "value": "2",
+       "text": "remove()"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "flush()"
+      },
+      {
+       "value": "1",
+       "text": "begin()"
+      },
+      {
+       "value": "2",
+       "text": "commit()"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "options": [
+      {
+       "value": "0",
+       "text": "isActive()"
+      },
+      {
+       "value": "1",
+       "text": "isOpen()"
+      },
+      {
+       "value": "2",
+       "text": "getStatus()"
+      }
+     ]
+    },
+    {
+     "id": "6",
+     "options": [
+      {
+       "value": "0",
+       "text": "commit()"
+      },
+      {
+       "value": "1",
+       "text": "begin()"
+      },
+      {
+       "value": "2",
+       "text": "rollback()"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "1",
+    "2": "1",
+    "3": "1",
+    "4": "2",
+    "5": "0",
+    "6": "2"
+   },
+   "why": "El patrón es getTransaction, begin, persist, commit; en el catch se comprueba isActive y se hace rollback. persist pasa la entidad nueva a managed; el commit confirma. (Ficha 3.)",
+   "topic": "13",
+   "n": 102
+  },
+  {
+   "type": "code",
+   "text": "Completa la relación 1:N entre Equipo y Desarrollador: lado muchos con FK y lado uno inverso.",
+   "code": [
+    "@Entity",
+    "public class Desarrollador {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    [[1]]",
+    "    @JoinColumn(name = [[2]])",
+    "    private Equipo equipo;",
+    "",
+    "    @Column(nullable = false)",
+    "    private String nombre;",
+    "}",
+    "",
+    "@Entity",
+    "public class Equipo {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    @OneToMany([[3]] = \"equipo\")",
+    "    private List<Desarrollador> desarrolladores;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "@OneToMany"
+      },
+      {
+       "value": "1",
+       "text": "@ManyToOne"
+      },
+      {
+       "value": "2",
+       "text": "@JoinColumn"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "\"equipo_id\""
+      },
+      {
+       "value": "1",
+       "text": "\"equipos\""
+      },
+      {
+       "value": "2",
+       "text": "\"id\""
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "mappedBy"
+      },
+      {
+       "value": "1",
+       "text": "name"
+      },
+      {
+       "value": "2",
+       "text": "cascade"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "1",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "La FK se declara en el lado muchos con @ManyToOne + @JoinColumn(name=\"equipo_id\"). El lado uno usa @OneToMany(mappedBy=\"equipo\"); mappedBy nombra el atributo Java, no la columna. (Ficha 4.)",
+   "topic": "13",
+   "n": 103
+  },
+  {
+   "type": "code",
+   "text": "Completa la relación N:M entre Videojuego y Equipo con su tabla intermedia.",
+   "code": [
+    "@Entity",
+    "public class Videojuego {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    [[1]]",
+    "    @JoinTable(",
+    "        name = \"videojuego_equipo\",",
+    "        [[2]] = @JoinColumn(name = \"videojuego_id\"),",
+    "        [[3]] = @JoinColumn(name = \"equipo_id\")",
+    "    )",
+    "    private List<Equipo> equipos;",
+    "}",
+    "",
+    "@Entity",
+    "public class Equipo {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    [[4]]",
+    "    private List<Videojuego> videojuegos;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "@OneToMany"
+      },
+      {
+       "value": "1",
+       "text": "@ManyToOne"
+      },
+      {
+       "value": "2",
+       "text": "@ManyToMany"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "joinColumns"
+      },
+      {
+       "value": "1",
+       "text": "inverseJoinColumns"
+      },
+      {
+       "value": "2",
+       "text": "mappedBy"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "joinColumns"
+      },
+      {
+       "value": "1",
+       "text": "inverseJoinColumns"
+      },
+      {
+       "value": "2",
+       "text": "mappedBy"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "@ManyToMany(mappedBy = \"equipos\")"
+      },
+      {
+       "value": "1",
+       "text": "@ManyToMany"
+      },
+      {
+       "value": "2",
+       "text": "@OneToMany(mappedBy = \"equipos\")"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "2",
+    "2": "0",
+    "3": "1",
+    "4": "0"
+   },
+   "why": "El lado propietario usa @ManyToMany + @JoinTable: joinColumns apunta a la entidad propietaria y inverseJoinColumns a la otra. El lado inverso solo lleva @ManyToMany(mappedBy=\"equipos\"). (Ficha 5.)",
+   "topic": "13",
+   "n": 104
+  },
+  {
+   "type": "code",
+   "text": "Completa las relaciones 1:1: una con FK única y otra con clave compartida mediante @MapsId.",
+   "code": [
+    "@Entity",
+    "public class Empleado {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    [[1]]",
+    "    @JoinColumn(name = \"portatil_id\", [[2]])",
+    "    private Portatil portatil;",
+    "",
+    "    [[3]]",
+    "    @JoinColumn(name = \"id\")",
+    "    [[4]]",
+    "    private Ficha ficha;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "@OneToMany"
+      },
+      {
+       "value": "1",
+       "text": "@ManyToOne"
+      },
+      {
+       "value": "2",
+       "text": "@OneToOne"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "nullable = false"
+      },
+      {
+       "value": "1",
+       "text": "unique = true"
+      },
+      {
+       "value": "2",
+       "text": "length = 10"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "@OneToMany"
+      },
+      {
+       "value": "1",
+       "text": "@ManyToOne"
+      },
+      {
+       "value": "2",
+       "text": "@OneToOne"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "@GeneratedValue"
+      },
+      {
+       "value": "1",
+       "text": "@MapsId"
+      },
+      {
+       "value": "2",
+       "text": "@JoinColumn"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "2",
+    "2": "1",
+    "3": "2",
+    "4": "1"
+   },
+   "why": "La primera relación 1:1 usa @OneToOne + @JoinColumn con unique=true para que un portátil no se asigne a dos empleados. La segunda comparte PK: @OneToOne + @JoinColumn(name=\"id\") + @MapsId, sin @GeneratedValue. (Ficha 6.)",
+   "topic": "13",
+   "n": 105
+  },
+  {
+   "type": "code",
+   "text": "Completa la herencia SINGLE_TABLE de Recurso, Imagen y Audio.",
+   "code": [
+    "@Entity",
+    "@Table(name = [[1]])",
+    "@DiscriminatorColumn(name = \"tipo\")",
+    "@Inheritance(strategy = [[2]])",
+    "public abstract class Recurso { ... }",
+    "",
+    "@Entity",
+    "[[3]]",
+    "public class Imagen extends Recurso { ... }",
+    "",
+    "@Entity",
+    "@DiscriminatorValue([[4]])",
+    "public class Audio extends Recurso { ... }"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "\"recursos\""
+      },
+      {
+       "value": "1",
+       "text": "\"imagenes\""
+      },
+      {
+       "value": "2",
+       "text": "\"audio\""
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "InheritanceType.JOINED"
+      },
+      {
+       "value": "1",
+       "text": "InheritanceType.SINGLE_TABLE"
+      },
+      {
+       "value": "2",
+       "text": "InheritanceType.TABLE_PER_CLASS"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "@DiscriminatorColumn(name = \"tipo\")"
+      },
+      {
+       "value": "1",
+       "text": "@DiscriminatorValue(\"IMAGEN\")"
+      },
+      {
+       "value": "2",
+       "text": "@Inheritance(strategy = InheritanceType.SINGLE_TABLE)"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "\"IMAGEN\""
+      },
+      {
+       "value": "1",
+       "text": "\"tipo\""
+      },
+      {
+       "value": "2",
+       "text": "\"AUDIO\""
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "1",
+    "3": "1",
+    "4": "2"
+   },
+   "why": "SINGLE_TABLE guarda toda la jerarquía en una tabla, con @DiscriminatorColumn y un @DiscriminatorValue por subclase. Las columnas específicas de cada subclase deben ser nullable. (Ficha 7.)",
+   "topic": "13",
+   "n": 106
+  },
+  {
+   "type": "code",
+   "text": "Completa el ciclo de vida: separar, fusionar, sincronizar y confirmar.",
+   "code": [
+    "Equipo e = em.find(Equipo.class, 1L);   // managed",
+    "em.[[1]](e);                            // detached",
+    "Equipo copia = em.[[2]](e);             // managed copy",
+    "em.[[3]]();                             // SQL now, no commit",
+    "tx.[[4]]();                             // confirms"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "detach"
+      },
+      {
+       "value": "1",
+       "text": "merge"
+      },
+      {
+       "value": "2",
+       "text": "remove"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "detach"
+      },
+      {
+       "value": "1",
+       "text": "merge"
+      },
+      {
+       "value": "2",
+       "text": "persist"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "flush"
+      },
+      {
+       "value": "1",
+       "text": "clear"
+      },
+      {
+       "value": "2",
+       "text": "close"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "begin"
+      },
+      {
+       "value": "1",
+       "text": "commit"
+      },
+      {
+       "value": "2",
+       "text": "rollback"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "1",
+    "3": "0",
+    "4": "1"
+   },
+   "why": "detach saca la entidad del contexto; merge devuelve una copia managed; flush envía el SQL pendiente pero no confirma; solo commit confirma. (Ficha 8.)",
+   "topic": "13",
+   "n": 107
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta JPQL que busca desarrolladores por nombre de equipo y los ordena.",
+   "code": [
+    "String jpql = \"SELECT d FROM Desarrollador d WHERE [[1]] = :nombre [[2]]\";",
+    "List<Desarrollador> lista = em.[[3]](jpql, Desarrollador.class)",
+    "        .[[4]](\"nombre\", \"Ana\")",
+    "        .[[5]]();"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "d.nombre"
+      },
+      {
+       "value": "1",
+       "text": "d.equipo.nombre"
+      },
+      {
+       "value": "2",
+       "text": "equipo.nombre"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "GROUP BY d.nombre"
+      },
+      {
+       "value": "1",
+       "text": "ORDER BY d.nombre"
+      },
+      {
+       "value": "2",
+       "text": "ORDER BY nombre"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "createNativeQuery"
+      },
+      {
+       "value": "1",
+       "text": "createQuery"
+      },
+      {
+       "value": "2",
+       "text": "createNamedQuery"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "setParam"
+      },
+      {
+       "value": "1",
+       "text": "setParameter"
+      },
+      {
+       "value": "2",
+       "text": "bind"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "options": [
+      {
+       "value": "0",
+       "text": "getSingleResult"
+      },
+      {
+       "value": "1",
+       "text": "getResultList"
+      },
+      {
+       "value": "2",
+       "text": "executeUpdate"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "1",
+    "2": "1",
+    "3": "1",
+    "4": "1",
+    "5": "1"
+   },
+   "why": "JPQL usa entidades y atributos Java: d.equipo.nombre navega la asociación. setParameter enlaza :nombre sin incluir los dos puntos y getResultList devuelve la lista. (Ficha 9.)",
+   "topic": "13",
+   "n": 108
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta de cambio masivo y la sincronización posterior del contexto.",
+   "code": [
+    "int filas = em.createQuery(",
+    "        \"UPDATE Desarrollador d SET d.nombre = :nuevo WHERE d.equipo.nombre = :equipo\")",
+    "        .[[1]](\"nuevo\", \"Senior\")",
+    "        .[[2]](\"equipo\", \"Faro\")",
+    "        .[[3]]();",
+    "em.[[4]]();"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "setParameter"
+      },
+      {
+       "value": "1",
+       "text": "setParam"
+      },
+      {
+       "value": "2",
+       "text": "bind"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "setParameter"
+      },
+      {
+       "value": "1",
+       "text": "setParam"
+      },
+      {
+       "value": "2",
+       "text": "bind"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "getResultList"
+      },
+      {
+       "value": "1",
+       "text": "executeUpdate"
+      },
+      {
+       "value": "2",
+       "text": "getSingleResult"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "clear"
+      },
+      {
+       "value": "1",
+       "text": "close"
+      },
+      {
+       "value": "2",
+       "text": "flush"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "1",
+    "4": "0"
+   },
+   "why": "executeUpdate devuelve el número de filas afectadas. El cambio masivo no actualiza las entidades ya cargadas; em.clear() vacía el contexto para obligar a releerlas. (Ficha 10.)",
+   "topic": "13",
+   "n": 109
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta nativa que lee nombres de profesor y sala desde dos tablas.",
+   "code": [
+    "List<Object[]> filas = em.[[1]](",
+    "    \"SELECT p.nombre, s.nombre FROM [[2]] p JOIN salas s ON p.sala_id = s.id\",",
+    "    Object[].class)",
+    "    .[[3]]();",
+    "",
+    "for (Object[] fila : filas) {",
+    "    String profesor = (String) fila[[4]];",
+    "    String sala = (String) fila[[5]];",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "createQuery"
+      },
+      {
+       "value": "1",
+       "text": "createNativeQuery"
+      },
+      {
+       "value": "2",
+       "text": "createNamedQuery"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "profesores"
+      },
+      {
+       "value": "1",
+       "text": "Profesor"
+      },
+      {
+       "value": "2",
+       "text": "profesor"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "getResultList"
+      },
+      {
+       "value": "1",
+       "text": "getSingleResult"
+      },
+      {
+       "value": "2",
+       "text": "executeUpdate"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "get(0)"
+      },
+      {
+       "value": "1",
+       "text": "[1]"
+      },
+      {
+       "value": "2",
+       "text": "[0]"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "options": [
+      {
+       "value": "0",
+       "text": "get(0)"
+      },
+      {
+       "value": "1",
+       "text": "[1]"
+      },
+      {
+       "value": "2",
+       "text": "[0]"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "1",
+    "2": "0",
+    "3": "0",
+    "4": "2",
+    "5": "1"
+   },
+   "why": "createNativeQuery usa SQL y nombres físicos de tabla; devuelve Object[] en el orden del SELECT, con índices desde cero. Si renombras la tabla, este SQL deja de funcionar. (Ficha 10 y simulacro, ejercicio 9.)",
+   "topic": "13",
+   "n": 110
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta con Criteria: raíz, condición y ejecución.",
+   "code": [
+    "CriteriaBuilder cb = em.getCriteriaBuilder();",
+    "CriteriaQuery<Equipo> cq = cb.createQuery(Equipo.class);",
+    "Root<Equipo> root = cq.[[1]](Equipo.class);",
+    "cq.select(root).where(cb.[[2]](root.get(\"nombre\"), \"Faro\"));",
+    "List<Equipo> equipos = em.createQuery(cq).[[3]]();"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "select"
+      },
+      {
+       "value": "1",
+       "text": "from"
+      },
+      {
+       "value": "2",
+       "text": "where"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "like"
+      },
+      {
+       "value": "1",
+       "text": "equal"
+      },
+      {
+       "value": "2",
+       "text": "eq"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "getResultList"
+      },
+      {
+       "value": "1",
+       "text": "getSingleResult"
+      },
+      {
+       "value": "2",
+       "text": "executeUpdate"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "1",
+    "2": "1",
+    "3": "0"
+   },
+   "why": "Criteria se construye con cb.createQuery, cq.from, cb.equal y root.get; luego em.createQuery(cq).getResultList(). Es la alternativa tipada a concatenar JPQL. (Anexo.)",
+   "topic": "13",
+   "n": 111
+  },
+  {
+   "type": "choice",
+   "text": "¿Dónde se coloca persistence.xml en un proyecto Maven?",
+   "options": [
+    "src/main/resources/META-INF",
+    "src/main/java",
+    "La raíz del proyecto"
+   ],
+   "answer": 0,
+   "why": "JPA busca META-INF/persistence.xml dentro del classpath; en Maven, src/main/resources/META-INF es la ubicación habitual. (Ficha 1.)",
+   "topic": "1",
+   "n": 112
+  },
+  {
+   "type": "choice",
+   "text": "Con @GeneratedValue(strategy = IDENTITY), ¿quién asigna el ID?",
+   "options": [
+    "La base de datos, con AUTO_INCREMENT",
+    "Hibernate, antes del INSERT",
+    "La aplicación, con UUID"
+   ],
+   "answer": 0,
+   "why": "IDENTITY delega el ID en la columna AUTO_INCREMENT de MariaDB; Hibernate lee el valor generado. (Ficha 2.)",
+   "topic": "2",
+   "n": 113
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué columna genera @Column(length = 40) en un String?",
+   "options": [
+    "VARCHAR(40)",
+    "CHAR(40)",
+    "TEXT"
+   ],
+   "answer": 0,
+   "why": "length limita la longitud del VARCHAR; no convierte el tipo en CHAR ni en TEXT. (Ficha 2.)",
+   "topic": "2",
+   "n": 114
+  },
+  {
+   "type": "choice",
+   "text": "En @Column(precision = 8, scale = 2), ¿qué significan 8 y 2?",
+   "options": [
+    "8 dígitos en total y 2 decimales",
+    "8 decimales y 2 dígitos enteros",
+    "8 bytes y 2 decimales"
+   ],
+   "answer": 0,
+   "why": "precision es el número total de dígitos y scale los decimales; por eso se genera DECIMAL(8,2). (Ficha 2.)",
+   "topic": "2",
+   "n": 115
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué efecto tiene @Transient en un atributo?",
+   "options": [
+    "No se guarda ni se crea columna para él",
+    "Se guarda en una tabla aparte",
+    "Crea una columna nullable"
+   ],
+   "answer": 0,
+   "why": "@Transient excluye el atributo del mapeo; no hay columna ni persistencia de ese valor. (Ficha 2.)",
+   "topic": "2",
+   "n": 116
+  },
+  {
+   "type": "choice",
+   "text": "¿Para qué se usa tx.isActive() antes de tx.rollback()?",
+   "options": [
+    "Para comprobar si la transacción sigue activa",
+    "Para confirmar los cambios",
+    "Para abrir una nueva transacción"
+   ],
+   "answer": 0,
+   "why": "Si el error ocurrió antes de begin o después de commit, rollback falla; isActive evita ese fallo. (Ficha 3.)",
+   "topic": "3",
+   "n": 117
+  },
+  {
+   "type": "choice",
+   "text": "Con GenerationType.IDENTITY, ¿cuándo puede ejecutarse el INSERT?",
+   "options": [
+    "Antes del commit, para obtener el ID generado",
+    "Solo después del commit",
+    "Nunca hasta cerrar el EntityManager"
+   ],
+   "answer": 0,
+   "why": "La base de datos asigna el ID en el INSERT; Hibernate puede necesitar ejecutarlo antes del commit para conocerlo. (Ficha 3.)",
+   "topic": "3",
+   "n": 118
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué fetch usa por defecto @ManyToOne?",
+   "options": [
+    "EAGER",
+    "LAZY",
+    "Depende del driver de la base de datos"
+   ],
+   "answer": 0,
+   "why": "ManyToOne y OneToOne son EAGER por defecto; OneToMany y ManyToMany son LAZY. (Ficha 4.)",
+   "topic": "4",
+   "n": 119
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué fetch usa por defecto @OneToMany?",
+   "options": [
+    "LAZY",
+    "EAGER",
+    "Ninguno; hay que indicarlo siempre"
+   ],
+   "answer": 0,
+   "why": "Las colecciones se cargan de forma perezosa por defecto para evitar consultas innecesarias. (Ficha 4.)",
+   "topic": "4",
+   "n": 120
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué valor debe llevar mappedBy en el lado inverso de una relación 1:N?",
+   "options": [
+    "El nombre del atributo Java del lado propietario",
+    "El nombre de la columna FK",
+    "El nombre de la tabla"
+   ],
+   "answer": 0,
+   "why": "mappedBy apunta al atributo Java que declara la relación en el otro lado; no es el nombre físico de la columna. (Ficha 4.)",
+   "topic": "4",
+   "n": 121
+  },
+  {
+   "type": "choice",
+   "text": "¿Cómo se evita repetir la misma pareja en una tabla intermedia N:M?",
+   "options": [
+    "Con una PK compuesta o UNIQUE sobre las dos columnas",
+    "Con un índice sobre una sola columna",
+    "No hace falta; Hibernate lo impide"
+   ],
+   "answer": 0,
+   "why": "La unicidad de la pareja se protege en la base de datos con una clave compuesta o una restricción UNIQUE. (Ficha 5.)",
+   "topic": "5",
+   "n": 122
+  },
+  {
+   "type": "choice",
+   "text": "Para quitar una sala de un videojuego sin borrar la sala, ¿qué haces?",
+   "options": [
+    "Quitar la sala de la colección propietaria",
+    "Hacer em.remove(sala)",
+    "Borrar la tabla intermedia completa"
+   ],
+   "answer": 0,
+   "why": "Desvincular es quitar la pareja de la colección; em.remove(sala) borraría la entidad y borrar la tabla perdería todas las relaciones. (Ficha 5.)",
+   "topic": "5",
+   "n": 123
+  },
+  {
+   "type": "choice",
+   "text": "En un 1:1 con FK unique, ¿qué permite que la FK sea NULL?",
+   "options": [
+    "Que la relación sea opcional",
+    "Que haya siempre relación",
+    "Que se duplique la entidad"
+   ],
+   "answer": 0,
+   "why": "Una FK nullable representa un 1:1 opcional, como un portátil libre sin desarrollador asignado. (Ficha 6.)",
+   "topic": "6",
+   "n": 124
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué hace @MapsId en una relación 1:1?",
+   "options": [
+    "Deriva el ID de la asociación y no lleva @GeneratedValue",
+    "Genera un ID nuevo con IDENTITY",
+    "Crea una tabla intermedia"
+   ],
+   "answer": 0,
+   "why": "@MapsId comparte la PK de la entidad relacionada; por eso no se añade @GeneratedValue al ID. (Ficha 6.)",
+   "topic": "6",
+   "n": 125
+  },
+  {
+   "type": "choice",
+   "text": "En SINGLE_TABLE, ¿cómo deben ser las columnas propias de cada subclase?",
+   "options": [
+    "Nullable, porque no todas las filas las usan",
+    "NOT NULL en todas las filas",
+    "Deben estar en una tabla hija"
+   ],
+   "answer": 0,
+   "why": "Al compartir una sola tabla, las columnas específicas quedan a NULL en las filas de otras subclases. (Ficha 7.)",
+   "topic": "7",
+   "n": 126
+  },
+  {
+   "type": "choice",
+   "text": "En JOINED, ¿cómo se relacionan los IDs de la tabla padre y de la subclase?",
+   "options": [
+    "Es el mismo ID en ambas tablas",
+    "Cada tabla tiene un ID independiente",
+    "Solo la subclase tiene ID"
+   ],
+   "answer": 0,
+   "why": "JOINED guarda los datos comunes en el padre y los específicos en la subclase, enlazados por la misma PK. (Ficha 7.)",
+   "topic": "7",
+   "n": 127
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué devuelve em.merge(e) si e está detached?",
+   "options": [
+    "Una copia gestionada de la entidad",
+    "La misma instancia detached",
+    "No devuelve nada"
+   ],
+   "answer": 0,
+   "why": "merge copia el estado a una instancia gestionada y devuelve esa copia; la original sigue detached. (Ficha 8.)",
+   "topic": "8",
+   "n": 128
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué hace em.flush()?",
+   "options": [
+    "Sincroniza con la base de datos sin confirmar",
+    "Confirma la transacción",
+    "Deshace los cambios pendientes"
+   ],
+   "answer": 0,
+   "why": "flush envía el SQL pendiente, pero la transacción sigue abierta; solo commit confirma. (Ficha 8.)",
+   "topic": "8",
+   "n": 129
+  },
+  {
+   "type": "choice",
+   "text": "En JPQL, ¿qué nombres se usan para entidades y campos?",
+   "options": [
+    "Los nombres de las entidades y atributos Java",
+    "Los nombres físicos de tablas y columnas",
+    "Solo los nombres de la base de datos"
+   ],
+   "answer": 0,
+   "why": "JPQL trabaja con el modelo de entidades: clases y atributos Java, no con la tabla física. (Ficha 9.)",
+   "topic": "9",
+   "n": 130
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué devuelve getResultList() si la consulta no encuentra filas?",
+   "options": [
+    "Una lista vacía",
+    "null",
+    "NoResultException"
+   ],
+   "answer": 0,
+   "why": "getResultList devuelve una lista, aunque esté vacía; NoResultException es propia de getSingleResult. (Ficha 9.)",
+   "topic": "9",
+   "n": 131
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué ocurre si getSingleResult() encuentra más de una fila?",
+   "options": [
+    "Lanza NonUniqueResultException",
+    "Devuelve la primera",
+    "Devuelve null"
+   ],
+   "answer": 0,
+   "why": "getSingleResult exige exactamente un resultado; con varios lanza NonUniqueResultException. (Ficha 9.)",
+   "topic": "9",
+   "n": 132
+  },
+  {
+   "type": "choice",
+   "text": "Tras un UPDATE masivo, ¿qué pasa con una entidad ya cargada en el contexto?",
+   "options": [
+    "Puede quedar desactualizada",
+    "Se actualiza automáticamente",
+    "Hibernate lanza una excepción"
+   ],
+   "answer": 0,
+   "why": "El UPDATE masivo no recorre el contexto; la instancia cargada conserva sus valores antiguos hasta recargarla o limpiar el contexto. (Ficha 10.)",
+   "topic": "10",
+   "n": 133
+  },
+  {
+   "type": "choice",
+   "text": "En una consulta nativa, ¿desde qué índice se leen las columnas de Object[]?",
+   "options": [
+    "Desde cero",
+    "Desde uno",
+    "Depende del driver"
+   ],
+   "answer": 0,
+   "why": "Las columnas de Object[] siguen el orden del SELECT y se leen desde el índice 0. (Ficha 10.)",
+   "topic": "10",
+   "n": 134
+  },
+  {
+   "type": "choice",
+   "text": "¿Por qué CascadeType.REMOVE es peligroso en una relación N:M?",
+   "options": [
+    "Puede borrar entidades relacionadas, no solo la pareja",
+    "Solo borra la fila de la tabla intermedia",
+    "No hace nada en N:M"
+   ],
+   "answer": 0,
+   "why": "La cascada propaga el borrado a las entidades de la colección; en N:M puede eliminar equipos que solo estaban asociados. (Anexo.)",
+   "topic": "12",
+   "n": 135
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué expresión Criteria compara un atributo con un valor?",
+   "options": [
+    "cb.equal(root.get(\"nombre\"), valor)",
+    "cb.equal(\"nombre\", valor)",
+    "cb.where(root.get(\"nombre\"), valor)"
+   ],
+   "answer": 0,
+   "why": "Se obtiene el atributo con root.get y se pasa a cb.equal; cb.where no recibe el atributo de esa forma. (Anexo.)",
+   "topic": "12",
+   "n": 136
+  },
+  {
+   "type": "code",
+   "text": "Completa la entidad Libro con ISBN único, título obligatorio y autor.",
+   "code": [
+    "@Entity",
+    "@Table(name = \"libros\")",
+    "public class Libro {",
+    "    @Id",
+    "    @GeneratedValue(strategy = GenerationType.[[1]])",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, [[2]] = true, length = 13)",
+    "    private String isbn;",
+    "",
+    "    @Column(nullable = false)",
+    "    private String titulo;",
+    "",
+    "    [[3]]",
+    "    @JoinColumn(name = \"id_autor\", nullable = false)",
+    "    private Autor autor;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "IDENTITY"
+      },
+      {
+       "value": "1",
+       "text": "SEQUENCE"
+      },
+      {
+       "value": "2",
+       "text": "TABLE"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "unique"
+      },
+      {
+       "value": "1",
+       "text": "nullable"
+      },
+      {
+       "value": "2",
+       "text": "length"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "@ManyToOne"
+      },
+      {
+       "value": "1",
+       "text": "@OneToMany"
+      },
+      {
+       "value": "2",
+       "text": "@ManyToMany"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "IDENTITY deja el ID en la base de datos; unique en la columna impide ISBN repetidos; ManyToOne con JoinColumn es el lado propietario de la relación con Autor. (Fichas 2 y 4.)",
+   "topic": "13",
+   "n": 137
+  },
+  {
+   "type": "code",
+   "text": "Completa el lado inverso de la relación Autor 1:N Libro con cascada y carga perezosa.",
+   "code": [
+    "@Entity",
+    "public class Autor {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    @OneToMany([[1]] = \"autor\", cascade = CascadeType.[[2]], fetch = FetchType.[[3]])",
+    "    private List<Libro> libros;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "mappedBy"
+      },
+      {
+       "value": "1",
+       "text": "name"
+      },
+      {
+       "value": "2",
+       "text": "joinColumn"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "ALL"
+      },
+      {
+       "value": "1",
+       "text": "PERSIST"
+      },
+      {
+       "value": "2",
+       "text": "REMOVE"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "LAZY"
+      },
+      {
+       "value": "1",
+       "text": "EAGER"
+      },
+      {
+       "value": "2",
+       "text": "NONE"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "mappedBy apunta al atributo autor del lado propietario; ALL propaga todas las operaciones y LAZY aplaza la carga de la colección. (Ficha 4.)",
+   "topic": "13",
+   "n": 138
+  },
+  {
+   "type": "code",
+   "text": "Completa la relación N:M entre Estudiante y Curso con su tabla intermedia.",
+   "code": [
+    "@Entity",
+    "public class Estudiante {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    @ManyToMany",
+    "    @JoinTable(name = \"estudiante_curso\",",
+    "        [[1]] = @JoinColumn(name = \"id_estudiante\"),",
+    "        [[2]] = @JoinColumn(name = \"id_curso\"))",
+    "    private List<Curso> cursos;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "joinColumns"
+      },
+      {
+       "value": "1",
+       "text": "inverseJoinColumns"
+      },
+      {
+       "value": "2",
+       "text": "mappedBy"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "inverseJoinColumns"
+      },
+      {
+       "value": "1",
+       "text": "joinColumns"
+      },
+      {
+       "value": "2",
+       "text": "mappedBy"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0"
+   },
+   "why": "joinColumns apunta a la entidad propietaria (Estudiante) e inverseJoinColumns a la inversa (Curso). La tabla intermedia guarda las dos FK. (Ficha 5.)",
+   "topic": "13",
+   "n": 139
+  },
+  {
+   "type": "code",
+   "text": "Completa la relación 1:1 entre Trabajador y Tarjeta con FK única.",
+   "code": [
+    "@Entity",
+    "public class Trabajador {",
+    "    @Id",
+    "    private Long id;",
+    "",
+    "    [[1]](optional = false)",
+    "    @JoinColumn(name = \"id_tarjeta\", [[2]] = true)",
+    "    private Tarjeta tarjeta;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "@OneToOne"
+      },
+      {
+       "value": "1",
+       "text": "@ManyToOne"
+      },
+      {
+       "value": "2",
+       "text": "@OneToMany"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "unique"
+      },
+      {
+       "value": "1",
+       "text": "nullable"
+      },
+      {
+       "value": "2",
+       "text": "length"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0"
+   },
+   "why": "@OneToOne declara la relación y unique en la FK impide que dos trabajadores compartan la misma tarjeta. (Ficha 6.)",
+   "topic": "13",
+   "n": 140
+  },
+  {
+   "type": "code",
+   "text": "Completa la ficha que comparte la clave primaria del trabajador.",
+   "code": [
+    "@Entity",
+    "public class Ficha {",
+    "    @Id",
+    "    @OneToOne",
+    "    [[1]]",
+    "    @JoinColumn(name = \"[[2]]\")",
+    "    private Trabajador trabajador;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "@MapsId"
+      },
+      {
+       "value": "1",
+       "text": "@GeneratedValue"
+      },
+      {
+       "value": "2",
+       "text": "@OneToMany"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "id_trabajador"
+      },
+      {
+       "value": "1",
+       "text": "id_ficha"
+      },
+      {
+       "value": "2",
+       "text": "trabajador"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0"
+   },
+   "why": "@MapsId deriva el ID de la asociación y evita @GeneratedValue; la columna id_trabajador es a la vez PK y FK. (Ficha 6.)",
+   "topic": "13",
+   "n": 141
+  },
+  {
+   "type": "code",
+   "text": "Completa la herencia JOINED entre Recurso y Video.",
+   "code": [
+    "@Entity",
+    "@Inheritance(strategy = InheritanceType.[[1]])",
+    "public class Recurso {",
+    "    @Id",
+    "    private Long id;",
+    "}",
+    "",
+    "@Entity",
+    "[[2]](name = \"id\")",
+    "public class Video extends Recurso {",
+    "    private Integer duracion;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "JOINED"
+      },
+      {
+       "value": "1",
+       "text": "SINGLE_TABLE"
+      },
+      {
+       "value": "2",
+       "text": "TABLE_PER_CLASS"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "@PrimaryKeyJoinColumn"
+      },
+      {
+       "value": "1",
+       "text": "@JoinColumn"
+      },
+      {
+       "value": "2",
+       "text": "@DiscriminatorColumn"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0"
+   },
+   "why": "JOINED separa los datos comunes en la tabla padre y los específicos en la subclase; @PrimaryKeyJoinColumn enlaza ambas tablas por la misma PK. (Ficha 7.)",
+   "topic": "13",
+   "n": 142
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta JPQL que une Libro con Autor y filtra por nombre.",
+   "code": [
+    "String jpql = \"SELECT l FROM Libro l [[1]] l.autor a WHERE a.nombre = [[2]] ORDER BY l.titulo\";",
+    "List<Libro> libros = em.createQuery(jpql, Libro.class)",
+    "        .[[3]](\"nombre\", \"Ana\")",
+    "        .[[4]]();"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "JOIN"
+      },
+      {
+       "value": "1",
+       "text": "LEFT JOIN"
+      },
+      {
+       "value": "2",
+       "text": "FROM"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": ":nombre"
+      },
+      {
+       "value": "1",
+       "text": "nombre"
+      },
+      {
+       "value": "2",
+       "text": "?1"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "setParameter"
+      },
+      {
+       "value": "1",
+       "text": "setParam"
+      },
+      {
+       "value": "2",
+       "text": "bind"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "getResultList"
+      },
+      {
+       "value": "1",
+       "text": "getSingleResult"
+      },
+      {
+       "value": "2",
+       "text": "executeUpdate"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0"
+   },
+   "why": "JOIN navega la asociación; el parámetro se escribe :nombre y se enlaza con setParameter sin los dos puntos; getResultList devuelve la lista. (Ficha 9.)",
+   "topic": "13",
+   "n": 143
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta agregada que cuenta libros por autor.",
+   "code": [
+    "String jpql = \"SELECT a.nombre, [[1]] FROM Autor a LEFT JOIN a.libros l [[2]] a.nombre\";",
+    "List<Object[]> filas = em.createQuery(jpql, [[3]]).getResultList();",
+    "for (Object[] fila : filas) {",
+    "    String nombre = (String) fila[[4]];",
+    "    Long total = (Long) fila[[5]];",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "COUNT(l)"
+      },
+      {
+       "value": "1",
+       "text": "SUM(l)"
+      },
+      {
+       "value": "2",
+       "text": "AVG(l)"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "GROUP BY"
+      },
+      {
+       "value": "1",
+       "text": "ORDER BY"
+      },
+      {
+       "value": "2",
+       "text": "WHERE"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Object[].class"
+      },
+      {
+       "value": "1",
+       "text": "Libro.class"
+      },
+      {
+       "value": "2",
+       "text": "Long.class"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "[0]"
+      },
+      {
+       "value": "1",
+       "text": "[1]"
+      },
+      {
+       "value": "2",
+       "text": "get(0)"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "options": [
+      {
+       "value": "0",
+       "text": "[1]"
+      },
+      {
+       "value": "1",
+       "text": "[0]"
+      },
+      {
+       "value": "2",
+       "text": "get(1)"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0",
+    "5": "0"
+   },
+   "why": "COUNT cuenta los libros, GROUP BY agrupa por autor y Object[] recoge las dos columnas; se leen desde el índice 0. (Ficha 9.)",
+   "topic": "13",
+   "n": 144
+  },
+  {
+   "type": "code",
+   "text": "Completa el UPDATE nativo con parámetros posicionales y limpieza del contexto.",
+   "code": [
+    "int filas = em.createNativeQuery(",
+    "    \"UPDATE libros SET precio = precio * [[1]] WHERE id_autor = [[2]]\")",
+    "    .setParameter(1, 1.10)",
+    "    .setParameter(2, 7)",
+    "    .[[3]]();",
+    "em.[[4]]();"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "?1"
+      },
+      {
+       "value": "1",
+       "text": ":factor"
+      },
+      {
+       "value": "2",
+       "text": "1"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "?2"
+      },
+      {
+       "value": "1",
+       "text": ":autor"
+      },
+      {
+       "value": "2",
+       "text": "2"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "executeUpdate"
+      },
+      {
+       "value": "1",
+       "text": "getResultList"
+      },
+      {
+       "value": "2",
+       "text": "getSingleResult"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "clear"
+      },
+      {
+       "value": "1",
+       "text": "close"
+      },
+      {
+       "value": "2",
+       "text": "flush"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0"
+   },
+   "why": "En SQL nativo los parámetros posicionales son ?1 y ?2; executeUpdate devuelve las filas afectadas y em.clear() invalida las entidades cargadas. (Ficha 10.)",
+   "topic": "13",
+   "n": 145
+  },
+  {
+   "type": "code",
+   "text": "Completa la consulta Criteria con like, orden descendente y ejecución.",
+   "code": [
+    "CriteriaBuilder cb = em.getCriteriaBuilder();",
+    "CriteriaQuery<Libro> cq = cb.createQuery(Libro.class);",
+    "Root<Libro> root = cq.[[1]](Libro.class);",
+    "cq.select(root)",
+    "  .where(cb.[[2]](root.get(\"titulo\"), \"%Java%\"))",
+    "  .orderBy(cb.[[3]](root.get(\"precio\")));",
+    "List<Libro> libros = em.createQuery(cq).[[4]]();"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "from"
+      },
+      {
+       "value": "1",
+       "text": "select"
+      },
+      {
+       "value": "2",
+       "text": "where"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "like"
+      },
+      {
+       "value": "1",
+       "text": "equal"
+      },
+      {
+       "value": "2",
+       "text": "gt"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "desc"
+      },
+      {
+       "value": "1",
+       "text": "asc"
+      },
+      {
+       "value": "2",
+       "text": "order"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "getResultList"
+      },
+      {
+       "value": "1",
+       "text": "getSingleResult"
+      },
+      {
+       "value": "2",
+       "text": "executeUpdate"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0"
+   },
+   "why": "cq.from crea la raíz, cb.like filtra el título, cb.desc ordena de mayor a menor y getResultList ejecuta la consulta. (Anexo.)",
+   "topic": "13",
+   "n": 146
+  },
+  {
+   "type": "code",
+   "text": "Completa la transacción con try/catch y rollback seguro.",
+   "code": [
+    "EntityTransaction tx = em.[[1]]();",
+    "try {",
+    "    tx.[[2]]();",
+    "    em.[[3]](libro);",
+    "    tx.[[4]]();",
+    "} catch (RuntimeException ex) {",
+    "    if (tx.[[5]]()) tx.[[6]]();",
+    "    throw ex;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "getTransaction"
+      },
+      {
+       "value": "1",
+       "text": "begin"
+      },
+      {
+       "value": "2",
+       "text": "commit"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "begin"
+      },
+      {
+       "value": "1",
+       "text": "getTransaction"
+      },
+      {
+       "value": "2",
+       "text": "commit"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "persist"
+      },
+      {
+       "value": "1",
+       "text": "merge"
+      },
+      {
+       "value": "2",
+       "text": "remove"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "commit"
+      },
+      {
+       "value": "1",
+       "text": "begin"
+      },
+      {
+       "value": "2",
+       "text": "rollback"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "options": [
+      {
+       "value": "0",
+       "text": "isActive"
+      },
+      {
+       "value": "1",
+       "text": "isOpen"
+      },
+      {
+       "value": "2",
+       "text": "active"
+      }
+     ]
+    },
+    {
+     "id": "6",
+     "options": [
+      {
+       "value": "0",
+       "text": "rollback"
+      },
+      {
+       "value": "1",
+       "text": "commit"
+      },
+      {
+       "value": "2",
+       "text": "close"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0",
+    "5": "0",
+    "6": "0"
+   },
+   "why": "Se obtiene la transacción con getTransaction, se abre con begin, se persiste, se confirma con commit y, si falla, se comprueba isActive antes de rollback. (Ficha 3.)",
+   "topic": "13",
+   "n": 147
+  }
+ ]
+}

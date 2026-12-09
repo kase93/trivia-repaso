@@ -1,6 +1,6 @@
 # TriviaRepaso — 2.º DAM
 
-Juego de trivia para repasar los bancos de preguntas de **Desarrollo de Interfaces** y **Programación Multimedia** (UD, proyecto y ampliación). Todo va dentro de un único HTML: sin instalación, sin servidor y sin conexión.
+Juego de trivia para repasar los bancos de preguntas de **Desarrollo de Interfaces**, **Programación Multimedia** (UD, proyecto y ampliación) y **Acceso a Datos · Tema 3** (ORM, JPA e Hibernate). Todo va dentro de un único HTML: sin instalación, sin servidor y sin conexión.
 
 ![Portada](docs/screenshots/01-portada.png)
 
@@ -12,10 +12,11 @@ Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo 
 
 - **105 preguntas** de Desarrollo de Interfaces.
 - **203 preguntas** de Programación Multimedia en un único material (PMDM AMPLIO): repaso simple, proyecto «Centro de acogida» y ampliación del temario.
+- **147 preguntas** de Acceso a Datos · Tema 3, con estilo de simulacro: ORM, entidades, relaciones, herencia, ciclo de vida, consultas y código con huecos.
 - Partidas de 10, 20 o todas las preguntas, con filtro por tema.
-- Preguntas de verdadero/falso y de unir pares, con explicación tras cada respuesta.
+- Preguntas de verdadero/falso, test de 3 opciones y completar código con desplegables, con explicación tras cada respuesta. **AD Tema 3 no usa unir pares**; los demás materiales conservan ese modo.
 - Animación al encadenar 3 aciertos (y cada 5 después).
-- Teclado: `V`/`F` o `1`/`2` para responder, `Enter`/`Espacio` para continuar.
+- Teclado: `V`/`F` o `1`/`2` en verdadero/falso, `1`/`2`/`3` en test, `Enter`/`Espacio` para continuar.
 
 | Verdadero o falso | Contexto de preguntas citadas |
 |---|---|
@@ -28,6 +29,7 @@ Descarga **`trivia-DI.html`** desde [Releases](../../releases/latest) y ábrelo 
 ```
 trivia.template.html      plantilla del juego (HTML + CSS + JS)
 questions/*.json          bancos de preguntas por material
+                          (incluye acceso-datos-tema3.json)
 build_trivia.py           genera trivia-DI.html desde la plantilla y los JSON
 extract_*.py              scripts de extracción de los PDFs originales
 ```

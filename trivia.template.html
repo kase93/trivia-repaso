@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trivia de repaso</title>
-<meta name="description" content="Juego de trivia para repasar cualquier temario: verdadero o falso y unir pares, con explicación tras cada respuesta.">
+<meta name="description" content="Juego de trivia para repasar cualquier temario: verdadero o falso, test de 3 opciones, unir pares y código, con explicación tras cada respuesta.">
 <style>
   :root {
     color-scheme: dark;
@@ -435,6 +435,38 @@
     line-height: 1.58;
     tab-size: 4;
   }
+  .code-board { margin-top: 16px; display: grid; gap: 10px; min-width: 0; }
+  .code-help { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+  .code-fill { margin-top: 0; padding: 18px 20px; }
+  .code-gap {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 3px 7px;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 58%, #1b2b43);
+    border-radius: 8px;
+    background: #0b1526;
+    color: #f4f8ff;
+    font: inherit;
+    font-size: .8rem;
+    line-height: 1.35;
+    max-width: min(26rem, 72vw);
+    vertical-align: baseline;
+    cursor: pointer;
+  }
+  .code-gap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .code-gap:disabled { cursor: default; opacity: .95; }
+  .code-gap.correct { border-color: var(--good); color: var(--good); }
+  .code-gap.wrong { border-color: var(--bad); color: var(--bad); }
+  .solution code {
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: .78rem;
+    overflow-wrap: anywhere;
+  }
   .match-board { margin-top: 18px; display: grid; gap: 14px; min-width: 0; }
   .match-help { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
   .match-rows { display: grid; gap: 9px; }
@@ -810,11 +842,13 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> <span id="heroKicker">Banco de preguntas</span> · <span id="heroTotal">105</span> preguntas</p>
           <h1 id="home-title" tabindex="-1">Domina <span class="grad" id="heroDeck">Desarrollo de Interfaces</span> a base de trivia.</h1>
-          <p class="lede" id="heroLede">Cada tarjeta te lanza una pregunta del banco oficial. Elige la respuesta, lee el porqué y encadena aciertos. Verdadero o falso y unir pares, mezclados.</p>
+          <p class="lede" id="heroLede">Cada tarjeta te lanza una pregunta del banco oficial. Elige la respuesta, lee el porqué y encadena aciertos. Verdadero o falso, test de 3 opciones, unir pares y código, mezclados.</p>
           <div class="hero-stats" aria-label="Contenido del banco">
             <span><strong id="statTotal">105</strong> preguntas</span>
             <span><strong id="statVf">85</strong> V/F</span>
-            <span><strong id="statMatch">20</strong> unir pares</span>
+            <span id="statChoiceWrap" hidden><strong id="statChoice">0</strong> test</span>
+            <span id="statMatchWrap"><strong id="statMatch">20</strong> unir pares</span>
+            <span id="statCodeWrap" hidden><strong id="statCode">0</strong> completar código</span>
           </div>
         </div>
 
@@ -1085,13 +1119,23 @@
 
   const updateHero = () => {
     const vf = QUESTIONS.filter((q) => q.type === 'vf').length;
+    const choice = QUESTIONS.filter((q) => q.type === 'choice').length;
     const match = QUESTIONS.filter((q) => q.type === 'match').length;
+    const code = QUESTIONS.filter((q) => q.type === 'code').length;
     $('#heroTotal').textContent = TOTAL;
     $('#heroDeck').textContent = currentDeck.title;
     $('#heroLede').textContent = currentDeck.description || 'Cada tarjeta te lanza una pregunta del banco oficial. Elige la respuesta, lee el porqué y encadena aciertos.';
     $('#statTotal').textContent = TOTAL;
     $('#statVf').textContent = vf;
+    $('#statChoice').textContent = choice;
     $('#statMatch').textContent = match;
+    $('#statCode').textContent = code;
+    const choiceStat = $('#statChoiceWrap');
+    if (choiceStat) choiceStat.hidden = choice === 0;
+    const matchStat = $('#statMatchWrap');
+    if (matchStat) matchStat.hidden = match === 0;
+    const codeStat = $('#statCodeWrap');
+    if (codeStat) codeStat.hidden = code === 0;
     $('#brandSub').textContent = currentDeck.subtitle || 'Banco de preguntas';
     $('#brandLogo').textContent = currentDeck.shortTitle || 'T';
     $('#heroKicker').textContent = currentDeck.shortTitle || 'Banco de preguntas';
@@ -1224,6 +1268,14 @@
     renderQuestion();
   };
 
+  const kindLabel = (kind) => kind === 'vf'
+    ? 'Verdadero o falso'
+    : kind === 'choice'
+      ? 'Test de 3 opciones'
+      : kind === 'code'
+        ? 'Completar código'
+        : 'Unir pares';
+
   const buildCard = (q) => {
     const refs = findReferences(q.text).filter((ref) => ref.n !== q.n);
     if (q.type === 'vf') {
@@ -1240,6 +1292,49 @@
         ],
         correctKey,
         correctText: correctKey === 'V' ? 'Verdadero' : 'Falso'
+      };
+    }
+
+    if (q.type === 'choice') {
+      const options = (q.options || []).map((text, idx) => ({
+        key: String(idx + 1),
+        label: String(text)
+      }));
+      const correctKey = String(Number(q.answer) + 1);
+      return {
+        kind: 'choice',
+        q,
+        prompt: q.text,
+        code: q.code || null,
+        refs,
+        options,
+        correctKey,
+        correctText: options[Number(q.answer)]?.label ?? ''
+      };
+    }
+
+    if (q.type === 'code') {
+      const blanks = (q.blanks || []).map((blank, idx) => {
+        const id = String(blank.id ?? idx + 1);
+        const options = (blank.options || []).map((option, optionIdx) => ({
+          value: String(optionIdx),
+          text: String(typeof option === 'object' && option !== null ? (option.text ?? option.value ?? '') : option)
+        }));
+        return { id, options, answerIndex: Number(q.answer?.[id]) };
+      });
+      return {
+        kind: 'code',
+        q,
+        prompt: q.text,
+        code: q.code || [],
+        refs,
+        blanks,
+        solution: blanks.map((blank) => ({
+          id: blank.id,
+          text: blank.options[blank.answerIndex]?.text ?? '',
+          answerIndex: blank.answerIndex
+        })),
+        totalBlanks: blanks.length
       };
     }
 
@@ -1285,6 +1380,20 @@
 
   const cleanWhy = (why) => (why || '').replace(/\s*\(Apunte \d+\.\)\s*$/, '').trim();
 
+  const renderCodeWithGaps = (lines, card) => {
+    const blanksById = new Map(card.blanks.map((blank) => [String(blank.id), blank]));
+    return (lines || []).map((line) => String(line).split(/(\[\[\d+\]\])/g).map((part) => {
+      const ref = part.match(/^\[\[(\d+)\]\]$/);
+      if (!ref) return esc(part);
+      const blank = blanksById.get(ref[1]);
+      if (!blank) return esc(part);
+      return `<select class="code-gap" data-gap="${esc(blank.id)}" aria-label="Hueco ${esc(blank.id)}">`
+        + `<option value="">[${esc(blank.id)}]</option>`
+        + blank.options.map((option, idx) => `<option value="${idx}">${esc(option.text)}</option>`).join('')
+        + '</select>';
+    }).join('')).join('\n');
+  };
+
   const renderQuestion = () => {
     state.answered = false;
     const q = state.queue[state.index];
@@ -1299,7 +1408,7 @@
     setProgress(state.index, total);
 
     const meta = [];
-    meta.push(`<span class="chip accent">${card.kind === 'vf' ? 'Verdadero o falso' : 'Unir pares'}</span>`);
+    meta.push(`<span class="chip accent">${kindLabel(card.kind)}</span>`);
     const topic = (currentDeck.topics || []).find((item) => String(item.id) === String(q.topic));
     const topicLabel = topic ? topic.label : (String(q.topic) === '0' ? 'General' : `Tema ${q.topic}`);
     const shortLabel = topicLabel.length > 44 ? `${topicLabel.slice(0, 43)}…` : topicLabel;
@@ -1325,7 +1434,12 @@
         </ol>
       </div>`;
     }
-    if (card.code) {
+    if (card.kind === 'code') {
+      html += `<div class="code-board">
+        <p class="code-help">Elige la opción correcta en cada hueco. Los huecos son desplegables.</p>
+        <pre class="codeblock code-fill"><code>${renderCodeWithGaps(card.code, card)}</code></pre>
+      </div>`;
+    } else if (card.code) {
       html += `<pre class="codeblock"><code>${esc(card.code.join('\n'))}</code></pre>`;
     }
     if (card.refs.length) {
@@ -1341,13 +1455,13 @@
         </div>`).join('')}
       </details>`;
     }
-    if (card.kind === 'vf') {
-      html += `<div class="options vf" role="group" aria-labelledby="qTitle">`;
+    if (card.kind === 'vf' || card.kind === 'choice') {
+      html += `<div class="options ${card.kind === 'vf' ? 'vf' : 'choice'}" role="group" aria-labelledby="qTitle">`;
       card.options.forEach((opt, idx) => {
         html += `<button type="button" class="option" data-key="${esc(opt.key)}" aria-label="${esc(opt.label)}">
           <span class="opt-badge" aria-hidden="true">${opt.key}</span>
           <span class="opt-label">${esc(opt.label)}</span>
-          <span class="opt-hint" aria-hidden="true">${idx + 1}</span>
+          ${card.kind === 'vf' ? `<span class="opt-hint" aria-hidden="true">${idx + 1}</span>` : ''}
         </button>`;
       });
       html += `</div>`;
@@ -1357,10 +1471,16 @@
       <div class="game-foot">
         <p class="kbd-help">${card.kind === 'vf'
           ? 'Pulsa <kbd>V</kbd> o <kbd>F</kbd>, o <kbd>1</kbd>–<kbd>2</kbd> para responder.'
-          : 'Elige una opción para cada elemento y pulsa <strong>Comprobar parejas</strong>.'}
+          : card.kind === 'choice'
+            ? 'Pulsa <kbd>1</kbd>, <kbd>2</kbd> o <kbd>3</kbd> para elegir una respuesta.'
+            : card.kind === 'code'
+              ? 'Elige una opción para cada hueco y pulsa <strong>Comprobar código</strong>.'
+              : 'Elige una opción para cada elemento y pulsa <strong>Comprobar parejas</strong>.'}
           <span class="next-hint">Después, <kbd>Enter</kbd> o <kbd>Espacio</kbd> para continuar.</span></p>
         <div class="game-actions">
-          ${card.kind === 'match' ? '<button type="button" class="primary" id="checkBtn" disabled>Comprobar parejas</button>' : ''}
+          ${card.kind === 'match' || card.kind === 'code'
+            ? `<button type="button" class="primary" id="checkBtn" disabled>${card.kind === 'code' ? 'Comprobar código' : 'Comprobar parejas'}</button>`
+            : ''}
           <button type="button" class="primary" id="nextBtn" disabled>
             ${state.index === total - 1 ? 'Ver resultados' : 'Siguiente pregunta'} <span aria-hidden="true">→</span>
           </button>
@@ -1368,46 +1488,25 @@
       </div>`;
 
     $('#quizCard').innerHTML = html;
-    if (card.kind === 'vf') {
+    if (card.kind === 'vf' || card.kind === 'choice') {
       $$('.option', $('#quizCard')).forEach((btn) => {
         btn.addEventListener('click', () => answer(btn.dataset.key));
       });
     }
     const checkBtn = $('#checkBtn');
     if (checkBtn) {
-      const selects = $$('.match-select', $('#quizCard'));
+      const isCode = card.kind === 'code';
+      const selects = $$(isCode ? '.code-gap' : '.match-select', $('#quizCard'));
       const syncCheck = () => { checkBtn.disabled = selects.some((select) => !select.value); };
       selects.forEach((select) => select.addEventListener('change', syncCheck));
       syncCheck();
-      checkBtn.addEventListener('click', checkMatch);
+      checkBtn.addEventListener('click', isCode ? checkCode : checkMatch);
     }
     $('#nextBtn').addEventListener('click', next);
     $('#qTitle').focus({ preventScroll: true });
   };
 
-  const answer = (key) => {
-    if (state.answered || state.screen !== 'game') return;
-    const card = state.current;
-    if (card.kind !== 'vf') return;
-    const isCorrect = key === card.correctKey;
-    state.answered = true;
-
-    state.results.push({
-      q: card.q,
-      kind: card.kind,
-      correct: isCorrect,
-      asked: null,
-      correctText: card.correctText
-    });
-
-    $$('.option', $('#quizCard')).forEach((btn) => {
-      const optKey = btn.dataset.key;
-      btn.disabled = true;
-      if (optKey === card.correctKey) btn.classList.add('correct');
-      if (optKey === key && !isCorrect) btn.classList.add('wrong');
-      if (optKey !== card.correctKey && !(optKey === key && !isCorrect)) btn.classList.add('muted');
-    });
-
+  const award = (isCorrect) => {
     let gained = 0;
     if (isCorrect) {
       state.streak += 1;
@@ -1428,6 +1527,33 @@
     pop(streakEl);
     if (isCorrect) celebrateStreak(state.streak);
     setProgress(state.index + 1, state.queue.length);
+    return gained;
+  };
+
+  const answer = (key) => {
+    if (state.answered || state.screen !== 'game') return;
+    const card = state.current;
+    if (card.kind !== 'vf' && card.kind !== 'choice') return;
+    const isCorrect = key === card.correctKey;
+    state.answered = true;
+
+    state.results.push({
+      q: card.q,
+      kind: card.kind,
+      correct: isCorrect,
+      asked: null,
+      correctText: card.correctText
+    });
+
+    $$('.option', $('#quizCard')).forEach((btn) => {
+      const optKey = btn.dataset.key;
+      btn.disabled = true;
+      if (optKey === card.correctKey) btn.classList.add('correct');
+      if (optKey === key && !isCorrect) btn.classList.add('wrong');
+      if (optKey !== card.correctKey && !(optKey === key && !isCorrect)) btn.classList.add('muted');
+    });
+
+    const gained = award(isCorrect);
 
     const fb = $('#feedback');
     fb.hidden = false;
@@ -1436,7 +1562,10 @@
 
     let body = `<div class="fb-icon" aria-hidden="true">${isCorrect ? '✓' : '✕'}</div><div class="fb-body">`;
     body += `<div class="fb-title">${isCorrect ? '¡Correcto!' : 'No era esa'}${isCorrect ? `<span class="pts">+${gained} pts</span>` : ''}</div>`;
-    body += `<p class="fb-answer">${isCorrect ? 'Has acertado' : 'Has fallado'}: la afirmación es <strong>${card.correctKey === 'V' ? 'verdadera' : 'falsa'}</strong>.</p>`;
+    const answerLine = card.kind === 'vf'
+      ? `la afirmación es <strong>${card.correctKey === 'V' ? 'verdadera' : 'falsa'}</strong>`
+      : `la respuesta correcta es <strong>${esc(card.correctText)}</strong>`;
+    body += `<p class="fb-answer">${isCorrect ? 'Has acertado' : 'Has fallado'}: ${answerLine}.</p>`;
     const why = cleanWhy(card.q.why);
     body += `<p class="fb-why"><strong>Por qué:</strong> ${why ? esc(why) : 'El banco no incluye una explicación para esta pregunta.'}</p>`;
     body += '</div>';
@@ -1476,26 +1605,7 @@
       if (row) row.classList.add(ok ? 'correct' : 'wrong');
     });
 
-    let gained = 0;
-    if (isCorrect) {
-      state.streak += 1;
-      state.bestStreak = Math.max(state.bestStreak, state.streak);
-      state.correct += 1;
-      gained = 10 + Math.min(state.streak - 1, 5) * 2;
-      state.score += gained;
-    } else {
-      state.streak = 0;
-    }
-
-    const scoreEl = $('#score');
-    const streakEl = $('#streak');
-    scoreEl.textContent = state.score;
-    streakEl.textContent = state.streak;
-    streakEl.setAttribute('aria-label', `Aciertos seguidos: ${state.streak}`);
-    pop(scoreEl);
-    pop(streakEl);
-    if (isCorrect) celebrateStreak(state.streak);
-    setProgress(state.index + 1, state.queue.length);
+    const gained = award(isCorrect);
 
     const checkBtn = $('#checkBtn');
     if (checkBtn) checkBtn.disabled = true;
@@ -1516,6 +1626,66 @@
     body += `<details class="solution" open><summary>Ver las ${card.totalPairs} parejas</summary><ol>`;
     card.solution.forEach((item) => {
       body += `<li><span>${esc(item.left)}</span> <span class="arrow" aria-hidden="true">→</span> <strong>${esc(item.right)}</strong></li>`;
+    });
+    body += `</ol></details></div>`;
+    fb.innerHTML = body;
+    fb.focus({ preventScroll: true });
+    $('#nextBtn').disabled = false;
+  };
+
+  const checkCode = () => {
+    if (state.answered || state.screen !== 'game') return;
+    const card = state.current;
+    if (!card || card.kind !== 'code') return;
+    const selects = $$('.code-gap', $('#quizCard'));
+    const picks = selects.map((select) => select.value);
+    if (picks.length !== card.totalBlanks || picks.some((pick) => pick === '')) return;
+
+    const answerByGap = new Map(card.blanks.map((blank) => [String(blank.id), blank.answerIndex]));
+    const isPickOk = (select, idx) => Number(picks[idx]) === answerByGap.get(String(select.dataset.gap));
+    const correctCount = selects.reduce((total, select, idx) => (
+      total + (isPickOk(select, idx) ? 1 : 0)
+    ), 0);
+    const isCorrect = correctCount === card.totalBlanks;
+    state.answered = true;
+    state.results.push({
+      q: card.q,
+      kind: 'code',
+      correct: isCorrect,
+      correctCount,
+      totalBlanks: card.totalBlanks,
+      picked: picks,
+      asked: null,
+      correctText: `${correctCount}/${card.totalBlanks} huecos`
+    });
+
+    selects.forEach((select, idx) => {
+      const ok = isPickOk(select, idx);
+      select.disabled = true;
+      select.classList.add(ok ? 'correct' : 'wrong');
+    });
+
+    const gained = award(isCorrect);
+
+    const checkBtn = $('#checkBtn');
+    if (checkBtn) checkBtn.disabled = true;
+
+    const fb = $('#feedback');
+    fb.hidden = false;
+    fb.className = `feedback ${isCorrect ? 'good' : 'bad'}`;
+    fb.tabIndex = -1;
+
+    let body = `<div class="fb-icon" aria-hidden="true">${isCorrect ? '✓' : '✕'}</div><div class="fb-body">`;
+    const title = isCorrect ? '¡Correcto!' : correctCount ? `Casi: ${correctCount} de ${card.totalBlanks}` : 'No era esa';
+    body += `<div class="fb-title">${title}${isCorrect ? `<span class="pts">+${gained} pts</span>` : ''}</div>`;
+    body += `<p class="fb-answer">${isCorrect
+      ? 'Has completado todos los huecos correctamente.'
+      : `Has acertado ${correctCount} de ${card.totalBlanks} huecos.`}</p>`;
+    const why = cleanWhy(card.q.why);
+    body += `<p class="fb-why"><strong>Por qué:</strong> ${why ? esc(why) : 'El banco no incluye una explicación para esta pregunta.'}</p>`;
+    body += `<details class="solution" open><summary>Ver los ${card.totalBlanks} huecos</summary><ol>`;
+    card.solution.forEach((item) => {
+      body += `<li>Hueco ${esc(item.id)} → <code>${esc(item.text)}</code></li>`;
     });
     body += `</ol></details></div>`;
     fb.innerHTML = body;
@@ -1598,6 +1768,17 @@
           let extra = '';
           if (q.type === 'vf') {
             answerText = q.answer ? 'Verdadero' : 'Falso';
+          } else if (q.type === 'choice') {
+            answerText = (q.options || [])[Number(q.answer)] ?? '';
+          } else if (q.type === 'code') {
+            answerText = `${r.correctCount ?? 0} de ${r.totalBlanks ?? (q.blanks || []).length} huecos correctos`;
+            extra = `<p><strong>Huecos:</strong></p><ol>${
+              (q.blanks || []).map((blank, idx) => {
+                const key = String(blank.id ?? idx + 1);
+                const option = (blank.options || [])[Number(q.answer?.[key])] ?? '';
+                return `<li>Hueco ${esc(key)} → <code>${esc(option)}</code></li>`;
+              }).join('')
+            }</ol>`;
           } else {
             answerText = `${r.correctCount ?? 0} de ${r.totalPairs ?? q.left.length} parejas correctas`;
             const byLetter = Object.fromEntries(q.right.map((item) => [item.letter, item.text]));
@@ -1669,6 +1850,13 @@
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
       const card = state.current;
       if (!card) return;
+      if (card.kind === 'choice') {
+        if (/^[1-3]$/.test(event.key)) {
+          event.preventDefault();
+          answer(event.key);
+        }
+        return;
+      }
       if (card.kind !== 'vf') return;
       if (event.key >= '1' && event.key <= '2') {
         const idx = Number(event.key) - 1;
