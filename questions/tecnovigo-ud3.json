@@ -1,0 +1,1407 @@
+{
+ "id": "tecnovigo-ud3",
+ "title": "TecnoVigo · UD3",
+ "shortTitle": "TEC3",
+ "subtitle": "Simulacro de ORM, JPA e Hibernate",
+ "description": "Versión centrada solo en el simulacro de TecnoVigo (UD3): 40 preguntas basadas en las partes A y B, con V/F, test de 3 opciones, código con huecos y el código de referencia cuando hace falta.",
+ "source": "01_AD_UD3_Simulacro_Parte_A_ALUMNADO.pdf · 02_AD_UD3_Simulacro_Parte_B_ALUMNADO.pdf",
+ "order": 40,
+ "topics": [
+  {
+   "id": "1",
+   "label": "Parte A · desarrollo profesional"
+  },
+  {
+   "id": "2",
+   "label": "Parte B · comprensión técnica"
+  }
+ ],
+ "questions": [
+  {
+   "type": "choice",
+   "text": "En la relación Zona–Equipo, ¿dónde vive la FK id_zona?",
+   "options": [
+    "En la tabla equipos",
+    "En la tabla zonas",
+    "En una tabla intermedia"
+   ],
+   "answer": 0,
+   "why": "La relación es 1:N: la FK se guarda en la tabla del lado muchos, equipos, y se mapea con @JoinColumn. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 1,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué configuración garantiza que un equipo no pueda existir sin zona?",
+   "options": [
+    "@ManyToOne(optional = false) con @JoinColumn(nullable = false)",
+    "@ManyToOne(fetch = FetchType.LAZY)",
+    "@OneToMany(mappedBy = \"zona\")"
+   ],
+   "answer": 0,
+   "why": "optional=false obliga a que la asociación no sea nula y nullable=false refuerza la columna FK. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 2,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "Si altaEquipo recibe un idZona que no existe, ¿qué debe ocurrir?",
+   "options": [
+    "Devolver null y no persistir el equipo",
+    "Crear la zona automáticamente",
+    "Guardar el equipo con zona null"
+   ],
+   "answer": 0,
+   "why": "Primero se busca la zona; si no existe, el método devuelve null y no llega a crear ni persistir el equipo. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 3,
+   "code": [
+    "// Gestor.java",
+    "public static Equipo altaEquipo(EntityManager em, String descripcion,",
+    "                                               Long idZona) {",
+    "    Zona z = em.find(Zona.class, idZona);",
+    "    if (z == null) return null;",
+    "    Equipo e = new Equipo(descripcion, z);",
+    "    em.persist(e);",
+    "    return e;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué instrucción cambia un equipo de zona en el lado propietario?",
+   "options": [
+    "equipo.setZona(destino)",
+    "zona.getEquipos().add(equipo)",
+    "em.persist(equipo)"
+   ],
+   "answer": 0,
+   "why": "El lado propietario es Equipo; setZona cambia la FK. La colección inversa no decide el valor de id_zona. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 4,
+   "code": [
+    "// Gestor.java",
+    "public static boolean trasladar(EntityManager em, Long idEquipo,",
+    "                                               Long idDestino) {",
+    "    Equipo e = em.find(Equipo.class, idEquipo);",
+    "    Zona destino = em.find(Zona.class, idDestino);",
+    "    if (e == null || destino == null) return false;",
+    "    e.setZona(destino);",
+    "    return true;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "En baja(idEquipo), tras comprobar que el equipo existe, ¿qué se hace?",
+   "options": [
+    "em.remove(equipo)",
+    "em.detach(equipo)",
+    "equipo.setZona(null)"
+   ],
+   "answer": 0,
+   "why": "remove marca la entidad para borrarla al confirmar; detach solo la saca del contexto y setZona(null) no respeta la obligatoriedad. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 5,
+   "code": [
+    "// Gestor.java",
+    "public static boolean baja(EntityManager em, Long idEquipo) {",
+    "    Equipo e = em.find(Equipo.class, idEquipo);",
+    "    if (e == null) return false;",
+    "    em.remove(e);",
+    "    return true;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "Tras confirmar la transacción, ¿cómo se hace el listado final?",
+   "options": [
+    "Con un EntityManager nuevo",
+    "Reutilizando el EntityManager ya cerrado",
+    "Con emf.close()"
+   ],
+   "answer": 0,
+   "why": "El EntityManager de escritura se cierra en el finally; para leer los datos confirmados se abre otro contexto. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 6,
+   "code": [
+    "// Principal.java, tras confirmar la transacción",
+    "EntityManager lectura = emf.createEntityManager();",
+    "try {",
+    "    Gestor.mostrarZona(lectura, idA);",
+    "    Gestor.mostrarZona(lectura, idB);",
+    "} finally {",
+    "    lectura.close();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué salida debe mostrar el caso de prueba de TecnoVigo?",
+   "options": [
+    "Recepcion sin equipos y Taller con Taladro",
+    "Recepcion con Taladro y Taller con Multimetro",
+    "Recepcion con Taladro y Multimetro"
+   ],
+   "answer": 0,
+   "why": "Taladro se traslada a Taller y Multimetro se da de baja; Recepcion queda vacía y Taller muestra Taladro. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 7,
+   "code": [
+    "// Principal.java: caso sin la llamada a trasladar",
+    "Zona a = Gestor.altaZona(em, \"Recepcion\");",
+    "Zona b = Gestor.altaZona(em, \"Taller\");",
+    "Equipo e1 = Gestor.altaEquipo(em, \"Taladro\", a.getId());",
+    "Equipo e2 = Gestor.altaEquipo(em, \"Multimetro\", a.getId());",
+    "// Gestor.trasladar(em, e1.getId(), b.getId());  // eliminada",
+    "Gestor.baja(em, e2.getId());",
+    "tx.commit();"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué valor de hibernate.hbm2ddl.auto conserva los datos y crea las tablas que falten?",
+   "options": [
+    "update",
+    "create",
+    "none"
+   ],
+   "answer": 0,
+   "why": "update intenta adaptar el esquema sin borrar lo existente; create recrea y puede perder datos. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 8,
+   "code": [
+    "<!-- persistence.xml -->",
+    "<persistence-unit name=\"dam_pu\" transaction-type=\"RESOURCE_LOCAL\">",
+    "  <properties>",
+    "    <property name=\"hibernate.hbm2ddl.auto\" value=\"???\"/>",
+    "  </properties>",
+    "</persistence-unit>"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Cómo se llama la unidad de persistencia y la base de datos del simulacro?",
+   "options": [
+    "dam_pu y dam_sim_orm",
+    "dam_sim_orm y dam_pu",
+    "TecnoVigo y dam_pu"
+   ],
+   "answer": 0,
+   "why": "El enunciado pide una unidad de persistencia llamada dam_pu que conecte con la base dam_sim_orm. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 9
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué tres piezas necesita el proyecto Maven de TecnoVigo?",
+   "options": [
+    "Jakarta Persistence, Hibernate ORM y el driver JDBC de MariaDB",
+    "Solo JPA y una base H2",
+    "Spring Boot y MySQL"
+   ],
+   "answer": 0,
+   "why": "El proyecto usa Maven con Jakarta Persistence (JPA), Hibernate como implementación y MariaDB como motor; hace falta el driver JDBC. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 10
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué anotación limita nombre y descripcion a 60 caracteres y las hace obligatorias?",
+   "options": [
+    "@Column(nullable = false, length = 60)",
+    "@Basic(optional = false)",
+    "@Transient"
+   ],
+   "answer": 0,
+   "why": "@Column(nullable=false,length=60) define obligatoriedad y longitud en la columna; es el requisito de los textos de Zona y Equipo. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 11,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Cómo se inicializa la colección equipos de Zona?",
+   "options": [
+    "new ArrayList<>()",
+    "null",
+    "new HashSet<>()"
+   ],
+   "answer": 0,
+   "why": "La colección se inicializa con new ArrayList<>() para poder recorrerla sin comprobar null y para mantener el orden de inserción. (TecnoVigo, parte B.)",
+   "topic": "1",
+   "n": 12,
+   "code": [
+    "// Zona.java",
+    "@Entity",
+    "@Table(name = \"zonas\")",
+    "public class Zona {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String nombre;",
+    "",
+    "    @OneToMany(mappedBy = \"zona\")",
+    "    private List<Equipo> equipos = new ArrayList<>();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Dónde se cierra el EntityManager de escritura en Principal?",
+   "options": [
+    "En el finally del bloque de escritura",
+    "Antes del commit",
+    "No se cierra"
+   ],
+   "answer": 0,
+   "why": "El EntityManager se cierra en el finally para liberar recursos aunque haya excepción; el EntityManagerFactory se cierra en el finally exterior. (TecnoVigo, parte B.)",
+   "topic": "1",
+   "n": 13,
+   "code": [
+    "// Principal.java",
+    "try {",
+    "    // escrituras...",
+    "} finally {",
+    "    em.close();          // cierra el EntityManager de escritura",
+    "}",
+    "// ...",
+    "emf.close();             // cierra la fábrica al final"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "Si trasladar recibe un idEquipo o un idDestino inexistente, ¿qué hace?",
+   "options": [
+    "Devuelve false y no modifica nada",
+    "Crea la zona que falta",
+    "Confirma la transacción igualmente"
+   ],
+   "answer": 0,
+   "why": "El método busca ambas entidades y, si falta alguna, devuelve false antes de llamar a setZona; no hay cambios que persistir. (TecnoVigo, parte A.)",
+   "topic": "1",
+   "n": 14,
+   "code": [
+    "// Gestor.java",
+    "public static boolean trasladar(EntityManager em, Long idEquipo,",
+    "                                               Long idDestino) {",
+    "    Equipo e = em.find(Equipo.class, idEquipo);",
+    "    Zona destino = em.find(Zona.class, idDestino);",
+    "    if (e == null || destino == null) return false;",
+    "    e.setZona(destino);",
+    "    return true;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué función cumple @Id en una entidad?",
+   "options": [
+    "Declara la clave primaria",
+    "Genera el ID automáticamente",
+    "Marca la columna como FK"
+   ],
+   "answer": 0,
+   "why": "@Id identifica la PK; la generación es otra anotación, @GeneratedValue. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 15,
+   "code": [
+    "// Zona.java",
+    "@Entity",
+    "@Table(name = \"zonas\")",
+    "public class Zona {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String nombre;",
+    "",
+    "    @OneToMany(mappedBy = \"zona\")",
+    "    private List<Equipo> equipos = new ArrayList<>();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué columna de la tabla equipos referencia a la zona?",
+   "options": [
+    "id_zona",
+    "id_equipo",
+    "zona_id"
+   ],
+   "answer": 0,
+   "why": "@JoinColumn(name = \"id_zona\") fija el nombre físico de la FK en equipos. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 16,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué valor completa H1 en @OneToMany(mappedBy = [H1])?",
+   "options": [
+    "\"zona\"",
+    "\"id_zona\"",
+    "\"equipos\""
+   ],
+   "answer": 0,
+   "why": "mappedBy usa el nombre del atributo Java del lado propietario: el campo zona de Equipo. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 17,
+   "code": [
+    "// Zona.java (H1 incompleto)",
+    "@Entity",
+    "@Table(name = \"zonas\")",
+    "public class Zona {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String nombre;",
+    "",
+    "    @OneToMany(mappedBy = \"[H1] __________\")",
+    "    private List<Equipo> equipos = new ArrayList<>();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué completa H2 para eliminar de la base el equipo localizado?",
+   "options": [
+    "em.remove(e)",
+    "em.detach(e)",
+    "em.merge(e)"
+   ],
+   "answer": 0,
+   "why": "remove marca el equipo para DELETE; detach solo lo separa y merge copia el estado. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 18,
+   "code": [
+    "// Gestor.java (H2 incompleto)",
+    "public static boolean baja(EntityManager em, Long idEquipo) {",
+    "    Equipo e = em.find(Equipo.class, idEquipo);",
+    "    if (e == null) return false;",
+    "    [H2] ______________________;",
+    "    return true;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué completa H3 para confirmar las escrituras de la transacción?",
+   "options": [
+    "tx.commit()",
+    "tx.rollback()",
+    "em.flush()"
+   ],
+   "answer": 0,
+   "why": "commit confirma la transacción; flush sincroniza pero no confirma y rollback deshace. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 19,
+   "code": [
+    "// Principal.java (H3 incompleto)",
+    "Long idA, idB;",
+    "EntityManager em = emf.createEntityManager();",
+    "EntityTransaction tx = em.getTransaction();",
+    "try {",
+    "    tx.begin();",
+    "    Zona a = Gestor.altaZona(em, \"Recepcion\");",
+    "    Zona b = Gestor.altaZona(em, \"Taller\");",
+    "    idA = a.getId();",
+    "    idB = b.getId();",
+    "    Equipo e1 = Gestor.altaEquipo(em, \"Taladro\", idA);",
+    "    Equipo e2 = Gestor.altaEquipo(em, \"Multimetro\", idA);",
+    "    Gestor.trasladar(em, e1.getId(), idB);",
+    "    Gestor.baja(em, e2.getId());",
+    "    [H3] ______________________;",
+    "} catch (RuntimeException ex) {",
+    "    if (tx.isActive()) tx.rollback();",
+    "    throw ex;",
+    "} finally {",
+    "    em.close();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "Si se elimina solo la llamada a trasladar, ¿qué imprime el listado?",
+   "options": [
+    "Recepcion, Taladro, Taller",
+    "Recepcion, Multimetro, Taller",
+    "Recepcion, Taller, Taladro"
+   ],
+   "answer": 0,
+   "why": "Sin traslado, Taladro sigue en Recepcion; Multimetro se borra y Taller queda sin equipos. Se imprime el nombre de cada zona y sus equipos. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 20,
+   "code": [
+    "// Principal.java: caso sin la llamada a trasladar",
+    "Zona a = Gestor.altaZona(em, \"Recepcion\");",
+    "Zona b = Gestor.altaZona(em, \"Taller\");",
+    "Equipo e1 = Gestor.altaEquipo(em, \"Taladro\", a.getId());",
+    "Equipo e2 = Gestor.altaEquipo(em, \"Multimetro\", a.getId());",
+    "// Gestor.trasladar(em, e1.getId(), b.getId());  // eliminada",
+    "Gestor.baja(em, e2.getId());",
+    "tx.commit();"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "Si ocurre una RuntimeException antes de H3 y el rollback termina bien, ¿qué queda?",
+   "options": [
+    "Ninguna escritura de la transacción",
+    "Solo las zonas creadas",
+    "Todo menos la baja"
+   ],
+   "answer": 0,
+   "why": "rollback deshace todas las operaciones pendientes de la transacción, incluidas altas, traslado y baja. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 21,
+   "code": [
+    "// Principal.java",
+    "Long idA, idB;",
+    "EntityManager em = emf.createEntityManager();",
+    "EntityTransaction tx = em.getTransaction();",
+    "try {",
+    "    tx.begin();",
+    "    Zona a = Gestor.altaZona(em, \"Recepcion\");",
+    "    Zona b = Gestor.altaZona(em, \"Taller\");",
+    "    idA = a.getId();",
+    "    idB = b.getId();",
+    "    Equipo e1 = Gestor.altaEquipo(em, \"Taladro\", idA);",
+    "    Equipo e2 = Gestor.altaEquipo(em, \"Multimetro\", idA);",
+    "    Gestor.trasladar(em, e1.getId(), idB);",
+    "    Gestor.baja(em, e2.getId());",
+    "    tx.commit();",
+    "} catch (RuntimeException ex) {",
+    "    if (tx.isActive()) tx.rollback();",
+    "    throw ex;",
+    "} finally {",
+    "    em.close();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Por qué se usa un EntityManager nuevo para leer las zonas al final?",
+   "options": [
+    "Para leer en un contexto limpio tras cerrar el primero",
+    "Porque el primero está en modo LAZY",
+    "Para evitar el commit"
+   ],
+   "answer": 0,
+   "why": "El contexto de escritura se cierra; un EntityManager nuevo parte de los datos confirmados y evita reutilizar entidades obsoletas. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 22,
+   "code": [
+    "// Principal.java, tras confirmar la transacción",
+    "EntityManager lectura = emf.createEntityManager();",
+    "try {",
+    "    Gestor.mostrarZona(lectura, idA);",
+    "    Gestor.mostrarZona(lectura, idB);",
+    "} finally {",
+    "    lectura.close();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué dependencia funcional necesita Hibernate para comunicarse con MariaDB?",
+   "options": [
+    "El driver JDBC de MariaDB",
+    "Solo la API de JPA",
+    "El conector de H2"
+   ],
+   "answer": 0,
+   "why": "Hibernate traduce a SQL, pero necesita el driver JDBC del motor para abrir la conexión real. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 23
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué hace renombrar si el ID del equipo no existe?",
+   "options": [
+    "Devuelve false sin modificar",
+    "Lanza siempre una excepción",
+    "Crea un equipo nuevo"
+   ],
+   "answer": 0,
+   "why": "find devuelve null; el método comprueba ese caso y devuelve false sin cambiar nada. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 24,
+   "code": [
+    "// Gestor.java (cuerpo a completar)",
+    "public static boolean renombrar(EntityManager em,",
+    "              Long idEquipo, String nueva) {",
+    "    // ...",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué anotación crea la FK id_zona en Equipo?",
+   "options": [
+    "@JoinColumn(name = \"id_zona\")",
+    "@Column(name = \"id_zona\")",
+    "@OneToMany"
+   ],
+   "answer": 0,
+   "why": "@JoinColumn define la columna FK de la asociación @ManyToOne; @Column sería una columna normal. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 25,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué lado de la relación Zona–Equipo es el propietario?",
+   "options": [
+    "Equipo, con @ManyToOne",
+    "Zona, con @OneToMany",
+    "Los dos lados"
+   ],
+   "answer": 0,
+   "why": "El lado muchos lleva la FK y la declaración @ManyToOne; Zona usa mappedBy y es el lado inverso. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 26,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}",
+    "",
+    "// Zona.java",
+    "    @OneToMany(mappedBy = \"zona\")",
+    "    private List<Equipo> equipos;"
+   ]
+  },
+  {
+   "type": "code",
+   "text": "Completa el mapeo 1:N entre Zona y Equipo con la FK id_zona.",
+   "code": [
+    "@Entity",
+    "@Table(name = \"zonas\")",
+    "public class Zona {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @OneToMany([[1]] = \"zona\")",
+    "    private List<Equipo> equipos = new ArrayList<>();",
+    "}",
+    "",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @ManyToOne(optional = [[2]])",
+    "    @JoinColumn(name = \"[[3]]\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "mappedBy"
+      },
+      {
+       "value": "1",
+       "text": "name"
+      },
+      {
+       "value": "2",
+       "text": "joinColumn"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "false"
+      },
+      {
+       "value": "1",
+       "text": "true"
+      },
+      {
+       "value": "2",
+       "text": "nullable"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "id_zona"
+      },
+      {
+       "value": "1",
+       "text": "zona_id"
+      },
+      {
+       "value": "2",
+       "text": "equipos"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "mappedBy apunta al atributo zona; optional=false y nullable=false hacen obligatoria la relación; la FK se llama id_zona. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 27
+  },
+  {
+   "type": "code",
+   "text": "Completa altaEquipo: buscar la zona, comprobar que existe y persistir.",
+   "code": [
+    "public static Equipo altaEquipo(EntityManager em, String descripcion, Long idZona) {",
+    "    Zona z = em.[[1]](Zona.class, idZona);",
+    "    if (z == [[2]]) return null;",
+    "    Equipo e = new Equipo(descripcion, z);",
+    "    em.[[3]](e);",
+    "    return e;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "find"
+      },
+      {
+       "value": "1",
+       "text": "getReference"
+      },
+      {
+       "value": "2",
+       "text": "contains"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "null"
+      },
+      {
+       "value": "1",
+       "text": "false"
+      },
+      {
+       "value": "2",
+       "text": "true"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "persist"
+      },
+      {
+       "value": "1",
+       "text": "merge"
+      },
+      {
+       "value": "2",
+       "text": "remove"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "find devuelve null si la zona no existe; en ese caso no se crea el equipo. Si existe, persist lo deja gestionado para el INSERT. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 28
+  },
+  {
+   "type": "code",
+   "text": "Completa trasladar: cargar equipo y destino, validar y cambiar la zona.",
+   "code": [
+    "public static boolean trasladar(EntityManager em, Long idEquipo, Long idDestino) {",
+    "    Equipo e = em.[[1]](Equipo.class, idEquipo);",
+    "    Zona destino = em.[[2]](Zona.class, idDestino);",
+    "    if (e == null || destino == null) return false;",
+    "    e.[[3]](destino);",
+    "    return true;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "find"
+      },
+      {
+       "value": "1",
+       "text": "getReference"
+      },
+      {
+       "value": "2",
+       "text": "merge"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "find"
+      },
+      {
+       "value": "1",
+       "text": "getReference"
+      },
+      {
+       "value": "2",
+       "text": "merge"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "setZona"
+      },
+      {
+       "value": "1",
+       "text": "setDescripcion"
+      },
+      {
+       "value": "2",
+       "text": "setId"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "Se cargan ambas entidades con find; si falta alguna, no se modifica nada. setZona cambia la FK en el lado propietario y se actualiza al confirmar. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 29
+  },
+  {
+   "type": "code",
+   "text": "Completa baja: buscar el equipo, comprobar que existe y eliminarlo.",
+   "code": [
+    "public static boolean baja(EntityManager em, Long idEquipo) {",
+    "    Equipo e = em.[[1]](Equipo.class, idEquipo);",
+    "    if (e == [[2]]) return false;",
+    "    em.[[3]](e);",
+    "    return [[4]];",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "find"
+      },
+      {
+       "value": "1",
+       "text": "getReference"
+      },
+      {
+       "value": "2",
+       "text": "merge"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "null"
+      },
+      {
+       "value": "1",
+       "text": "false"
+      },
+      {
+       "value": "2",
+       "text": "true"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "remove"
+      },
+      {
+       "value": "1",
+       "text": "detach"
+      },
+      {
+       "value": "2",
+       "text": "merge"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "true"
+      },
+      {
+       "value": "1",
+       "text": "false"
+      },
+      {
+       "value": "2",
+       "text": "null"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0"
+   },
+   "why": "find localiza el equipo; si no existe se devuelve false. remove lo marca para borrar y el método confirma con true. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 30
+  },
+  {
+   "type": "code",
+   "text": "Completa la transacción de Principal con begin, commit y rollback seguro.",
+   "code": [
+    "EntityManager em = emf.createEntityManager();",
+    "EntityTransaction tx = em.getTransaction();",
+    "try {",
+    "    tx.[[1]]();",
+    "    // altas, traslado y baja",
+    "    tx.[[2]]();",
+    "} catch (RuntimeException ex) {",
+    "    if (tx.[[3]]()) tx.rollback();",
+    "    throw ex;",
+    "} finally {",
+    "    em.close();",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "begin"
+      },
+      {
+       "value": "1",
+       "text": "commit"
+      },
+      {
+       "value": "2",
+       "text": "rollback"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "commit"
+      },
+      {
+       "value": "1",
+       "text": "begin"
+      },
+      {
+       "value": "2",
+       "text": "rollback"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "isActive"
+      },
+      {
+       "value": "1",
+       "text": "isOpen"
+      },
+      {
+       "value": "2",
+       "text": "active"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "begin abre la transacción y commit confirma; en el catch se comprueba isActive antes de rollback para no revertir una transacción ya cerrada. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 31
+  },
+  {
+   "type": "code",
+   "text": "Completa renombrar: buscar el equipo, validar el ID y cambiar la descripción.",
+   "code": [
+    "public static boolean renombrar(EntityManager em, Long idEquipo, String nueva) {",
+    "    Equipo e = em.[[1]](Equipo.class, idEquipo);",
+    "    if (e == [[2]]) return false;",
+    "    e.[[3]](nueva);",
+    "    return true;",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "find"
+      },
+      {
+       "value": "1",
+       "text": "getReference"
+      },
+      {
+       "value": "2",
+       "text": "merge"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "null"
+      },
+      {
+       "value": "1",
+       "text": "false"
+      },
+      {
+       "value": "2",
+       "text": "true"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "setDescripcion"
+      },
+      {
+       "value": "1",
+       "text": "setZona"
+      },
+      {
+       "value": "2",
+       "text": "setId"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0"
+   },
+   "why": "find devuelve null si el ID no existe; setDescripcion modifica la entidad gestionada y el UPDATE se envía al confirmar. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 32
+  },
+  {
+   "type": "code",
+   "text": "Completa mostrarZona: cargar la zona, recorrer sus equipos e imprimir.",
+   "code": [
+    "public static void mostrarZona(EntityManager em, Long idZona) {",
+    "    Zona z = em.[[1]](Zona.class, idZona);",
+    "    if (z == null) return;",
+    "    System.out.println(z.[[2]]());",
+    "    for (Equipo e : z.[[3]]()) {",
+    "        System.out.println(e.[[4]]());",
+    "    }",
+    "}"
+   ],
+   "blanks": [
+    {
+     "id": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "find"
+      },
+      {
+       "value": "1",
+       "text": "getReference"
+      },
+      {
+       "value": "2",
+       "text": "merge"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "getNombre"
+      },
+      {
+       "value": "1",
+       "text": "getId"
+      },
+      {
+       "value": "2",
+       "text": "getEquipos"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "getEquipos"
+      },
+      {
+       "value": "1",
+       "text": "getNombre"
+      },
+      {
+       "value": "2",
+       "text": "getId"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "options": [
+      {
+       "value": "0",
+       "text": "getDescripcion"
+      },
+      {
+       "value": "1",
+       "text": "getId"
+      },
+      {
+       "value": "2",
+       "text": "getZona"
+      }
+     ]
+    }
+   ],
+   "answer": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0"
+   },
+   "why": "find carga la zona; se imprime su nombre, se recorre la colección equipos y se imprime la descripción de cada equipo. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 33
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué estrategia de generación usan las entidades del simulacro?",
+   "options": [
+    "GenerationType.IDENTITY",
+    "GenerationType.SEQUENCE",
+    "GenerationType.TABLE"
+   ],
+   "answer": 0,
+   "why": "Tanto Zona como Equipo usan @GeneratedValue(strategy = GenerationType.IDENTITY): la base asigna el ID autoincremental. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 34,
+   "code": [
+    "// Zona.java",
+    "@Entity",
+    "@Table(name = \"zonas\")",
+    "public class Zona {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String nombre;",
+    "",
+    "    @OneToMany(mappedBy = \"zona\")",
+    "    private List<Equipo> equipos = new ArrayList<>();",
+    "}"
+   ]
+  },
+  {
+   "type": "choice",
+   "text": "¿Qué tabla mapea @Table(name = \"equipos\")?",
+   "options": [
+    "La entidad Equipo",
+    "La entidad Zona",
+    "Una tabla intermedia"
+   ],
+   "answer": 0,
+   "why": "@Table(name=\"equipos\") se coloca en la clase Equipo y fija el nombre físico de su tabla. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "n": 35,
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "n": 36,
+   "type": "vf",
+   "text": "La FK de la relación Zona–Equipo se guarda en la tabla zonas.",
+   "answer": false,
+   "why": "La FK id_zona vive en la tabla equipos, que es el lado muchos y propietario de la relación. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "code": [
+    "// Equipo.java",
+    "@Entity",
+    "@Table(name = \"equipos\")",
+    "public class Equipo {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String descripcion;",
+    "",
+    "    @ManyToOne(optional = false)",
+    "    @JoinColumn(name = \"id_zona\", nullable = false)",
+    "    private Zona zona;",
+    "}"
+   ]
+  },
+  {
+   "n": 37,
+   "type": "vf",
+   "text": "En @OneToMany, mappedBy indica el atributo del lado propietario que contiene la FK.",
+   "answer": true,
+   "why": "mappedBy = \"zona\" apunta al atributo zona de Equipo, donde está @ManyToOne y la FK. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "code": [
+    "// Zona.java",
+    "@Entity",
+    "@Table(name = \"zonas\")",
+    "public class Zona {",
+    "    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)",
+    "    private Long id;",
+    "",
+    "    @Column(nullable = false, length = 60)",
+    "    private String nombre;",
+    "",
+    "    @OneToMany(mappedBy = \"zona\")",
+    "    private List<Equipo> equipos = new ArrayList<>();",
+    "}"
+   ]
+  },
+  {
+   "n": 38,
+   "type": "vf",
+   "text": "em.remove(e) borra el equipo de la base en el momento de la llamada, sin esperar al commit.",
+   "answer": false,
+   "why": "remove marca la entidad como eliminada; el DELETE se ejecuta al sincronizar y se confirma con commit. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "code": [
+    "// Gestor.java",
+    "public static boolean baja(EntityManager em, Long idEquipo) {",
+    "    Equipo e = em.find(Equipo.class, idEquipo);",
+    "    if (e == null) return false;",
+    "    em.remove(e);",
+    "    return true;",
+    "}"
+   ]
+  },
+  {
+   "n": 39,
+   "type": "vf",
+   "text": "tx.commit() confirma la transacción; em.flush() solo sincroniza y no confirma.",
+   "answer": true,
+   "why": "flush envía los cambios pendientes a la base, pero la confirmación definitiva la hace commit. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "code": [
+    "// Principal.java (H3 incompleto)",
+    "Long idA, idB;",
+    "EntityManager em = emf.createEntityManager();",
+    "EntityTransaction tx = em.getTransaction();",
+    "try {",
+    "    tx.begin();",
+    "    Zona a = Gestor.altaZona(em, \"Recepcion\");",
+    "    Zona b = Gestor.altaZona(em, \"Taller\");",
+    "    idA = a.getId();",
+    "    idB = b.getId();",
+    "    Equipo e1 = Gestor.altaEquipo(em, \"Taladro\", idA);",
+    "    Equipo e2 = Gestor.altaEquipo(em, \"Multimetro\", idA);",
+    "    Gestor.trasladar(em, e1.getId(), idB);",
+    "    Gestor.baja(em, e2.getId());",
+    "    [H3] ______________________;",
+    "} catch (RuntimeException ex) {",
+    "    if (tx.isActive()) tx.rollback();",
+    "    throw ex;",
+    "} finally {",
+    "    em.close();",
+    "}"
+   ]
+  },
+  {
+   "n": 40,
+   "type": "vf",
+   "text": "Un EntityManager nuevo tras el commit permite leer los datos confirmados.",
+   "answer": true,
+   "why": "El EntityManager de escritura se cierra; uno nuevo parte de los datos confirmados y evita reutilizar entidades obsoletas. (TecnoVigo, parte B.)",
+   "topic": "2",
+   "code": [
+    "// Principal.java, tras confirmar la transacción",
+    "EntityManager lectura = emf.createEntityManager();",
+    "try {",
+    "    Gestor.mostrarZona(lectura, idA);",
+    "    Gestor.mostrarZona(lectura, idB);",
+    "} finally {",
+    "    lectura.close();",
+    "}"
+   ]
+  }
+ ]
+}
